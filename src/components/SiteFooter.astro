@@ -1,4 +1,5 @@
 ---
+import { dantaProduct } from '../data/products';
 import { SITE, withBase } from '../lib/site';
 
 interface Props {
@@ -24,7 +25,7 @@ const year = new Date().getFullYear();
 			</ul>
 		</div>
 		<div>
-			<h2>{lang === 'ko' ? '천하제일 단타대회' : 'Danta Championship'}</h2>
+			<h2>{lang === 'ko' ? dantaProduct.name : dantaProduct.nameEn}</h2>
 			<ul>
 				<li><a href={withBase(lang === 'ko' ? '/privacy/danta/' : '/en/privacy/danta/')}>{lang === 'ko' ? '개인정보처리방침' : 'Privacy policy'}</a></li>
 				<li><a href={withBase('/terms/danta/')}>{lang === 'ko' ? '이용약관' : 'Terms (Korean)'}</a></li>

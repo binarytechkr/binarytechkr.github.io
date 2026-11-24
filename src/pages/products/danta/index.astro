@@ -1,4 +1,5 @@
 ---
+import DantaStoreLinks from '../../../components/DantaStoreLinks.astro';
 import ScreenshotGallery from '../../../components/ScreenshotGallery.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
 import StatusPill from '../../../components/StatusPill.astro';
@@ -12,27 +13,27 @@ const productSchema = {
 	name: dantaProduct.name,
 	alternateName: dantaProduct.nameEn,
 	applicationCategory: 'GameApplication',
-	operatingSystem: 'Android',
+	operatingSystem: ['Android', 'iOS'],
 	inLanguage: ['ko', 'en'],
 	description: dantaProduct.summary,
 	url: new URL(withBase('/products/danta/'), Astro.site ?? Astro.url).toString(),
 };
 ---
 
-<BaseLayout title="천하제일 단타대회" description="7개 가상 종목의 흐름을 읽고 5분 단타와 1분 번개단타에 도전하는 Android 모바일 게임입니다." canonicalPath="/products/danta/" image={dantaProduct.featureGraphic} imageAlt="천하제일 단타대회 대표 이미지" imageWidth={1024} imageHeight={500} pageClass="danta-page" schema={productSchema}>
+<BaseLayout title={dantaProduct.name} description="7개 가상 종목의 흐름을 읽고 5분 단타와 1분 번개단타에 도전하는 Android·iOS 모바일 게임입니다." canonicalPath="/products/danta/" image={dantaProduct.featureGraphic} imageAlt={`${dantaProduct.name} 대표 이미지`} imageWidth={1024} imageHeight={500} pageClass="danta-page" schema={productSchema}>
 	<section class="danta-hero">
 		<div class="danta-hero-grid shell">
 			<div class="danta-copy">
-				<div class="product-title-row"><img src={withBase(dantaProduct.icon)} width="512" height="512" alt="" /><div><StatusPill status={dantaProduct.status} /><p lang="en">DANTA LEAGUE // ARENA</p></div></div>
+				<div class="product-title-row"><img src={withBase(dantaProduct.icon)} width="512" height="512" alt="" /><div><StatusPill status={dantaProduct.status} /><p>{dantaProduct.name}</p></div></div>
 				<h1>
 					<span class="hero-line">가상 시장을 읽고,</span>
 					<span class="hero-line accent">5분 안에 승부하다.</span>
 				</h1>
 				<p>7개 가상 종목의 가격과 거래량을 읽고, 시장가·지정가 주문을 체결하는 짧은 모바일 경기입니다. 장비를 고르고 기록과 꾸미기를 쌓으며 같은 장세를 친구와 공유할 수 있습니다.</p>
-				<div class="button-row"><a class="button danta-primary" href="#screens">실제 화면 보기</a><a class="button button-ghost-dark" href="#release-status">출시 상태 확인</a></div>
+				<div class="button-row"><a class="button danta-primary" href="#screens">실제 화면 보기</a><a class="button button-ghost-dark" href="#release-status">다운로드 안내</a></div>
 			</div>
 			<div class="danta-hero-visual">
-				<img src={withBase('/assets/products/danta/screens/01-home.png')} width="1080" height="1920" alt="천하제일 단타대회 5분 단타 홈 화면" />
+				<img src={withBase('/assets/products/danta/screens/01-home.png')} width="1080" height="1920" alt={`${dantaProduct.name} 5분 단타 홈 화면`} />
 				<div class="visual-tag"><span>01</span><strong>5 MIN ARENA</strong><small>실제 Android 앱 화면</small></div>
 			</div>
 		</div>
@@ -51,7 +52,7 @@ const productSchema = {
 				<article><span>11</span><h3>차트와 장비</h3><p>캔들·거래량·이동평균·가격 표식을 읽고, 급증과 추세를 살피는 5개 장비 중 경기용 장비를 선택합니다.</p></article>
 				<article><span>100</span><h3>기록과 꾸미기</h3><p>완주 기록, 13개 업적, 최대 20개의 최근 기록과 무료 진행 보상으로 화면·차트·결과 카드를 꾸밉니다.</p></article>
 				<article><span>101</span><h3>결과 카드와 도전 코드</h3><p>가상 손익과 모의게임 고지가 포함된 결과 카드를 공유하고, 도전 코드로 같은 종목·가격·거래량·뉴스 흐름을 플레이합니다.</p></article>
-				<article><span>110</span><h3>로컬 진행과 계정 연결</h3><p>게임 진행과 설정은 기기에 저장합니다. Google 계정 연결은 서버 다이아 지갑, 유료 꾸미기 구매·복원과 계정 삭제에 사용합니다.</p></article>
+				<article><span>110</span><h3>로컬 진행과 계정 연결</h3><p>게임 진행과 설정은 기기에 저장합니다. 계정 연결과 구매·복원 안내는 고객지원 및 정책 문서에서 확인할 수 있습니다.</p></article>
 			</div>
 		</div>
 	</section>
@@ -66,8 +67,8 @@ const productSchema = {
 
 	<section class="content-section surface-section" id="release-status">
 		<div class="shell release-grid">
-			<div><SectionHeading eyebrow="Release status" title="Android 내부 테스트 중입니다" description="공식 배포처는 Google Play입니다. 이 사이트는 별도의 APK 파일이나 비공식 설치 경로를 제공하지 않습니다." /><div class="notice-box"><strong>출시 준비 안내</strong><p>한국어·영어 화면, 기기 로컬 진행 저장, Google 계정 연결, 다이아 구매·복원, 광고와 계정 삭제 안내를 포함한 Android 게임입니다.</p></div></div>
-			<div class="release-checklist"><div class="done"><span aria-hidden="true">✓</span><p><strong>핵심 게임</strong><small>5분 단타 · 번개단타 · 한국어/영어 · 로컬 진행</small></p></div><div class="done"><span aria-hidden="true">✓</span><p><strong>계정과 구매</strong><small>Google 로그인 · 서버 지갑 · 다이아 구매와 복원 검증 중</small></p></div><div class="done"><span aria-hidden="true">✓</span><p><strong>운영 안내</strong><small>개인정보처리방침 · 계정 삭제 · 고객지원</small></p></div></div>
+			<div><SectionHeading eyebrow="Release status" title="Android와 iOS에서 다운로드" description="Google Play와 App Store에서 받을 수 있습니다. 이 사이트는 별도의 APK 파일이나 비공식 설치 경로를 제공하지 않습니다." /><DantaStoreLinks /></div>
+			<div class="release-checklist"><div class="done"><span aria-hidden="true">✓</span><p><strong>핵심 게임</strong><small>5분 단타 · 번개단타 · 한국어/영어 · 로컬 진행</small></p></div><div class="done"><span aria-hidden="true">✓</span><p><strong>계정과 구매</strong><small>계정 연결 · 서버 지갑 · 다이아 구매 및 복원 안내</small></p></div><div class="done"><span aria-hidden="true">✓</span><p><strong>운영 안내</strong><small>개인정보처리방침 · 계정 삭제 · 고객지원</small></p></div></div>
 		</div>
 	</section>
 

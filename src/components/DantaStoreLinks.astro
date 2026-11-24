@@ -1,0 +1,15 @@
+---
+import { dantaProduct } from '../data/products';
+
+interface Props {
+	lang?: 'ko' | 'en';
+}
+
+const { lang = 'ko' } = Astro.props;
+const { googlePlay, appStoreKo, appStoreEn } = dantaProduct.stores;
+---
+
+<div class="button-row" role="group" aria-label={lang === 'ko' ? '오늘도 단타 다운로드' : 'Download Daily Trader'}>
+	<a class="button" href={googlePlay}>{lang === 'ko' ? 'Google Play에서 받기' : 'Get it on Google Play'}</a>
+	<a class="button" href={lang === 'ko' ? appStoreKo : appStoreEn}>{lang === 'ko' ? 'App Store에서 받기' : 'Download on the App Store'}</a>
+</div>
