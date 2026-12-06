@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { SITE, mailtoLink, withBase } from '../../../../lib/site';
+import { BUSINESS, SITE, mailtoLink, withBase } from '../../../../lib/site';
 
 const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 ---
@@ -271,7 +271,7 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 				</section>
 				<p>Ad-related transfers rely on the consent we request after showing these details before your first ad (Personal Information Protection Act, Article 28-8(1)1). Google or Apple processes payment details under the payment agreement you make with the store. Transfers to Unity IAP are processing on our behalf that is needed to provide purchases, disclosed in this policy (Article 28-8(1)3).</p>
 				<h3 id="officer">Privacy officer</h3>
-				<p>The head of Binarytech serves as the privacy officer, and Binarytech Support (privacy) handles privacy work and related complaints. For privacy questions or to exercise your rights, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
+				<p>The head of Binarytech, <span lang="ko">{BUSINESS.representative}</span>, serves as the privacy officer, and Binarytech Support (privacy) handles privacy work and related complaints. For privacy questions or to exercise your rights, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
 				<h3 id="remedies">Complaints and dispute resolution</h3>
 				<p>For advice, a report of a privacy infringement or dispute mediation, you can contact the following agencies in Korea.</p>
 				<ul>

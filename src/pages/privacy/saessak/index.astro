@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { SITE, mailtoLink, withBase } from '../../../lib/site';
+import { BUSINESS, SITE, mailtoLink, withBase } from '../../../lib/site';
 
 const privacyMailto = mailtoLink('[새싹 영지] 개인정보 문의')!;
 ---
@@ -274,7 +274,7 @@ const privacyMailto = mailtoLink('[새싹 영지] 개인정보 문의')!;
 
 			<section id="officer">
 				<h2>13. 개인정보 보호책임자</h2>
-				<p>개인정보 보호책임자는 바이너리테크 대표이며, 개인정보 보호 업무와 관련 고충 처리는 바이너리테크 고객지원(개인정보 보호 담당)이 맡습니다. 권리 행사나 개인정보 관련 문의는 <a href={privacyMailto}>{SITE.supportEmail}</a>으로 보내 주세요.</p>
+				<p>개인정보 보호책임자는 바이너리테크 대표 {BUSINESS.representative}이며, 개인정보 보호 업무와 관련 고충 처리는 바이너리테크 고객지원(개인정보 보호 담당)이 맡습니다. 권리 행사나 개인정보 관련 문의는 <a href={privacyMailto}>{SITE.supportEmail}</a>으로 보내 주세요.</p>
 			</section>
 
 			<section id="remedies">

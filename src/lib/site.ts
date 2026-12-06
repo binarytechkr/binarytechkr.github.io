@@ -12,6 +12,18 @@ export const SITE = {
 	repositoryName: 'binarytechkr.github.io',
 } as const;
 
+/** 전자상거래법 제10·13조 사업자 신원 정보. 바닥글과 약관(#operator)이 이 값을 쓴다. 전화번호는 운영자 결정으로 표시하지 않는다(2026-12-06). */
+export const BUSINESS = {
+	nameKo: '바이너리테크',
+	nameEn: 'Binarytech',
+	representative: '신선희',
+	address: '서울특별시 강서구 공항대로 525, 1501 가-313호(등촌동, 비원오피스텔)',
+	registrationNumber: '432-28-02155',
+	mailOrderNumber: '제2026-서울강서-2463호',
+	mailOrderNumberEn: '2026-서울강서-2463',
+	ftcLookupUrl: 'https://www.ftc.go.kr/bizCommPop.do?wrkr_no=4322802155',
+} as const;
+
 export const koNavigation = [
 	{ label: '제품', path: '/products/' },
 	{ label: '회사 소개', path: '/about/' },

@@ -1,6 +1,6 @@
 ---
 import { dantaProduct } from '../data/products';
-import { SITE, withBase } from '../lib/site';
+import { BUSINESS, SITE, withBase } from '../lib/site';
 
 interface Props {
 	lang?: 'ko' | 'en';
@@ -40,6 +40,27 @@ const year = new Date().getFullYear();
 			</ul>
 		</div>
 	</div>
+	<address class="footer-business shell" id="business-info">
+		{lang === 'ko' ? (
+			<>
+				<span>상호 {BUSINESS.nameKo}</span>
+				<span>대표 {BUSINESS.representative}</span>
+				<span>사업자등록번호 {BUSINESS.registrationNumber} <a href={BUSINESS.ftcLookupUrl} target="_blank" rel="noopener">사업자정보 확인</a></span>
+				<span>통신판매업 신고 {BUSINESS.mailOrderNumber}</span>
+				<span>주소 {BUSINESS.address}</span>
+				<span>이메일 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></span>
+			</>
+		) : (
+			<>
+				<span>{BUSINESS.nameEn} (<span lang="ko">{BUSINESS.nameKo}</span>)</span>
+				<span>Representative <span lang="ko">{BUSINESS.representative}</span></span>
+				<span>Business registration no. {BUSINESS.registrationNumber} <a href={BUSINESS.ftcLookupUrl} target="_blank" rel="noopener" hreflang="ko">Verify</a></span>
+				<span>Mail-order business report no. <span lang="ko">{BUSINESS.mailOrderNumberEn}</span></span>
+				<span>Address <span lang="ko">{BUSINESS.address}</span></span>
+				<span>Email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></span>
+			</>
+		)}
+	</address>
 	<div class="footer-bottom shell">
 		<p>© {year} {lang === 'ko' ? SITE.nameKo : SITE.nameEn}. All rights reserved.</p>
 		<p>{lang === 'ko' ? '외부 분석·광고·쿠키 추적을 사용하지 않는 정적 사이트' : 'A static site without analytics, ads, or tracking cookies.'}</p>
@@ -47,6 +68,18 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+	.footer-business {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1.1rem;
+		margin-top: 2.5rem;
+		font-size: 0.78rem;
+		font-style: normal;
+		line-height: 1.6;
+		opacity: 0.78;
+	}
+	.footer-business a { text-decoration: underline; text-underline-offset: 0.15em; }
+	.footer-business + .footer-bottom { margin-top: 1.25rem; }
 	@media (min-width: 781px) {
 		.footer-grid { grid-template-columns: minmax(12rem, 1.6fr) repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
 	}
