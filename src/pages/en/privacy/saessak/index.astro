@@ -38,7 +38,7 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 				<li><a href="#providers">Sharing and service providers</a></li>
 				<li><a href="#retention">Retention and deletion</a></li>
 				<li><a href="#rights">Your rights and how to exercise them</a></li>
-				<li><a href="#identifiers">Automatic collection and advertising settings</a></li>
+				<li><a href="#identifiers">Behavioral data and advertising settings</a></li>
 				<li><a href="#security">Safeguards</a></li>
 				<li><a href="#children">Children’s privacy</a></li>
 				<li><a href="#korea">For users in Korea</a></li>
@@ -81,7 +81,7 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 								<th scope="row">Advertising identifiers, interactions and diagnostics</th>
 								<td>Deliver and measure ads, limit frequency, prevent fraud and keep the SDK reliable</td>
 								<td>Unity LevelPlay and its default networks</td>
-								<td>Processed through the SDK when an ad is requested</td>
+								<td>Collected and processed by the SDK when you request an ad after giving consent</td>
 								<td>Unity and network policies apply.</td>
 							</tr>
 							<tr>
@@ -105,10 +105,18 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 								<td>Handled by Binarytech. We forward Unity deletion requests to Unity as needed.</td>
 								<td>Deleted promptly after handling, except as needed for a legal obligation or dispute.</td>
 							</tr>
+							<tr>
+								<th scope="row">Withdrawal, refund and minor-purchase cancellation requests: email address, order number, purchase date and product, screenshots showing whether items were used, and the minimum proof needed to verify a legal guardian</th>
+								<td>Handle withdrawals, refunds and cancellations, and keep the transaction records required by law</td>
+								<td>Binarytech support mailbox</td>
+								<td>Only the order number is entered into Google Play to cancel an order</td>
+								<td>Contract, withdrawal and payment records for 5 years, and complaint and dispute records for 3 years (Enforcement Decree of the Korean E-Commerce Act, Article 6), then deleted</td>
+							</tr>
 						</tbody>
 					</table>
 				</section>
-				<p>The game does not use a separate analytics or crash-reporting SDK or send push notifications. Unity Engine Diagnostics, Unity Analytics and Cloud Diagnostics are disabled. The game does not request access to location, camera, microphone or contacts. Google Play’s Android vitals crash statistics and App Store analytics shared with your permission follow each store’s policy. Binarytech does not use them to identify individual players.</p>
+				<p>The game does not use a separate analytics or crash-reporting SDK or send push notifications. Unity Engine Diagnostics, Unity Analytics and Cloud Diagnostics are disabled. The game does not request access to location, camera, microphone or contacts. Google Play’s Android vitals crash statistics and App Store analytics shared with your permission follow each store’s policy. Binarytech does not use them to identify individual players. We do not use personal information for automated decisions or AI training.</p>
+				<p><strong>Legal basis.</strong> We answer inquiries and handle withdrawals, refunds and cancellations because you ask us to and to perform our agreement with you (Korean Personal Information Protection Act, Article 15(1)4). We keep transaction records to meet the E-Commerce Act (Article 15(1)2). Ad data processing and its international transfer rely on the consent we ask for before your first ad (Articles 15(1)1 and 28-8(1)1). Unity IAP processes payment and diagnostic data on our behalf to provide purchases.</p>
 			</section>
 
 			<section id="local">
@@ -119,6 +127,7 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 					<li>Heroes, equipment, traits, tower expedition records, goals, tutorial progress and decorations</li>
 					<li>Paid and free gem balances, plus the daily reward count and claim times for each ad placement</li>
 					<li>Product IDs, transaction IDs, delivery status and ownership of the ad skip pass and autumn harvest decoration pack</li>
+					<li>Whether and when you gave ad privacy consent (your age is not stored)</li>
 				</ul>
 				<p>Sound effects and music preferences are kept in the device’s app settings storage (PlayerPrefs). The game uses the device clock. Android Auto Backup or iCloud device backups may include a copy of app data, depending on your settings.</p>
 				<p><strong>If you delete the app, clear its data or change devices, you lose your progress, gem balance and consumable items</strong> unless an operating system backup restores them. To restore the two non-consumable purchases, use the same store account and select Restore Purchases (<span lang="ko">구매 복구</span>) in the game settings.</p>
@@ -133,7 +142,11 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 					<li>It may process your IP address and approximate location inferred from it, device model, operating system, language, carrier, screen information, ad views, clicks, completed views, and app or SDK diagnostics.</li>
 					<li>The networks use these details to deliver and measure ads, limit how often they appear, prevent fraud and keep the SDK reliable.</li>
 				</ul>
-				<p>We request consent for ad data processing where the law requires it, including in the EEA and the UK. On iOS, we first request App Tracking Transparency (ATT) permission if tracking across other companies’ apps or websites or access to the IDFA is needed. If you decline, you can still play for free and use rewarded ads without tracking. For help withdrawing regional advertising consent, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
+				<div class="notice-box">
+					<strong>We ask before your first ad. Players under 14 cannot watch ads.</strong>
+					<p>The first time you tap an ad button, a screen explains the ad provider, where it processes data, what it processes and why. The ad SDK starts and requests an ad only if you choose “I am 14 or older, agree and watch” (<span lang="ko">만 14세 이상, 동의하고 보기</span>). If you choose not to watch, no ad is requested and you only miss that ad reward. You can withdraw consent at any time in Settings → Ad privacy consent (<span lang="ko">광고 개인정보 동의</span>); we will ask again before the next ad.</p>
+				</div>
+				<p>Where the law requires it, including in the EEA and the UK, we also request ad data consent that meets local standards. On iOS, we first request App Tracking Transparency (ATT) permission if tracking across other companies’ apps or websites or access to the IDFA is needed. If you decline, you can still play for free and use rewarded ads without tracking. For help withdrawing regional advertising consent, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
 				<p>You can change your choices in your <a href="#identifiers">device advertising settings</a>. When you claim a reward with the ad skip pass, the game makes no ad request for that reward.</p>
 			</section>
 
@@ -146,7 +159,7 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 
 			<section id="providers">
 				<h2>6. Sharing and service providers</h2>
-				<p>Binarytech does not disclose personal information to third parties. The following providers process data through their SDKs or stores when you use the corresponding features.</p>
+				<p>Binarytech does not disclose the personal information it receives directly (support and refund emails) to third parties. However, the ad and payment SDKs in the app and the stores let the following providers collect the data needed for the features you choose (rewarded ads and in-app purchases). Ad providers also process ad data under their own policies, so we ask for consent before your first ad. Unity IAP processes payment and diagnostic data on our behalf.</p>
 				<ul>
 					<li>Unity Technologies (including LevelPlay and ironSource) delivers and measures rewarded ads and provides payment processing and diagnostics through Unity IAP. See the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a>, <a href="https://www.is.com/privacy-policy/">ironSource Privacy Policy</a> and <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">Unity IAP privacy guide</a>.</li>
 					<li>Google LLC handles Google Play orders, payments and refunds. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
@@ -160,6 +173,7 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 					<li>Clearing app storage or deleting the app removes the game files, settings and the backup inside the app. Manage any separate operating system backup in the device’s backup settings.</li>
 					<li>Ad networks retain their records under their policies. Google and Apple retain store orders under their policies. Unity’s policy governs IAP records, and Unity keeps service logs for 90 days. Removing local data does not erase the providers’ records.</li>
 					<li>After handling a support inquiry, Binarytech promptly and permanently deletes the message and attachments from its mailbox. If a legal obligation or dispute requires retention, we keep only what is needed and permanently delete it in the same way when that period ends.</li>
+					<li>Emails and documents about withdrawals, refunds and cancellations are kept apart from other mail: contract, withdrawal and payment records for 5 years and complaint and dispute records for 3 years, as required by the Enforcement Decree of the E-Commerce Act (Article 6), and then permanently deleted. Proof of a legal guardian is deleted as soon as it has been checked; we keep only the fact that it was verified.</li>
 				</ul>
 			</section>
 
@@ -175,8 +189,21 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 			</section>
 
 			<section id="identifiers">
-				<h2>9. Automatic collection and advertising settings</h2>
-				<p>When an ad is requested, the ad SDK may automatically read advertising identifiers and record ad interactions. Skipping a rewarded ad avoids the ad request for that reward.</p>
+				<h2>9. Behavioral data and advertising settings</h2>
+				<p>The app does not use cookies. When you request a rewarded ad after giving consent, the ad SDK automatically collects the behavioral data below. Binarytech does not receive or store it.</p>
+				<section class="table-scroll" aria-label="Behavioral data collected by the ad SDK" tabindex="0">
+					<table>
+						<tbody>
+							<tr><th scope="row">Data</th><td>Ad views, clicks and completed views; advertising identifiers (Android advertising ID, and on iOS the IDFA only with ATT permission), app set ID and IDFV; IP address and approximate location; device and operating system information</td></tr>
+							<tr><th scope="row">How it is collected</th><td>Automatically by the ad SDK when you tap an ad button after giving consent</td></tr>
+							<tr><th scope="row">Purpose</th><td>Deliver and measure ads, limit frequency, prevent fraud and show ads matched to your interests (personalized ads)</td></tr>
+							<tr><th scope="row">Providers allowed to collect</th><td>Unity Technologies (LevelPlay, ironSource Ads and Unity Ads). We will add any other network to this table before enabling it.</td></tr>
+							<tr><th scope="row">Retention</th><td>Under each provider’s privacy policy</td></tr>
+							<tr><th scope="row">Under 14</th><td>We ask whether you are 14 or older before ads. Players under 14 cannot use ads, so no behavioral data is collected from them.</td></tr>
+						</tbody>
+					</table>
+				</section>
+				<p>If you do not consent, or withdraw consent in Settings → Ad privacy consent, no ad is requested and no behavioral data is collected. To limit personalized ads, delete your advertising ID or decline tracking in the device settings below.</p>
 				<ul>
 					<li><strong>Android</strong> — In Settings → Privacy → Ads, reset or delete the advertising ID.</li>
 					<li><strong>iPhone</strong> — In Settings → Privacy &amp; Security → Tracking, change the permission for Sprout Estate. If you decline tracking, the SDK does not use the IDFA.</li>
@@ -190,7 +217,9 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 
 			<section id="children">
 				<h2>11. Children’s privacy</h2>
-				<p>Sprout Estate is designed for a general audience aged 13 and older. It is not directed at children under 13 and does not collect ages or dates of birth. A parent or guardian can email <a href={privacyMailto}>{SITE.supportEmail}</a> to ask about or request deletion of a child’s information.</p>
+				<p>Sprout Estate is designed for a general audience aged 13 and older and is not directed primarily at children. It does not collect ages or dates of birth.</p>
+				<p>We do not process the personal information of children under 14 on the basis of consent. Before rewarded ads, which need consent, we ask whether you are 14 or older; players under 14 play without ads. If a child under 14 sends an inquiry or a cancellation request, we process only what is needed to handle it. If any other processing would need consent, we will obtain and verify a legal guardian’s consent (Korean Personal Information Protection Act, Article 22-2).</p>
+				<p>A parent or guardian can email <a href={privacyMailto}>{SITE.supportEmail}</a> to ask about or request deletion of a child’s information.</p>
 			</section>
 
 			<section id="korea">
@@ -211,16 +240,16 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 						</thead>
 						<tbody>
 							<tr>
-								<th scope="row">Unity Technologies (including LevelPlay and ironSource)</th>
+								<th scope="row">Unity Technologies (including LevelPlay and ironSource) · Contact <a href="mailto:dpo@unity3d.com">dpo@unity3d.com</a></th>
 								<td>United States and other countries where Unity processes data</td>
 								<td><a href="#ads">Ad data</a> and <a href="#purchase">IAP events and device information</a></td>
 								<td>Ad delivery and measurement, payment processing and diagnostics</td>
 								<td>Via HTTPS on an ad request or purchase</td>
 								<td>Unity policy, including 90 days for service logs</td>
-								<td>Skip the ad or purchase. Advertising ID settings and declining ATT limit tracking. Free play is available.</td>
+								<td>If you do not consent to ads, or withdraw consent in settings, no ad is requested and you only miss ad rewards. You can skip purchases. Advertising ID settings and declining ATT limit tracking. Free play is available.</td>
 							</tr>
 							<tr>
-								<th scope="row">Google LLC (Google Play billing, and AdMob only if added to mediation)</th>
+								<th scope="row">Google LLC (Google Play billing, and AdMob only if added to mediation) · Contact through the <a href="https://policies.google.com/privacy">Google Privacy Policy</a></th>
 								<td>United States</td>
 								<td>Payment and order details handled by Google, plus ad data if AdMob is added</td>
 								<td>Payments and refunds, plus advertising if AdMob is added</td>
@@ -229,7 +258,7 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 								<td>Skip the purchase. If AdMob is added, skip the ad or limit tracking. Free play is available.</td>
 							</tr>
 							<tr>
-								<th scope="row">Apple Inc. (App Store billing)</th>
+								<th scope="row">Apple Inc. (App Store billing) · Contact <a href="https://www.apple.com/legal/privacy/contact/">Apple privacy contact</a></th>
 								<td>United States</td>
 								<td>Payment and order details handled by Apple</td>
 								<td>Payments and refunds</td>
@@ -240,8 +269,9 @@ const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
 						</tbody>
 					</table>
 				</section>
+				<p>Ad-related transfers rely on the consent we request after showing these details before your first ad (Personal Information Protection Act, Article 28-8(1)1). Google or Apple processes payment details under the payment agreement you make with the store. Transfers to Unity IAP are processing on our behalf that is needed to provide purchases, disclosed in this policy (Article 28-8(1)3).</p>
 				<h3 id="officer">Privacy officer</h3>
-				<p>The head of Binarytech serves as the privacy officer. For privacy questions or to exercise your rights, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
+				<p>The head of Binarytech serves as the privacy officer, and Binarytech Support (privacy) handles privacy work and related complaints. For privacy questions or to exercise your rights, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
 				<h3 id="remedies">Complaints and dispute resolution</h3>
 				<p>For advice, a report of a privacy infringement or dispute mediation, you can contact the following agencies in Korea.</p>
 				<ul>
