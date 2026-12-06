@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { SITE, mailtoLink, withBase } from '../../../../lib/site';
+
+const privacyMailto = mailtoLink('[Sprout Estate] Privacy inquiry')!;
+---
+
+<BaseLayout
+	lang="en"
+	title="Sprout Estate Privacy Policy"
+	description="How Sprout Estate saves progress, handles data for optional ads and purchases, and responds to privacy and deletion requests on Android and iOS."
+	canonicalPath="/en/privacy/saessak/"
+	alternatePath="/privacy/saessak/"
+	type="article"
+>
+	<header class="legal-hero">
+		<div class="shell">
+			<p class="legal-label">PRIVACY POLICY</p>
+			<h1>Sprout Estate<br />Privacy Policy</h1>
+			<p>This policy explains what stays on your device, what happens when you watch an ad or make a purchase, and how to exercise your privacy rights.</p>
+			<div class="legal-meta">
+				<span>Last updated <time datetime="2026-12-06">2026-12-06</time></span>
+				<span>Effective on the date of the app’s first public release</span>
+				<span>Android package / iOS bundle ID · kr.binarytech.saessak</span>
+			</div>
+		</div>
+	</header>
+
+	<div class="legal-layout shell">
+		<nav class="legal-toc" aria-label="Privacy policy contents">
+			<strong>Contents</strong>
+			<ol>
+				<li><a href="#scope">Scope and operator</a></li>
+				<li><a href="#summary">Data we process and why</a></li>
+				<li><a href="#local">What stays on your device</a></li>
+				<li><a href="#ads">Rewarded ads and consent</a></li>
+				<li><a href="#purchase">In-app purchases and Unity IAP</a></li>
+				<li><a href="#providers">Sharing and service providers</a></li>
+				<li><a href="#retention">Retention and deletion</a></li>
+				<li><a href="#rights">Your rights and how to exercise them</a></li>
+				<li><a href="#identifiers">Automatic collection and advertising settings</a></li>
+				<li><a href="#security">Safeguards</a></li>
+				<li><a href="#children">Children’s privacy</a></li>
+				<li><a href="#korea">For users in Korea</a></li>
+				<li><a href="#changes">Policy changes</a></li>
+			</ol>
+		</nav>
+		<article class="legal-content">
+			<div class="notice-box">
+				<strong>There is no sign-up or login. Your game progress is saved on your device.</strong>
+				<p>If you request a rewarded ad or make an in-app purchase, the advertising and payment SDKs and the app store may process the information described below.</p>
+			</div>
+
+			<section id="scope">
+				<h2>1. Scope and operator</h2>
+				<p>Binarytech, an independent development studio, operates <strong>Sprout Estate</strong> (<span lang="ko">새싹 영지</span>) on Android and iOS. The Android package name and iOS bundle ID are both <code>kr.binarytech.saessak</code>. For privacy questions, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
+			</section>
+
+			<section id="summary">
+				<h2>2. Data we process and why</h2>
+				<section class="table-scroll" aria-label="Summary of data processing" tabindex="0">
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">Data</th>
+								<th scope="col">Purpose</th>
+								<th scope="col">Where or by whom</th>
+								<th scope="col">Sharing and processing</th>
+								<th scope="col">Retention and deletion</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Progress, settings, rewards and purchase records</th>
+								<td>Save progress, enforce reward limits and prevent duplicate grants</td>
+								<td>App storage and settings on your device</td>
+								<td>No transmission to Binarytech. Your operating system may back up a copy</td>
+								<td>Clearing app data or deleting the app removes the local copy. Manage system backups in device settings.</td>
+							</tr>
+							<tr>
+								<th scope="row">Advertising identifiers, interactions and diagnostics</th>
+								<td>Deliver and measure ads, limit frequency, prevent fraud and keep the SDK reliable</td>
+								<td>Unity LevelPlay and its default networks</td>
+								<td>Processed through the SDK when an ad is requested</td>
+								<td>Unity and network policies apply.</td>
+							</tr>
+							<tr>
+								<th scope="row">Store payment and order details</th>
+								<td>Process payments and refunds, restore non-consumables</td>
+								<td>Google Play or the Apple App Store</td>
+								<td>Handled directly by the store you use</td>
+								<td>The store’s policy applies.</td>
+							</tr>
+							<tr>
+								<th scope="row">Unity IAP events, transaction and device details</th>
+								<td>Confirm purchases, process payments and diagnose errors</td>
+								<td>Unity Technologies</td>
+								<td>The payment SDK may send these details to Unity</td>
+								<td>Unity’s policy applies. Service logs are kept for 90 days.</td>
+							</tr>
+							<tr>
+								<th scope="row">Support email address, message and attachments</th>
+								<td>Respond to your inquiry</td>
+								<td>Binarytech support mailbox</td>
+								<td>Handled by Binarytech. We forward Unity deletion requests to Unity as needed.</td>
+								<td>Deleted promptly after handling, except as needed for a legal obligation or dispute.</td>
+							</tr>
+						</tbody>
+					</table>
+				</section>
+				<p>The game does not use a separate analytics or crash-reporting SDK or send push notifications. Unity Engine Diagnostics, Unity Analytics and Cloud Diagnostics are disabled. The game does not request access to location, camera, microphone or contacts. Google Play’s Android vitals crash statistics and App Store analytics shared with your permission follow each store’s policy. Binarytech does not use them to identify individual players.</p>
+			</section>
+
+			<section id="local">
+				<h2>3. What stays on your device</h2>
+				<p>The game has no game server. Binarytech cannot view or recover your local progress. The save file (estate-v2.json) and its on-device backup contain the following records.</p>
+				<ul>
+					<li>Your estate, fields, buildings, production queue and warehouse inventory</li>
+					<li>Heroes, equipment, traits, tower expedition records, goals, tutorial progress and decorations</li>
+					<li>Paid and free gem balances, plus the daily reward count and claim times for each ad placement</li>
+					<li>Product IDs, transaction IDs, delivery status and ownership of the ad skip pass and autumn harvest decoration pack</li>
+				</ul>
+				<p>Sound effects and music preferences are kept in the device’s app settings storage (PlayerPrefs). The game uses the device clock. Android Auto Backup or iCloud device backups may include a copy of app data, depending on your settings.</p>
+				<p><strong>If you delete the app, clear its data or change devices, you lose your progress, gem balance and consumable items</strong> unless an operating system backup restores them. To restore the two non-consumable purchases, use the same store account and select Restore Purchases (<span lang="ko">구매 복구</span>) in the game settings.</p>
+			</section>
+
+			<section id="ads">
+				<h2>4. Rewarded ads and consent</h2>
+				<p>These disclosures apply from the version that includes the ad SDK. The current closed test uses simulated ads. An ad starts only when you choose a reward button. There are no banner, interstitial or app-open ads. You can claim the basic rewards and progress through the game without watching.</p>
+				<p>Unity LevelPlay mediates ad requests. Its default networks are ironSource Ads and Unity Ads. We will name additional networks in this policy before enabling them.</p>
+				<ul>
+					<li>The SDK may process the Android advertising ID, the iOS advertising identifier (IDFA) with ATT permission, the identifier for vendor (IDFV), the app set ID and other device or app identifiers.</li>
+					<li>It may process your IP address and approximate location inferred from it, device model, operating system, language, carrier, screen information, ad views, clicks, completed views, and app or SDK diagnostics.</li>
+					<li>The networks use these details to deliver and measure ads, limit how often they appear, prevent fraud and keep the SDK reliable.</li>
+				</ul>
+				<p>We request consent for ad data processing where the law requires it, including in the EEA and the UK. On iOS, we first request App Tracking Transparency (ATT) permission if tracking across other companies’ apps or websites or access to the IDFA is needed. If you decline, you can still play for free and use rewarded ads without tracking. For help withdrawing regional advertising consent, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
+				<p>You can change your choices in your <a href="#identifiers">device advertising settings</a>. When you claim a reward with the ad skip pass, the game makes no ad request for that reward.</p>
+			</section>
+
+			<section id="purchase">
+				<h2>5. In-app purchases and Unity IAP</h2>
+				<p>Google Play or the Apple App Store handles payments and refunds. Binarytech does not receive card numbers or payment passwords. The game confirms purchases on the device using Unity IAP 5. It records the product ID, transaction ID and delivery status locally to prevent duplicate grants. There is no developer server for purchase verification.</p>
+				<p>Unity IAP may send purchase attempts, successes, failures and confirmations to Unity over HTTPS for payment processing and diagnostics. These events can include the product, price, currency, transaction ID, purchase confirmation data, app and SDK versions, device model, operating system, language and region settings, installation and session IDs, and error information.</p>
+				<p>Deleting the app does not request a refund. For Google Play purchases, open “Request a refund on Google Play” in Google Play Help and select the order. For App Store purchases, see <a href="https://support.apple.com/118223">Apple’s refund instructions</a>. When the store confirms a refund for a non-consumable, the corresponding entitlement is revoked. See the <a href={withBase('/terms/saessak/#refunds')} hreflang="ko">refund terms (in Korean)</a>.</p>
+			</section>
+
+			<section id="providers">
+				<h2>6. Sharing and service providers</h2>
+				<p>Binarytech does not disclose personal information to third parties. The following providers process data through their SDKs or stores when you use the corresponding features.</p>
+				<ul>
+					<li>Unity Technologies (including LevelPlay and ironSource) delivers and measures rewarded ads and provides payment processing and diagnostics through Unity IAP. See the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a>, <a href="https://www.is.com/privacy-policy/">ironSource Privacy Policy</a> and <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">Unity IAP privacy guide</a>.</li>
+					<li>Google LLC handles Google Play orders, payments and refunds. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+					<li>Apple Inc. handles App Store orders, payments and refunds. See the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
+				</ul>
+			</section>
+
+			<section id="retention">
+				<h2>7. Retention and deletion</h2>
+				<ul>
+					<li>Clearing app storage or deleting the app removes the game files, settings and the backup inside the app. Manage any separate operating system backup in the device’s backup settings.</li>
+					<li>Ad networks retain their records under their policies. Google and Apple retain store orders under their policies. Unity’s policy governs IAP records, and Unity keeps service logs for 90 days. Removing local data does not erase the providers’ records.</li>
+					<li>After handling a support inquiry, Binarytech promptly and permanently deletes the message and attachments from its mailbox. If a legal obligation or dispute requires retention, we keep only what is needed and permanently delete it in the same way when that period ends.</li>
+				</ul>
+			</section>
+
+			<section id="rights">
+				<h2>8. Your rights and how to exercise them</h2>
+				<p>You or an authorized representative may email <a href={privacyMailto}>{SITE.supportEmail}</a> to request access to, correction or deletion of, or suspension of processing of personal information held by Binarytech. We may verify a representative’s authority as needed. For records held by Unity, you can ask us to forward a deletion request or contact Unity directly through its privacy policy.</p>
+				<ul>
+					<li><strong>Android</strong> — Open Settings → Apps → Sprout Estate → Storage → Clear data, or uninstall the app.</li>
+					<li><strong>iPhone</strong> — Open Settings → General → iPhone Storage → Sprout Estate → Delete App. Offload App keeps your data.</li>
+					<li>To reset or delete an advertising ID or change your iOS tracking choice, see <a href="#identifiers">advertising identifier settings</a>.</li>
+				</ul>
+				<p>The in-game contact button opens your email app. The only prefilled field is the subject, which reads “<span lang="ko">[새싹 영지] 문의</span>” followed by the app version. No device details or identifiers are added automatically.</p>
+			</section>
+
+			<section id="identifiers">
+				<h2>9. Automatic collection and advertising settings</h2>
+				<p>When an ad is requested, the ad SDK may automatically read advertising identifiers and record ad interactions. Skipping a rewarded ad avoids the ad request for that reward.</p>
+				<ul>
+					<li><strong>Android</strong> — In Settings → Privacy → Ads, reset or delete the advertising ID.</li>
+					<li><strong>iPhone</strong> — In Settings → Privacy &amp; Security → Tracking, change the permission for Sprout Estate. If you decline tracking, the SDK does not use the IDFA.</li>
+				</ul>
+			</section>
+
+			<section id="security">
+				<h2>10. Safeguards</h2>
+				<p>The game keeps its save files in app-specific storage and does not send them to a developer server. The SDKs use HTTPS for transmission. Binarytech uses only the information needed to handle an inquiry and restricts access to the support mailbox to the person responsible for privacy.</p>
+			</section>
+
+			<section id="children">
+				<h2>11. Children’s privacy</h2>
+				<p>Sprout Estate is designed for a general audience aged 13 and older. It is not directed at children under 13 and does not collect ages or dates of birth. A parent or guardian can email <a href={privacyMailto}>{SITE.supportEmail}</a> to ask about or request deletion of a child’s information.</p>
+			</section>
+
+			<section id="korea">
+				<h2>12. For users in Korea</h2>
+				<h3 id="transfers">International transfers</h3>
+				<section class="table-scroll" aria-label="International transfers and your choices" tabindex="0">
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">Recipient</th>
+								<th scope="col">Country</th>
+								<th scope="col">Data</th>
+								<th scope="col">Purpose</th>
+								<th scope="col">When and how</th>
+								<th scope="col">Retention</th>
+								<th scope="col">How to decline and what happens</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Unity Technologies (including LevelPlay and ironSource)</th>
+								<td>United States and other countries where Unity processes data</td>
+								<td><a href="#ads">Ad data</a> and <a href="#purchase">IAP events and device information</a></td>
+								<td>Ad delivery and measurement, payment processing and diagnostics</td>
+								<td>Via HTTPS on an ad request or purchase</td>
+								<td>Unity policy, including 90 days for service logs</td>
+								<td>Skip the ad or purchase. Advertising ID settings and declining ATT limit tracking. Free play is available.</td>
+							</tr>
+							<tr>
+								<th scope="row">Google LLC (Google Play billing, and AdMob only if added to mediation)</th>
+								<td>United States</td>
+								<td>Payment and order details handled by Google, plus ad data if AdMob is added</td>
+								<td>Payments and refunds, plus advertising if AdMob is added</td>
+								<td>Through the store at purchase, or on an ad request if AdMob is added</td>
+								<td>Google policy</td>
+								<td>Skip the purchase. If AdMob is added, skip the ad or limit tracking. Free play is available.</td>
+							</tr>
+							<tr>
+								<th scope="row">Apple Inc. (App Store billing)</th>
+								<td>United States</td>
+								<td>Payment and order details handled by Apple</td>
+								<td>Payments and refunds</td>
+								<td>Through the store at purchase</td>
+								<td>Apple policy</td>
+								<td>Skip the purchase. Free play is available.</td>
+							</tr>
+						</tbody>
+					</table>
+				</section>
+				<h3 id="officer">Privacy officer</h3>
+				<p>The head of Binarytech serves as the privacy officer. For privacy questions or to exercise your rights, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
+				<h3 id="remedies">Complaints and dispute resolution</h3>
+				<p>For advice, a report of a privacy infringement or dispute mediation, you can contact the following agencies in Korea.</p>
+				<ul>
+					<li>Personal Information Dispute Mediation Committee · 1833-6972 · <a href="https://www.kopico.go.kr">www.kopico.go.kr</a></li>
+					<li>KISA Privacy Infringement Report Center · 118 · <a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a></li>
+					<li>Supreme Prosecutors’ Office · 1301 · <a href="https://www.spo.go.kr">www.spo.go.kr</a></li>
+					<li>Korean National Police Agency · 182 · <a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a></li>
+				</ul>
+			</section>
+
+			<section id="changes">
+				<h2>13. Policy changes</h2>
+				<p>We will announce changes and their effective date on the official website and in the app. To request an earlier version, email <a href={privacyMailto}>{SITE.supportEmail}</a>.</p>
+				<p><a href={withBase('/privacy/saessak/')} hreflang="ko" lang="ko">한국어 개인정보처리방침</a></p>
+			</section>
+		</article>
+	</div>
+</BaseLayout>

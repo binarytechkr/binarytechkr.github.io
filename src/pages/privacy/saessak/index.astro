@@ -1,0 +1,268 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE, mailtoLink, withBase } from '../../../lib/site';
+
+const privacyMailto = mailtoLink('[새싹 영지] 개인정보 문의')!;
+---
+
+<BaseLayout
+	title="새싹 영지 개인정보처리방침"
+	description="새싹 영지의 기기 내 진행 저장, 보상형 광고와 인앱 결제의 데이터 처리, 국외 이전 및 삭제 요청 방법을 안내합니다."
+	canonicalPath="/privacy/saessak/"
+	alternatePath="/en/privacy/saessak/"
+	type="article"
+>
+	<header class="legal-hero">
+		<div class="shell">
+			<p class="legal-label">PRIVACY POLICY</p>
+			<h1>새싹 영지<br />개인정보처리방침</h1>
+			<p>바이너리테크는 새싹 영지에서 기기에 남는 정보, 광고를 보거나 상품을 구매할 때 전송되는 정보, 이용자가 이를 관리하는 방법을 안내합니다.</p>
+			<div class="legal-meta">
+				<span>최종 갱신일 <time datetime="2026-12-06">2026-12-06</time></span>
+				<span>시행일 · 앱 최초 공개일</span>
+				<span>Android 패키지 / iOS 번들 ID · kr.binarytech.saessak</span>
+			</div>
+		</div>
+	</header>
+
+	<div class="legal-layout shell">
+		<nav class="legal-toc" aria-label="개인정보처리방침 목차">
+			<strong>목차</strong>
+			<ol>
+				<li><a href="#scope">적용 범위와 운영자</a></li>
+				<li><a href="#summary">처리하는 정보와 목적</a></li>
+				<li><a href="#local">기기에 저장하는 정보</a></li>
+				<li><a href="#ads">보상형 광고와 동의</a></li>
+				<li><a href="#purchase">인앱 결제와 Unity IAP</a></li>
+				<li><a href="#providers">제3자 제공과 처리 위탁</a></li>
+				<li><a href="#transfers">개인정보의 국외 이전</a></li>
+				<li><a href="#retention">보유 기간과 파기</a></li>
+				<li><a href="#rights">이용자의 권리와 행사 방법</a></li>
+				<li><a href="#identifiers">자동 수집 장치와 거부 방법</a></li>
+				<li><a href="#security">안전성 확보 조치</a></li>
+				<li><a href="#children">아동의 개인정보</a></li>
+				<li><a href="#officer">개인정보 보호책임자</a></li>
+				<li><a href="#remedies">권익침해 구제 방법</a></li>
+				<li><a href="#changes">방침 변경</a></li>
+			</ol>
+		</nav>
+		<article class="legal-content">
+			<div class="notice-box">
+				<strong>회원가입과 로그인이 없습니다. 게임 진행은 기기에만 저장됩니다.</strong>
+				<p>보상형 광고를 요청하거나 인앱 결제를 이용하면 광고·결제 SDK와 스토어가 아래의 정보를 처리할 수 있습니다.</p>
+			</div>
+
+			<section id="scope">
+				<h2>1. 적용 범위와 운영자</h2>
+				<p>이 방침은 독립 개발 스튜디오 바이너리테크(Binarytech)가 운영하는 <strong>새싹 영지(Sprout Estate)</strong>의 Android·iOS 앱에 적용됩니다. Android 패키지와 iOS 번들 ID는 모두 <code>kr.binarytech.saessak</code>입니다. 개인정보 문의는 <a href={privacyMailto}>{SITE.supportEmail}</a>으로 보내 주세요.</p>
+			</section>
+
+			<section id="summary">
+				<h2>2. 처리하는 정보와 목적</h2>
+				<section class="table-scroll" aria-label="데이터 유형별 처리 요약" tabindex="0">
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">데이터 유형</th>
+								<th scope="col">처리 목적</th>
+								<th scope="col">저장 위치·처리업체</th>
+								<th scope="col">공유(제공·위탁)</th>
+								<th scope="col">보관·삭제 기준</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">게임 진행·설정·보상·구매 기록</th>
+								<td>진행 저장, 보상 한도와 중복 지급 확인</td>
+								<td>기기의 앱 전용 공간·설정 저장소</td>
+								<td>운영자에게 전송하지 않음. 기기 설정에 따라 운영체제가 백업</td>
+								<td>앱·앱 데이터 삭제 시 기기 사본 삭제. 백업은 운영체제 설정에서 관리</td>
+							</tr>
+							<tr>
+								<th scope="row">보상형 광고 식별자·상호작용·진단 정보</th>
+								<td>광고 제공·측정, 빈도 제한, 부정 이용 방지, 안정성 확인</td>
+								<td>Unity LevelPlay 및 기본 광고 네트워크</td>
+								<td>광고 요청 시 SDK가 처리</td>
+								<td>Unity 및 해당 네트워크 정책에 따름</td>
+							</tr>
+							<tr>
+								<th scope="row">스토어 결제·주문 정보</th>
+								<td>결제·환불, 비소모성 구매 복원</td>
+								<td>Google Play 또는 Apple App Store</td>
+								<td>이용한 스토어가 직접 처리</td>
+								<td>각 스토어 정책에 따름</td>
+							</tr>
+							<tr>
+								<th scope="row">Unity IAP 이벤트·거래·기기 정보</th>
+								<td>구매 확인, 결제 기능 제공 및 진단</td>
+								<td>Unity Technologies</td>
+								<td>결제 SDK가 Unity에 전송할 수 있음</td>
+								<td>Unity 정책에 따름. 서비스 로그는 90일</td>
+							</tr>
+							<tr>
+								<th scope="row">문의 메일 주소·내용·첨부</th>
+								<td>문의 확인 및 답변</td>
+								<td>바이너리테크 지원 메일함</td>
+								<td>운영자가 처리. Unity 기록 삭제 요청은 필요한 범위에서 Unity에 전달</td>
+								<td>처리 후 지체 없이 삭제. 법령·분쟁 대응에 필요한 기간은 예외</td>
+							</tr>
+						</tbody>
+					</table>
+				</section>
+				<p>별도 이용 분석·크래시 수집 SDK와 푸시 알림을 사용하지 않습니다. Unity Engine Diagnostics, Unity Analytics, Cloud Diagnostics는 꺼 두며, 위치·카메라·마이크·연락처 권한을 요청하지 않습니다. Google Play의 Android vitals 충돌 통계와 이용자가 공유에 동의한 App Store 앱 분석은 각 스토어 정책을 따릅니다. 운영자는 이를 개인 식별에 쓰지 않습니다.</p>
+			</section>
+
+			<section id="local">
+				<h2>3. 기기에 저장하는 정보</h2>
+				<p>게임 서버가 없으며 운영자는 기기에 있는 진행 기록을 열람하거나 복구할 수 없습니다. 앱 전용 공간의 진행 파일(estate-v2.json)과 같은 기기 안의 백업본에 다음 정보를 저장합니다.</p>
+				<ul>
+					<li>영지·밭·건물·생산 예약과 창고 재고</li>
+					<li>영웅·장비·특성, 원정의 탑 기록, 목표·첫 안내 진행과 영지 꾸미기</li>
+					<li>유료·무료 보석 잔액, 광고 지점별 보상 수령 횟수와 시각</li>
+					<li>상품 ID·거래 식별자·지급 상태, 광고 생략 패스와 가을 수확제 장식 묶음 보유 여부</li>
+				</ul>
+				<p>효과음과 배경 음악 설정은 기기의 앱 설정 저장소(PlayerPrefs)에 남습니다. 게임 내 시간은 기기 시계로 계산합니다. Android 자동 백업 또는 iCloud 기기 백업 설정에 따라 앱 데이터가 백업에 포함될 수 있습니다.</p>
+				<p><strong>앱이나 앱 데이터를 삭제하거나 기기를 바꾸면 진행·보석 잔액·소모성 아이템을 복원할 수 없습니다.</strong> 운영체제 백업으로 데이터가 복원되는 경우는 예외입니다. 비소모성 상품인 광고 생략 패스와 가을 수확제 장식 묶음은 같은 스토어 계정으로 앱 설정의 ‘구매 복구’를 이용하면 복원할 수 있습니다.</p>
+			</section>
+
+			<section id="ads">
+				<h2>4. 보상형 광고와 동의</h2>
+				<p>광고 관련 처리는 SDK 연동 버전부터 적용됩니다. 현재 비공개 시험 버전은 모의 광고를 사용합니다. 광고는 이용자가 보상 버튼을 눌렀을 때만 시작하며, 배너·전면·앱 시작 광고는 없습니다. 시청하지 않아도 기본 보상과 게임 진행을 이용할 수 있습니다.</p>
+				<p>Unity LevelPlay가 광고 요청을 중개하며 기본 네트워크는 ironSource Ads와 Unity Ads입니다. 미디에이션에 다른 광고 네트워크를 추가할 경우, 먼저 이 방침에 해당 업체 이름을 추가한 뒤 적용합니다.</p>
+				<ul>
+					<li>광고 SDK는 Android 광고 ID, iOS 광고 식별자(IDFA, ATT 허용 시), IDFV·앱 세트 ID 등 기기·앱 식별자를 처리할 수 있습니다.</li>
+					<li>IP 주소와 여기서 추정한 대략적 위치, 기기 모델·운영체제·언어·통신사·화면 정보, 광고 조회·클릭·시청 완료 및 앱·SDK 진단 정보를 처리할 수 있습니다.</li>
+					<li>이 정보는 광고 제공과 측정, 노출 빈도 제한, 부정 이용 방지와 SDK 안정성 확보에 사용합니다.</li>
+				</ul>
+				<p>유럽경제지역(EEA)·영국 등 법령상 필요한 지역에서는 광고 데이터 처리에 대한 동의를 받습니다. iOS에서 다른 회사의 앱·웹사이트에 걸친 추적이나 IDFA 접근이 필요하면 먼저 App Tracking Transparency(ATT) 권한을 요청합니다. 거절해도 무료 플레이와 추적 없는 보상형 광고를 이용할 수 있습니다. 지역별 광고 동의 철회에 관한 문의는 <a href={privacyMailto}>{SITE.supportEmail}</a>으로 보내 주세요.</p>
+				<p>광고 ID와 추적 권한은 <a href="#identifiers">기기의 광고 설정</a>에서 변경할 수 있습니다. 광고 생략 패스로 보상을 받으면 그 보상에 대한 광고 요청은 발생하지 않습니다.</p>
+			</section>
+
+			<section id="purchase">
+				<h2>5. 인앱 결제와 Unity IAP</h2>
+				<p>Google Play 또는 Apple App Store가 결제와 환불을 처리합니다. 바이너리테크는 카드번호와 결제 비밀번호를 받지 않습니다. Unity IAP 5로 구매를 기기에서 확인하며, 개발자 서버에서 검증하지 않습니다. 앱은 상품 ID·거래 식별자·지급 상태를 기기에 기록해 같은 구매가 두 번 지급되는 것을 막습니다.</p>
+				<p>Unity IAP는 구매 시도·성공·실패·확인 이벤트, 상품·가격·통화·거래 식별자와 구매 확인 정보, 앱·SDK 버전, 기기 모델·운영체제·언어·지역 설정, 설치·세션 식별자 및 오류 정보를 결제 처리와 진단을 위해 Unity에 HTTPS로 전송할 수 있습니다.</p>
+				<p>앱을 지워도 환불이 신청되지는 않습니다. Google Play 구매는 <a href={withBase('/support/#saessak-refunds')}>Google Play 환불 신청 방법</a>에 따라 신청하고, App Store 구매는 <a href="https://support.apple.com/118223">Apple 환불 안내</a>를 이용하세요. 스토어에서 환불이 확정된 비소모성 상품의 이용 권리는 회수됩니다. <a href={withBase('/terms/saessak/#refunds')}>청약 철회와 환불 조건</a>을 확인할 수 있습니다.</p>
+			</section>
+
+			<section id="providers">
+				<h2>6. 제3자 제공과 처리 위탁</h2>
+				<p>바이너리테크는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 선택한 기능을 제공하는 과정에서 다음 업체가 SDK 또는 스토어를 통해 정보를 처리합니다.</p>
+				<ul>
+					<li>Unity Technologies(LevelPlay·ironSource 포함)는 보상형 광고의 제공·측정과 Unity IAP의 결제 처리·진단을 담당합니다. <a href="https://unity.com/legal/privacy-policy">Unity 개인정보처리방침</a> · <a href="https://www.is.com/privacy-policy/">ironSource 개인정보처리방침</a> · <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">Unity IAP 개인정보 안내</a></li>
+					<li>Google LLC는 Google Play 결제·주문·환불을 처리합니다. <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a></li>
+					<li>Apple Inc.는 App Store 결제·주문·환불을 처리합니다. <a href="https://www.apple.com/legal/privacy/">Apple 개인정보처리방침</a></li>
+				</ul>
+			</section>
+
+			<section id="transfers">
+				<h2>7. 개인정보의 국외 이전</h2>
+				<section class="table-scroll" aria-label="국외 이전 내역과 거부 방법" tabindex="0">
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">이전받는 자</th>
+								<th scope="col">국가</th>
+								<th scope="col">항목</th>
+								<th scope="col">목적</th>
+								<th scope="col">시점·방법</th>
+								<th scope="col">보유 기간</th>
+								<th scope="col">거부 방법과 효과</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Unity Technologies (LevelPlay·ironSource 포함)</th>
+								<td>미국 등 Unity 처리 국가</td>
+								<td><a href="#ads">광고 데이터</a>, <a href="#purchase">IAP 이벤트·기기 정보</a></td>
+								<td>광고 제공·측정, 결제 처리·진단</td>
+								<td>광고 요청·구매 시 네트워크(HTTPS)로 전송</td>
+								<td>Unity 정책(서비스 로그 90일 등)</td>
+								<td>광고 시청·구매를 선택하지 않을 수 있습니다. 광고 ID 설정·ATT 거절로 추적을 제한할 수 있으며 무료 플레이는 가능합니다.</td>
+							</tr>
+							<tr>
+								<th scope="row">Google LLC (Google Play 결제, 미디에이션 추가 시 AdMob)</th>
+								<td>미국</td>
+								<td>Google이 처리하는 결제·주문 정보, AdMob 추가 시 광고 데이터</td>
+								<td>결제·환불, AdMob 추가 시 광고</td>
+								<td>결제 시 스토어로 전송. AdMob 추가 시 광고 요청 시 전송</td>
+								<td>Google 정책</td>
+								<td>Google Play에서 구매하지 않을 수 있습니다. AdMob 추가 시 광고를 건너뛰거나 추적을 제한할 수 있습니다. 무료 플레이는 가능합니다.</td>
+							</tr>
+							<tr>
+								<th scope="row">Apple Inc. (App Store 결제)</th>
+								<td>미국</td>
+								<td>Apple이 처리하는 결제·주문 정보</td>
+								<td>결제·환불</td>
+								<td>결제 시 스토어로 전송</td>
+								<td>Apple 정책</td>
+								<td>구매하지 않아도 무료 플레이는 가능합니다.</td>
+							</tr>
+						</tbody>
+					</table>
+				</section>
+			</section>
+
+			<section id="retention">
+				<h2>8. 보유 기간과 파기</h2>
+				<ul>
+					<li>기기 파일·설정과 기기 안의 백업본은 앱 저장공간을 지우거나 앱을 삭제할 때 함께 삭제됩니다. 운영체제 백업에 남은 사본은 기기의 백업 설정에서 별도로 관리합니다.</li>
+					<li>광고 기록은 해당 네트워크 정책, 스토어 주문은 Google 또는 Apple 정책을 따릅니다. Unity IAP 기록은 Unity 정책을 따르며 Unity 서비스 로그의 보유 기간은 90일입니다. 기기 데이터 삭제로 업체 보유 기록까지 삭제되지는 않습니다.</li>
+					<li>운영자는 답변을 마친 문의 메일과 첨부파일을 지원 메일함에서 지체 없이 영구 삭제합니다. 법령상 보관 의무 또는 분쟁 대응에 필요한 경우 해당 정보만 필요한 기간 보관한 뒤 같은 방법으로 파기합니다.</li>
+				</ul>
+			</section>
+
+			<section id="rights">
+				<h2>9. 이용자의 권리와 행사 방법</h2>
+				<p>운영자가 처리하는 개인정보의 열람·정정·삭제·처리정지는 <a href={privacyMailto}>{SITE.supportEmail}</a>으로 요청할 수 있습니다. 본인 또는 정당한 대리인이 요청할 수 있으며, 대리 신청 시 필요한 범위에서 대리 권한을 확인합니다. Unity가 처리한 기록의 삭제를 원하면 운영자에게 전달을 요청하거나 Unity 개인정보처리방침의 문의 경로로 직접 요청할 수 있습니다.</p>
+				<ul>
+					<li><strong>Android</strong>에서 설정 → 애플리케이션 → 새싹 영지 → 저장공간 → 데이터 삭제를 선택하거나 앱을 삭제하세요.</li>
+					<li><strong>iPhone</strong>에서 설정 → 일반 → iPhone 저장 공간 → 새싹 영지 → 앱 삭제를 선택하세요. ‘앱 정리하기’는 데이터를 남깁니다.</li>
+					<li>광고 ID 재설정·삭제 및 iOS 추적 권한의 변경 경로는 <a href="#identifiers">광고 식별자 설정</a>에 있습니다.</li>
+				</ul>
+				<p>앱의 ‘문의하기’는 메일 앱을 열고 제목에 ‘[새싹 영지] 문의’와 앱 버전만 넣습니다. 기기 정보와 식별자를 자동으로 첨부하지 않습니다.</p>
+			</section>
+
+			<section id="identifiers">
+				<h2>10. 자동 수집 장치와 거부 방법</h2>
+				<p>광고 SDK는 광고 요청 시 기기의 광고 식별자와 광고 상호작용을 자동으로 읽을 수 있습니다. 보상형 광고를 선택하지 않으면 해당 보상을 위한 광고 요청이 발생하지 않습니다.</p>
+				<ul>
+					<li><strong>Android</strong>에서 설정 → 개인정보 보호 → 광고에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
+					<li><strong>iPhone</strong>에서 설정 → 개인정보 보호 및 보안 → 추적에서 새싹 영지의 추적 허용을 변경할 수 있습니다. 거절하면 IDFA를 사용하지 않습니다.</li>
+				</ul>
+			</section>
+
+			<section id="security">
+				<h2>11. 안전성 확보 조치</h2>
+				<p>게임 기록은 앱 전용 저장공간에 두고 개발자 서버로 보내지 않습니다. SDK 전송에는 HTTPS를 사용합니다. 운영자는 문의 처리에 필요한 최소한의 정보만 이용하며 지원 메일함에 대한 접근을 개인정보 보호 담당자로 제한합니다.</p>
+			</section>
+
+			<section id="children">
+				<h2>12. 아동의 개인정보</h2>
+				<p>이 게임은 만 13세 이상 일반 이용자를 대상으로 하며 만 13세 미만 아동을 대상으로 설계하지 않았습니다. 연령이나 생년월일을 수집하지 않습니다. 보호자는 아동과 관련된 정보의 확인 또는 삭제를 <a href={privacyMailto}>{SITE.supportEmail}</a>으로 요청할 수 있습니다.</p>
+			</section>
+
+			<section id="officer">
+				<h2>13. 개인정보 보호책임자</h2>
+				<p>개인정보 보호책임자는 바이너리테크 대표(개인정보 보호 담당)입니다. 권리 행사나 개인정보 관련 문의는 <a href={privacyMailto}>{SITE.supportEmail}</a>으로 보내 주세요.</p>
+			</section>
+
+			<section id="remedies">
+				<h2>14. 권익침해 구제 방법</h2>
+				<p>개인정보 침해에 관한 상담·신고 또는 분쟁 조정은 다음 기관에 신청할 수 있습니다.</p>
+				<ul>
+					<li>개인정보분쟁조정위원회 · 1833-6972 · <a href="https://www.kopico.go.kr">www.kopico.go.kr</a></li>
+					<li>개인정보침해신고센터 · 118 · <a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a></li>
+					<li>대검찰청 · 1301 · <a href="https://www.spo.go.kr">www.spo.go.kr</a></li>
+					<li>경찰청 · 182 · <a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a></li>
+				</ul>
+			</section>
+
+			<section id="changes">
+				<h2>15. 방침 변경</h2>
+				<p>처리 항목·목적·업체 등 방침이 바뀌면 공식 사이트와 앱에서 변경 내용과 적용일을 안내합니다. 이전 버전은 <a href={privacyMailto}>{SITE.supportEmail}</a>으로 요청할 수 있습니다.</p>
+				<p><a href={withBase('/en/privacy/saessak/')} hreflang="en" lang="en">Read this policy in English</a></p>
+			</section>
+		</article>
+	</div>
+</BaseLayout>

@@ -32,9 +32,25 @@ const year = new Date().getFullYear();
 				<li><a href={withBase(lang === 'ko' ? '/account-deletion/danta/' : '/en/account-deletion/danta/')}>{lang === 'ko' ? '계정 및 데이터 삭제' : 'Account and data deletion'}</a></li>
 			</ul>
 		</div>
+		<div>
+			<h2>{lang === 'ko' ? '새싹 영지' : 'Sprout Estate'}</h2>
+			<ul>
+				<li><a href={withBase(lang === 'ko' ? '/privacy/saessak/' : '/en/privacy/saessak/')}>{lang === 'ko' ? '개인정보처리방침' : 'Privacy policy'}</a></li>
+				<li><a href={withBase('/terms/saessak/')}>{lang === 'ko' ? '이용약관' : 'Terms (Korean)'}</a></li>
+			</ul>
+		</div>
 	</div>
 	<div class="footer-bottom shell">
 		<p>© {year} {lang === 'ko' ? SITE.nameKo : SITE.nameEn}. All rights reserved.</p>
 		<p>{lang === 'ko' ? '외부 분석·광고·쿠키 추적을 사용하지 않는 정적 사이트' : 'A static site without analytics, ads, or tracking cookies.'}</p>
 	</div>
 </footer>
+
+<style>
+	@media (min-width: 781px) {
+		.footer-grid { grid-template-columns: minmax(12rem, 1.6fr) repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+	}
+	@media (min-width: 561px) and (max-width: 780px) {
+		.footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+</style>
