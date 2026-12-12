@@ -72,4 +72,17 @@ export const dantaProduct = {
 	],
 } as const;
 
-export const products = [dantaProduct] as const;
+export const saessakProduct = {
+	slug: 'saessak',
+	name: '새싹 영지',
+	nameEn: 'Sprout Estate',
+	status: 'preparing' as ProductStatus,
+	featured: false,
+	summary: '순무를 수확하고 공방에서 만든 장비로 원정의 탑에 도전하는 방치형 영지 경영 게임',
+	summaryEn: 'Harvest turnips, craft gear in your workshops and climb the Expedition Tower in this idle farming game.',
+	icon: '/assets/products/saessak/app-icon.webp',
+	featureGraphic: '/assets/products/saessak/feature.webp',
+	platformNote: 'Android · Google Play 준비 중',
+} as const;
+
+export const products = [dantaProduct, saessakProduct] as const;

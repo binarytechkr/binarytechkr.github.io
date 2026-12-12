@@ -3,9 +3,11 @@ import { koNavigation, SITE, withBase } from '../lib/site';
 
 interface Props {
 	lang?: 'ko' | 'en';
+	alternatePath?: string;
 }
 
-const { lang = 'ko' } = Astro.props;
+const { lang = 'ko', alternatePath } = Astro.props;
+const languagePath = alternatePath ?? (lang === 'ko' ? '/en/' : '/');
 const base = import.meta.env.BASE_URL;
 const relativePath = Astro.url.pathname.startsWith(base)
 	? `/${Astro.url.pathname.slice(base.length)}`
@@ -17,7 +19,7 @@ const navigation =
 		? koNavigation.map((item) => ({ ...item, href: withBase(item.path) }))
 		: [
 				{ label: 'Studio', path: '/en/#studio', href: withBase('/en/#studio') },
-				{ label: 'Product', path: '/en/#product', href: withBase('/en/#product') },
+				{ label: 'Games', path: '/en/#product', href: withBase('/en/#product') },
 				{ label: 'Support', path: '/en/#support', href: withBase('/en/#support') },
 			];
 ---
@@ -36,7 +38,7 @@ const navigation =
 			{navigation.map((item) => (
 				<a href={item.href} aria-current={lang === 'ko' && isActive(item.path) ? 'page' : undefined}>{item.label}</a>
 			))}
-			<a class="language-link" href={withBase(lang === 'ko' ? '/en/' : '/')} lang={lang === 'ko' ? 'en' : 'ko'}>
+			<a class="language-link" href={withBase(languagePath)} lang={lang === 'ko' ? 'en' : 'ko'}>
 				{lang === 'ko' ? 'EN' : '한국어'}
 			</a>
 		</nav>

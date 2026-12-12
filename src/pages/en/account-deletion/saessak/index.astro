@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { SITE, mailtoLink, withBase } from '../../../../lib/site';
+
+const request = mailtoLink('[Sprout Estate] Purchase account deletion request')!;
+---
+
+<BaseLayout
+	lang="en"
+	title="Delete your Sprout Estate purchase account and data"
+	description="Use email or the in-game settings to ask Binarytech to delete your Sprout Estate purchase account. Check which records are erased or retained."
+	canonicalPath="/en/account-deletion/saessak/"
+	alternatePath="/account-deletion/saessak/"
+>
+	<header class="legal-hero">
+		<div class="shell">
+			<p class="legal-label">Binarytech · Sprout Estate</p>
+			<h1>Delete your Sprout Estate<br />purchase account and data</h1>
+			<p>You can ask Binarytech to delete your Sprout Estate purchase account and its associated data even if you no longer have the app or cannot sign in.</p>
+			<div class="button-row">
+				<a class="button" href={request}>Request deletion by email</a>
+				<a class="button button-secondary" href="#in-app">See in-app steps</a>
+			</div>
+			<p><a href={request}>{SITE.supportEmail}</a></p>
+		</div>
+	</header>
+	<div class="legal-layout shell">
+		<nav class="legal-toc" aria-label="Account deletion contents">
+			<strong>Contents</strong>
+			<ol>
+				<li><a href="#email">Request by email</a></li>
+				<li><a href="#in-app">Request in the app</a></li>
+				<li><a href="#scope">Deletion and retention</a></li>
+				<li><a href="#local">Clear local progress</a></li>
+			</ol>
+		</nav>
+		<article class="legal-content">
+			<div class="notice-box">
+				<strong>After deletion, you cannot recover your remaining paid gems, tickets or purchases.</strong>
+				<p>Uninstalling the app leaves your purchase account intact. Deleting that account does not issue a refund or delete your Google or Apple account.</p>
+			</div>
+			<section id="email">
+				<h2>1. Request deletion without the app</h2>
+				<p>Email <a href={request}>{SITE.supportEmail}</a> with the subject “[Sprout Estate] Purchase account deletion request”. Include your original sign-in provider (Google on Android or Apple on iPhone) and a reply address. If the button does not open an email app, copy the address into your preferred email service.</p>
+				<p>We may need more information to verify your identity. Never send passwords, verification codes, payment card numbers, identity documents or purchase tokens. We check pending orders before processing deletion. Use the same email address to ask about your request.</p>
+			</section>
+			<section id="in-app">
+				<h2>2. Request deletion in the game</h2>
+				<p>These steps apply to versions that support purchase accounts if you have already linked one.</p>
+				<ol>
+					<li>In Sprout Estate, open <strong>Settings → Delete purchase account</strong>.</li>
+					<li>Read what will be deleted, select <strong>Request deletion</strong> and sign in again with the original account.</li>
+					<li>New purchases pause during processing. Use <strong>Restore Purchases</strong> first if you have a pending order. If the option is missing or you cannot sign in, <a href="#email">request deletion by email</a>.</li>
+				</ol>
+			</section>
+			<section id="scope">
+				<h2>3. What we delete and retain</h2>
+				<p>After verification and resolution of pending orders, we delete your Sprout Estate Firebase authentication account, cloud wallet with paid gem and ticket balances and item ownership, and the deletion request. We also revoke the Apple sign-in authorization where applicable.</p>
+				<p>We remove the account identifier from hashed transaction references and item, grant and cancellation records kept for fraud prevention and refunds. In Korea, required contract, withdrawal, payment and delivery records are kept separately for five years. Complaint and dispute records are retained for three years. We delete these records when their retention periods end. Store order histories are managed separately by Google or Apple.</p>
+				<p>See <a href={withBase('/en/privacy/saessak/#rights')}>privacy requests</a> for help with ads, measurement and support records, and <a href={withBase('/en/privacy/saessak/#retention')}>retention periods</a> for more details.</p>
+			</section>
+			<section id="local">
+				<h2>4. Clear progress and free gems on your device</h2>
+				<p>You may have no purchase account if you played without signing in. Your estate progress stays on your device even after account deletion.</p>
+				<ul>
+					<li><strong>Android</strong> — Go to Settings → Apps → Sprout Estate → Storage → Clear data, or uninstall the app.</li>
+					<li><strong>iPhone</strong> — Go to Settings → General → iPhone Storage → Sprout Estate → Delete App. Offload App keeps your data.</li>
+				</ul>
+				<p>Manage backups separately in your device settings. <a href={withBase('/en/products/saessak/#support')}>Sprout Estate support</a> · <a lang="ko" hreflang="ko" href={withBase('/account-deletion/saessak/')}>한국어 안내</a></p>
+			</section>
+		</article>
+	</div>
+</BaseLayout>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE, mailtoLink, withBase } from '../../../lib/site';
+
+const request = mailtoLink('[새싹 영지] 구매 계정 삭제 요청')!;
+---
+
+<BaseLayout
+	title="새싹 영지 구매 계정 및 데이터 삭제"
+	description="바이너리테크 새싹 영지의 구매 계정과 연결 데이터를 앱이나 이메일로 삭제 요청하는 방법, 삭제되는 정보와 남는 기록을 확인하세요."
+	canonicalPath="/account-deletion/saessak/"
+	alternatePath="/en/account-deletion/saessak/"
+>
+	<header class="legal-hero">
+		<div class="shell">
+			<p class="legal-label">Binarytech · Sprout Estate</p>
+			<h1>새싹 영지<br />구매 계정 및 데이터 삭제</h1>
+			<p>바이너리테크의 새싹 영지에서 연결한 구매 계정과 관련 데이터의 삭제를 요청할 수 있습니다. 앱을 지웠거나 로그인할 수 없어도 아래 메일로 신청할 수 있습니다.</p>
+			<div class="button-row">
+				<a class="button" href={request}>이메일로 삭제 요청</a>
+				<a class="button button-secondary" href="#in-app">게임에서 요청하는 방법</a>
+			</div>
+			<p><a href={request}>{SITE.supportEmail}</a></p>
+		</div>
+	</header>
+	<div class="legal-layout shell">
+		<nav class="legal-toc" aria-label="삭제 안내 목차">
+			<strong>목차</strong>
+			<ol>
+				<li><a href="#email">이메일로 요청</a></li>
+				<li><a href="#in-app">게임에서 요청</a></li>
+				<li><a href="#scope">삭제되는 정보와 보관 기간</a></li>
+				<li><a href="#local">기기 데이터 삭제</a></li>
+			</ol>
+		</nav>
+		<article class="legal-content">
+			<div class="notice-box">
+				<strong>계정을 삭제하면 남은 유료 보석·변경권과 구매 상품을 복구할 수 없습니다.</strong>
+				<p>앱을 지워도 구매 계정은 유지됩니다. 계정 삭제는 <a href={withBase('/support/#saessak-refunds')}>스토어 환불</a>과 별도이며 Google·Apple 계정 자체는 삭제되지 않습니다.</p>
+			</div>
+			<section id="email">
+				<h2>1. 앱 없이 이메일로 요청하기</h2>
+				<p>제목에 ‘[새싹 영지] 구매 계정 삭제 요청’을 적고, 구매 때 이용한 로그인 방식(Android는 Google, iPhone은 Apple)과 회신받을 이메일 주소를 <a href={request}>{SITE.supportEmail}</a>으로 보내 주세요. 메일 앱이 열리지 않으면 주소를 복사해 직접 보내세요.</p>
+				<p>본인 확인에 필요한 경우 추가 정보를 요청합니다. 비밀번호·인증 코드·카드번호·신분증·구매 토큰은 보내지 마세요. 확인 중인 주문이 있으면 먼저 결제 상태를 확인합니다. 처리 상황이나 결과는 같은 주소로 문의할 수 있습니다.</p>
+			</section>
+			<section id="in-app">
+				<h2>2. 게임에서 요청하기</h2>
+				<p>구매 계정 기능이 제공되는 버전에서 연결한 계정이 있을 때 이용할 수 있습니다.</p>
+				<ol>
+					<li>새싹 영지에서 <strong>설정 → 구매 계정 삭제 요청</strong>을 선택하세요.</li>
+					<li>삭제 범위를 읽고 <strong>삭제 요청</strong>을 누른 뒤 처음 연결한 계정으로 다시 로그인하세요.</li>
+					<li>접수되면 처리 중 새로운 구매가 중단됩니다. 미처리 주문이 있으면 <strong>구매 복구</strong>를 먼저 진행하세요. 메뉴가 보이지 않거나 재로그인이 어려우면 <a href="#email">이메일로 신청</a>하세요.</li>
+				</ol>
+			</section>
+			<section id="scope">
+				<h2>3. 삭제되는 정보와 보관 기간</h2>
+				<p>본인 확인과 미처리 주문 정산 후 새싹 영지의 Firebase 인증 계정, 서버에 저장한 유료 보석·변경권 잔액과 상품 보유 내역, 삭제 요청을 지웁니다. Apple로 로그인한 경우에는 로그인 연결도 해제합니다.</p>
+				<p>거래 중복 방지와 환불 확인을 위한 거래 식별자의 해시와 상품·지급·취소 기록에서 계정 식별자를 제거합니다. 한국에서 법령상 보관해야 하는 계약·청약 철회·결제·공급 기록은 5년, 소비자 불만·분쟁 처리 기록은 3년간 분리해 보관한 뒤 파기합니다. 스토어가 직접 보관하는 주문 내역은 해당 스토어의 정책을 따릅니다.</p>
+				<p>광고·측정 관련 기록이나 문의 내역에 대한 삭제 요청은 <a href={withBase('/privacy/saessak/#rights')}>개인정보 권리 행사 안내</a>를 확인하세요. <a href={withBase('/privacy/saessak/#retention')}>인증 정보 등 보관 기간</a>도 확인할 수 있습니다.</p>
+			</section>
+			<section id="local">
+				<h2>4. 기기에 남은 영지와 무료 보석 지우기</h2>
+				<p>로그인 없이 플레이했다면 구매 계정이 없을 수 있습니다. 구매 계정을 삭제해도 기기에 저장한 영지 진행은 남습니다.</p>
+				<ul>
+					<li><strong>Android</strong>에서는 설정 → 앱 → 새싹 영지 → 저장공간 → 데이터 삭제를 선택하거나 앱을 제거하세요.</li>
+					<li><strong>iPhone</strong>에서는 설정 → 일반 → iPhone 저장 공간 → 새싹 영지 → 앱 삭제를 선택하세요. 앱 정리하기는 데이터를 남깁니다.</li>
+				</ul>
+				<p>별도의 백업 사본은 기기의 백업 설정에서 관리하세요. <a href={withBase('/support/#saessak')}>새싹 영지 고객지원</a> · <a lang="en" hreflang="en" href={withBase('/en/account-deletion/saessak/')}>Read in English</a></p>
+			</section>
+		</article>
+	</div>
+</BaseLayout>

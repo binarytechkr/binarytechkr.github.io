@@ -1,5 +1,5 @@
 ---
-import { dantaProduct } from '../data/products';
+import { dantaProduct, saessakProduct } from '../data/products';
 import { BUSINESS, SITE, withBase } from '../lib/site';
 
 interface Props {
@@ -19,9 +19,9 @@ const year = new Date().getFullYear();
 		<div>
 			<h2>{lang === 'ko' ? '바로가기' : 'Explore'}</h2>
 			<ul>
-				<li><a href={withBase('/products/')}>{lang === 'ko' ? '제품' : 'Products'}</a></li>
-				<li><a href={withBase('/about/')}>{lang === 'ko' ? '회사 소개' : 'About'}</a></li>
-				<li><a href={withBase('/support/')}>{lang === 'ko' ? '고객지원' : 'Support'}</a></li>
+				<li><a href={withBase(lang === 'ko' ? '/products/' : '/en/#product')}>{lang === 'ko' ? '제품' : 'Products'}</a></li>
+				<li><a href={withBase(lang === 'ko' ? '/about/' : '/en/#studio')}>{lang === 'ko' ? '회사 소개' : 'About'}</a></li>
+				<li><a href={withBase(lang === 'ko' ? '/support/' : '/en/#support')}>{lang === 'ko' ? '고객지원' : 'Support'}</a></li>
 			</ul>
 		</div>
 		<div>
@@ -33,10 +33,12 @@ const year = new Date().getFullYear();
 			</ul>
 		</div>
 		<div>
-			<h2>{lang === 'ko' ? '새싹 영지' : 'Sprout Estate'}</h2>
+			<h2>{lang === 'ko' ? saessakProduct.name : saessakProduct.nameEn}</h2>
 			<ul>
+				<li><a href={withBase(lang === 'ko' ? '/products/saessak/' : '/en/products/saessak/')}>{lang === 'ko' ? '게임 소개' : 'Game overview'}</a></li>
 				<li><a href={withBase(lang === 'ko' ? '/privacy/saessak/' : '/en/privacy/saessak/')}>{lang === 'ko' ? '개인정보처리방침' : 'Privacy policy'}</a></li>
 				<li><a href={withBase('/terms/saessak/')}>{lang === 'ko' ? '이용약관' : 'Terms (Korean)'}</a></li>
+				<li><a href={withBase(lang === 'ko' ? '/account-deletion/saessak/' : '/en/account-deletion/saessak/')}>{lang === 'ko' ? '구매 계정 및 데이터 삭제' : 'Account and data deletion'}</a></li>
 			</ul>
 		</div>
 	</div>

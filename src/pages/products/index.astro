@@ -8,11 +8,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 <BaseLayout title="제품" description="바이너리테크가 실제로 준비하고 있는 게임과 앱을 출시 상태와 함께 확인하세요." canonicalPath="/products/">
 	<header class="page-hero">
-		<div class="shell"><p class="eyebrow">Products</p><h1>실제로 만들고 있는 제품만<br />분명한 상태와 함께 소개합니다.</h1><p>출시, 출시 준비 중, 개발 중을 구분하고 공개할 수 있는 기능과 자료만 제품 페이지에 올립니다.</p></div>
+		<div class="shell"><p class="eyebrow">Products</p><h1>바이너리테크의 게임</h1><p>오늘도 단타는 Android와 iOS에서, 새싹 영지는 출시 전 미리보기로 만나보세요.</p></div>
 	</header>
 	<section class="content-section surface-section">
 		<div class="shell">
-			<SectionHeading eyebrow="Status system" title="제품 상태를 이렇게 구분합니다" description="카드의 상태는 마케팅 문구가 아니라 현재 공개 가능한 단계입니다." />
+			<SectionHeading eyebrow="Status system" title="제품 상태를 이렇게 구분합니다" description="게임별로 배포 상태를 확인할 수 있습니다." />
 			<div class="status-guide">
 				<div><StatusPill status="released" /><p>공식 다운로드 경로가 공개된 제품</p></div>
 				<div><StatusPill status="preparing" /><p>제품은 확인 가능하지만 공식 배포 전인 제품</p></div>
@@ -22,7 +22,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 	</section>
 	<section class="content-section">
 		<div class="shell">
-			<SectionHeading eyebrow="Current lineup" title="현재 제품" description="오늘도 단타의 제품 소개와 공식 다운로드 링크를 확인할 수 있습니다." />
+			<SectionHeading eyebrow="Current lineup" title="현재 제품" description="게임 화면과 플레이 방법, 고객지원 정보를 확인하세요." />
 			<div class="products-grid">{products.map((product) => <ProductCard product={product} />)}</div>
 		</div>
 	</section>
