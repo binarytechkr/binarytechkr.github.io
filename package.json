@@ -12,18 +12,19 @@
     "check": "astro check",
     "check:html": "html-validate \"dist/**/*.html\"",
     "check:links": "node scripts/check-links.mjs",
-    "validate": "astro check && astro build && html-validate \"dist/**/*.html\" && node scripts/check-links.mjs",
+    "check:exposure": "node scripts/check-exposure.mjs",
+    "validate": "astro check && astro build && html-validate \"dist/**/*.html\" && node scripts/check-links.mjs && node scripts/check-exposure.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.2.6"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
   },
   "packageManager": "pnpm@11.19.0",
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "html-validate": "^11.10.0",
+    "@astrojs/check": "^0.9.12",
+    "html-validate": "^11.30.0",
     "typescript": "^5.9.3"
   }
 }

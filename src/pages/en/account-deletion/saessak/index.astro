@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { SITE, mailtoLink, withBase } from '../../../../lib/site';
+import { mailLink, withBase } from '../../../../lib/site';
 
-const request = mailtoLink('[Sprout Estate] Purchase account deletion request')!;
+const requestSubject = '[Sprout Estate] Purchase account deletion request';
 ---
 
 <BaseLayout
@@ -18,10 +18,10 @@ const request = mailtoLink('[Sprout Estate] Purchase account deletion request')!
 			<h1>Delete your Sprout Estate<br />purchase account and data</h1>
 			<p>You can ask Binarytech to delete your Sprout Estate purchase account and its associated data even if you no longer have the app or cannot sign in.</p>
 			<div class="button-row">
-				<a class="button" href={request}>Request deletion by email</a>
+				<a class="button" {...mailLink('open', 'en', requestSubject)}>Request deletion by email</a>
 				<a class="button button-secondary" href="#in-app">See in-app steps</a>
 			</div>
-			<p><a href={request}>{SITE.supportEmail}</a></p>
+			<p><a {...mailLink('show', 'en', requestSubject)}>Show email address</a></p>
 		</div>
 	</header>
 	<div class="legal-layout shell">
@@ -36,12 +36,12 @@ const request = mailtoLink('[Sprout Estate] Purchase account deletion request')!
 		</nav>
 		<article class="legal-content">
 			<div class="notice-box">
-				<strong>After deletion, you cannot recover your remaining paid gems, tickets or purchases.</strong>
-				<p>Uninstalling the app leaves your purchase account intact. Deleting that account does not issue a refund or delete your Google or Apple account.</p>
+				<strong>After deletion, you cannot recover your remaining paid gems, tickets or items bought with paid gems.</strong>
+				<p>Uninstalling the app leaves your purchase account intact. Deleting that account does not issue a refund or delete your Google or Apple account. If you want a refund, request it before you ask for deletion. If you bought the ad skip pass or the autumn harvest decoration pack, you can reconnect it to a new purchase account with the same store account. Once deletion is complete, use Settings → Restore Purchases.</p>
 			</div>
 			<section id="email">
 				<h2>1. Request deletion without the app</h2>
-				<p>Email <a href={request}>{SITE.supportEmail}</a> with the subject “[Sprout Estate] Purchase account deletion request”. Include your original sign-in provider (Google on Android or Apple on iPhone) and a reply address. If the button does not open an email app, copy the address into your preferred email service.</p>
+				<p>Email <a {...mailLink('inline', 'en', requestSubject)}>our support address</a> with the subject “[Sprout Estate] Purchase account deletion request”. Include your original sign-in provider (Google on Android or Apple on iPhone) and a reply address. If the button does not open an email app, copy the address into your preferred email service.</p>
 				<p>We may need more information to verify your identity. Never send passwords, verification codes, payment card numbers, identity documents or purchase tokens. We check pending orders before processing deletion. Use the same email address to ask about your request.</p>
 			</section>
 			<section id="in-app">
@@ -56,7 +56,7 @@ const request = mailtoLink('[Sprout Estate] Purchase account deletion request')!
 			<section id="scope">
 				<h2>3. What we delete and retain</h2>
 				<p>After verification and resolution of pending orders, we delete your Sprout Estate Firebase authentication account, cloud wallet with paid gem and ticket balances and item ownership, and the deletion request. We also revoke the Apple sign-in authorization where applicable.</p>
-				<p>We remove the account identifier from hashed transaction references and item, grant and cancellation records kept for fraud prevention and refunds. In Korea, required contract, withdrawal, payment and delivery records are kept separately for five years. Complaint and dispute records are retained for three years. We delete these records when their retention periods end. Store order histories are managed separately by Google or Apple.</p>
+				<p>We remove the account identifier from hashed transaction references and item, grant and cancellation records kept for fraud prevention and refunds. We keep a hash derived from the account identifier and the deletion time to confirm the deletion and reconnect permanent items. In Korea, required contract, withdrawal, payment and delivery records are kept separately for five years. Complaint and dispute records are retained for three years. We delete these records when their retention periods end. Store order histories are managed separately by Google or Apple.</p>
 				<p>See <a href={withBase('/en/privacy/saessak/#rights')}>privacy requests</a> for help with ads, measurement and support records, and <a href={withBase('/en/privacy/saessak/#retention')}>retention periods</a> for more details.</p>
 			</section>
 			<section id="local">

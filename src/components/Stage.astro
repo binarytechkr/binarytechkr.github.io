@@ -1,0 +1,355 @@
+---
+/**
+ * 게임 하나를 화면 폭 전체로 보여 주는 무대.
+ * 그림형(단타·카드 원정대·새싹 영지)은 큰 그림 위에, 화면형(고래칸·뽑기파티)은 실제 화면 옆에 소개를 놓는다.
+ */
+import { storeLabels, type Game, type Lang } from '../data/games';
+import { localePath, withBase } from '../lib/site';
+import PartyArt from './PartyArt.astro';
+
+interface Props {
+	game: Game;
+	lang: Lang;
+	/** 상세 첫 화면이면 h1과 큰 글자를 쓴다. */
+	hero?: boolean;
+}
+
+const { game, lang, hero = false } = Astro.props;
+const ko = lang === 'ko';
+const Heading = hero ? 'h1' : 'h2';
+const asset = (path: string) => withBase(`/assets/games/${game.slug}/${path}`);
+const wide = {
+	danta: { file: 'wide', width: 1536, height: 1024 },
+	cardbound: { file: 'hero', width: 1672, height: 941 },
+	saessak: { file: 'wide', width: 1672, height: 941 },
+}[game.slug as string];
+const stageScreens = (game.stageScreens ?? []).map((file) => game.screens.find((screen) => screen.file === file)!);
+const loading = hero ? 'eager' : 'lazy';
+const detailPath = withBase(localePath(lang, `/products/${game.slug}/`));
+---
+
+<section class:list={['stage', `g-${game.slug}`, wide ? 'stage-wide' : 'stage-screens', { 'stage-hero': hero }]} aria-labelledby={`stage-${game.slug}`}>
+	{wide && (
+		<img
+			class="stage-image"
+			src={asset(`${wide.file}.webp`)}
+			srcset={`${asset(`${wide.file}-960.webp`)} 960w, ${asset(`${wide.file}.webp`)} ${wide.width}w`}
+			sizes="100vw"
+			width={wide.width}
+			height={wide.height}
+			alt=""
+			loading={loading}
+		/>
+	)}
+	<div class="stage-inner shell">
+		<div class="stage-copy">
+			<div class="stage-name">
+				<img src={asset('icon.webp')} width="256" height="256" alt="" loading={loading} />
+				<Heading id={`stage-${game.slug}`}>{game.name[lang]}</Heading>
+			</div>
+			<p class="stage-line">{game.line[lang]}</p>
+			<p class="stage-lead">{game.lead[lang]}</p>
+			<ul class="stage-meta">
+				<li>{game.platforms[lang]}</li>
+				<li>{game.price[lang]}</li>
+			</ul>
+			<div class="actions">
+				{hero ? (
+					<>
+						{game.stores.map((store) => <a class="button" href={store.href[lang]}>{ko ? `${storeLabels[store.id]}에서 받기` : `Get it on ${store.id === 'apple' ? 'the ' : ''}${storeLabels[store.id]}`}</a>)}
+						{game.stores.length === 0 && <a class="button" href="#screens">{ko ? '게임 화면 보기' : 'See the game'}</a>}
+						{game.trailer && <a class="button button-secondary" href={game.trailer[lang]}>{ko ? '트레일러 보기' : 'Watch the trailer'}</a>}
+					</>
+				) : (
+					<>
+						<a class="button" href={detailPath}>{ko ? '게임 살펴보기' : 'Explore the game'}<span class="visually-hidden">{ko ? `: ${game.name.ko}` : `: ${game.name.en}`}</span></a>
+						{game.stores.map((store) => <a class="button button-secondary" href={store.href[lang]}>{storeLabels[store.id]}<span class="visually-hidden">{ko ? `에서 ${game.name.ko} 받기` : `: ${game.name.en}`}</span></a>)}
+					</>
+				)}
+			</div>
+			{game.status === 'preparing' && (
+				<p class="stage-note">{ko ? 'Google Play 출시를 준비하고 있습니다. 다운로드 링크는 출시 후 이곳에 올립니다.' : 'We’re preparing for release on Google Play. The download link will appear here at launch.'}</p>
+			)}
+		</div>
+		{!wide && (
+			<div class:list={['stage-visual', { pair: stageScreens.length === 2 }]}>
+				{game.slug === 'party-picker' && <PartyArt class="stage-party" />}
+				{stageScreens.map((screen) => (
+					<img
+						class="stage-screen"
+						src={asset(`${lang}/${screen.file}.webp`)}
+						width={game.screenSize.width}
+						height={game.screenSize.height}
+						alt={screen.alt[lang]}
+						loading={loading}
+					/>
+				))}
+				{game.slug === 'goraekan' && <img class="stage-whale" src={asset('whale.webp')} width="900" height="900" alt="" loading={loading} />}
+			</div>
+		)}
+	</div>
+</section>
+
+<style>
+	.stage {
+		position: relative;
+		overflow: hidden;
+		background: var(--g-bg);
+		color: var(--g-ink);
+	}
+
+	.stage :focus-visible {
+		outline-color: var(--g-ink);
+	}
+
+	.stage-inner {
+		position: relative;
+		display: grid;
+	}
+
+	.stage-copy {
+		display: grid;
+		max-width: 36rem;
+		align-content: start;
+		justify-items: start;
+	}
+
+	.stage-name {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		margin-bottom: clamp(1rem, 2vw, 1.6rem);
+	}
+
+	.stage-name img {
+		width: clamp(3rem, 4vw, 3.75rem);
+		border-radius: 24%;
+	}
+
+	.stage-name :is(h1, h2) {
+		font-size: clamp(1.3rem, 2vw, 1.75rem);
+		letter-spacing: -0.03em;
+	}
+
+	.stage-line {
+		font-size: clamp(2.1rem, 4.4vw, 3.9rem);
+		font-weight: 850;
+		letter-spacing: -0.04em;
+		line-height: 1.12;
+		text-wrap: balance;
+	}
+
+	.stage-hero .stage-line {
+		font-size: clamp(2.35rem, 5vw, 4.6rem);
+	}
+
+	.stage-lead {
+		max-width: 33rem;
+		margin-top: 1.25rem;
+		color: var(--g-mute);
+		font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+		font-weight: 500;
+	}
+
+	.stage-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 1.25rem;
+		margin-block: 1.1rem 1.6rem;
+		padding: 0;
+		font-size: 0.98rem;
+		font-weight: 650;
+		list-style: none;
+	}
+
+	.stage-note {
+		margin-top: 1rem;
+		font-size: 0.98rem;
+		font-weight: 600;
+	}
+
+	/* 그림형 */
+	.stage-image {
+		width: 100%;
+	}
+
+	@media (min-width: 901px) {
+		.stage-wide {
+			min-height: clamp(38rem, 54vw, 58rem);
+		}
+
+		.stage-wide .stage-image {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		.stage-wide.g-danta .stage-image {
+			object-position: 50% 0;
+		}
+
+		.stage-wide.g-cardbound .stage-image {
+			inset-inline-start: auto;
+			right: 0;
+			width: 74%;
+			object-position: 46% 50%;
+			mask-image: linear-gradient(to right, transparent, #000 34%);
+		}
+
+		.stage-wide.g-saessak .stage-image {
+			object-position: 60% 70%;
+		}
+
+		.stage-wide .stage-inner {
+			padding-block: clamp(3.5rem, 6vw, 6.5rem);
+		}
+
+		.stage-wide.g-cardbound .stage-inner {
+			min-height: clamp(38rem, 54vw, 58rem);
+			align-items: center;
+		}
+
+		.stage-wide .stage-copy {
+			max-width: min(36rem, 44vw);
+		}
+
+		.stage-wide.g-cardbound .stage-copy {
+			max-width: min(31rem, 36vw);
+		}
+
+		.stage-wide.g-saessak :is(.stage-lead, .stage-note) {
+			max-width: min(33rem, 36vw);
+		}
+
+		.stage-wide.g-saessak .stage-meta {
+			flex-direction: column;
+		}
+
+		.stage-wide.g-cardbound .stage-line {
+			font-size: clamp(2.1rem, 3.5vw, 3.4rem);
+		}
+	}
+
+	/* 화면형 */
+	.stage-screens .stage-inner {
+		grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+		gap: clamp(2rem, 5vw, 5.5rem);
+		align-items: center;
+	}
+
+	.stage-screens .stage-copy {
+		padding-block: var(--band);
+	}
+
+	.stage-visual {
+		position: relative;
+		display: grid;
+		height: 100%;
+		min-height: clamp(34rem, 46vw, 46rem);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(0.7rem, 1.4vw, 1.4rem);
+	}
+
+	.stage-screen {
+		width: 100%;
+		border-radius: clamp(0.9rem, 1.6vw, 1.5rem);
+	}
+
+	.stage-screen:nth-of-type(1) { margin-top: clamp(7rem, 11vw, 11rem); }
+	.stage-screen:nth-of-type(2) { margin-top: clamp(3rem, 5vw, 5rem); }
+	.stage-screen:nth-of-type(3) { margin-top: clamp(9rem, 14vw, 14rem); }
+
+	.g-goraekan {
+		background: linear-gradient(#0a87a5, #065d78 70%);
+	}
+
+	.pair {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		padding-left: 14%;
+	}
+
+	.pair .stage-screen:nth-of-type(1) { margin-top: clamp(5rem, 8vw, 8rem); }
+	.pair .stage-screen:nth-of-type(2) { margin-top: clamp(2rem, 3.4vw, 3.5rem); }
+
+	.stage-whale {
+		position: absolute;
+		bottom: 0;
+		left: -15%;
+		width: 52%;
+		max-width: none;
+		filter: drop-shadow(0 1.2rem 1.4rem rgb(3 40 55 / 38%));
+	}
+
+	.g-party-picker .stage-screen {
+		position: relative;
+		border: 3px solid #23261f;
+	}
+
+	.stage-visual :global(.stage-party) {
+		position: absolute;
+		top: -7%;
+		left: -10%;
+		width: 124%;
+		max-width: none;
+		height: auto;
+		overflow: visible;
+	}
+
+	@media (max-width: 900px) {
+		.stage-wide {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.stage-wide .stage-image {
+			height: clamp(16rem, 62vw, 30rem);
+			object-fit: cover;
+		}
+
+		.stage-wide.g-danta .stage-image { object-position: 88% 30%; }
+		.stage-wide.g-cardbound .stage-image { object-position: 52% 50%; }
+		.stage-wide.g-saessak .stage-image { object-position: 84% 60%; }
+
+		.stage-wide .stage-inner {
+			padding-block: 2rem clamp(3rem, 9vw, 4.5rem);
+		}
+
+		.stage-screens .stage-inner {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.stage-screens .stage-copy {
+			padding-block: clamp(3rem, 9vw, 4.5rem) 0;
+		}
+
+		.stage-visual {
+			height: clamp(20rem, 78vw, 38rem);
+			min-height: 0;
+			margin-top: 1.75rem;
+		}
+
+		.stage-visual :global(.stage-party) {
+			top: -17vw;
+		}
+
+		.stage-screen:nth-of-type(1) { margin-top: 4.5rem; }
+		.stage-screen:nth-of-type(2) { margin-top: 2.25rem; }
+		.stage-screen:nth-of-type(3) { margin-top: 6rem; }
+
+		.pair {
+			height: clamp(23rem, 96vw, 44rem);
+			padding-left: 8%;
+			margin-top: 0;
+		}
+
+		.stage-whale {
+			left: -3%;
+			width: 44%;
+		}
+
+		.pair .stage-screen:nth-of-type(1) { margin-top: 5rem; }
+		.pair .stage-screen:nth-of-type(2) { margin-top: 2.5rem; }
+	}
+</style>

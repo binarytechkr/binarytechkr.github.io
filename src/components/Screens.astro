@@ -1,0 +1,63 @@
+---
+/** 실제 게임 화면을 옆으로 넘겨 보는 목록 */
+import type { Game, Lang } from '../data/games';
+import { withBase } from '../lib/site';
+
+interface Props {
+	game: Game;
+	lang: Lang;
+}
+
+const { game, lang } = Astro.props;
+const { width, height } = game.screenSize;
+---
+
+<div class:list={['screens', { landscape: width > height }]}>
+	<ul tabindex="0" aria-label={lang === 'ko' ? `${game.name.ko} 화면. 옆으로 넘겨 볼 수 있습니다.` : `${game.name.en} screenshots. Scroll sideways for more.`}>
+		{game.screens.map((screen) => (
+			<li>
+				<figure>
+					<img src={withBase(`/assets/games/${game.slug}/${lang}/${screen.file}.webp`)} width={width} height={height} alt={screen.alt[lang]} loading="lazy" decoding="async" />
+					<figcaption>{screen.caption[lang]}</figcaption>
+				</figure>
+			</li>
+		))}
+	</ul>
+</div>
+
+<style>
+	.screens ul {
+		display: flex;
+		gap: clamp(1rem, 1.8vw, 1.75rem);
+		padding: 0.25rem max(var(--gutter), calc((100% - 82rem) / 2)) 1.25rem;
+		overflow-x: auto;
+		list-style: none;
+		scroll-padding-inline: max(var(--gutter), calc((100% - 82rem) / 2));
+		scroll-snap-type: x proximity;
+	}
+
+	.screens li {
+		width: clamp(13rem, 19vw, 17rem);
+		flex: none;
+		scroll-snap-align: start;
+	}
+
+	.landscape li {
+		width: clamp(19rem, 44vw, 38rem);
+	}
+
+	img {
+		width: 100%;
+		border-radius: clamp(0.8rem, 1.3vw, 1.2rem);
+	}
+
+	.landscape img {
+		border-radius: 0.7rem;
+	}
+
+	figcaption {
+		margin-top: 0.85rem;
+		font-weight: 600;
+		line-height: 1.45;
+	}
+</style>

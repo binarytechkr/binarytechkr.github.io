@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { SITE, mailtoLink, withBase } from '../../../lib/site';
+import { mailLink, withBase } from '../../../lib/site';
 
-const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
+const privacySubject = '[오늘도 단타] 개인정보 문의';
 ---
 
 <BaseLayout
 	title="오늘도 단타 개인정보처리방침"
-	description="오늘도 단타의 Android·iOS 개인정보처리방침: 로그인, 지갑, Google Play·App Store 결제, 광고 추적 동의와 데이터 삭제 안내."
+	description="오늘도 단타의 Android·iOS 개인정보처리방침: 로그인, 지갑, Google Play·App Store 결제, 오늘의 순위, 광고와 데이터 삭제 안내."
 	canonicalPath="/privacy/danta/"
 	alternatePath="/en/privacy/danta/"
 	type="article"
@@ -18,7 +18,7 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 			<h1>오늘도 단타<br />개인정보처리방침</h1>
 			<p>바이너리테크(Binarytech)는 오늘도 단타 이용 과정에서 처리되는 데이터와 이용자의 선택권을 다음과 같이 안내합니다.</p>
 			<div class="legal-meta">
-				<span>최종 갱신일: 2026-11-21</span>
+				<span>최종 갱신일: 2026-12-24</span>
 				<span>시행일: 개정 방침 게시일부터</span>
 				<span>Android 패키지: com.binarytech.dantagame</span>
 			</div>
@@ -31,6 +31,7 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 			<ol>
 				<li><a href="#scope">적용 범위와 운영자</a></li>
 				<li><a href="#ios">iOS에서 처리하는 데이터</a></li>
+				<li><a href="#ranking">오늘의 순위 데이터</a></li>
 				<li><a href="#summary">데이터 처리 요약</a></li>
 				<li><a href="#local">기기 로컬 데이터</a></li>
 				<li><a href="#account">Google 로그인과 Firebase</a></li>
@@ -46,7 +47,7 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 		<article class="legal-content">
 			<div class="notice-box">
 				<strong>무료 플레이에는 로그인이 필요하지 않습니다.</strong>
-				<p>게임 진행과 환경설정은 기본적으로 기기에 저장됩니다. 계정 연결, 구매·복원 또는 광고 기능을 사용하는 경우 아래에 명시한 데이터가 해당 플랫폼의 Google·Firebase·Apple 서비스에서 처리됩니다. iOS에서도 로그인, 인앱 결제, 광고 기능을 제공합니다.</p>
+				<p>게임 진행과 환경설정은 기본적으로 기기에 저장됩니다. 계정 연결, 구매·복원, 오늘의 순위 참가 또는 광고 기능을 사용하는 경우 아래에 명시한 데이터가 해당 플랫폼의 Google·Firebase·Apple 서비스에서 처리됩니다. iOS에서도 로그인, 인앱 결제, 광고 기능을 제공합니다.</p>
 			</div>
 
 			<section id="scope">
@@ -56,9 +57,9 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 					<li><strong>운영자:</strong> 바이너리테크(Binarytech)</li>
 					<li><strong>앱 이름:</strong> 오늘도 단타(Daily Trader: Stock Game)</li>
 					<li><strong>Android 패키지:</strong> com.binarytech.dantagame</li>
-					<li><strong>개인정보 문의:</strong> <a href={privacyMailto}>{SITE.supportEmail}</a></li>
+					<li><strong>개인정보 문의:</strong> <a {...mailLink('show', 'ko', privacySubject)}>이메일 주소 보기</a></li>
 				</ul>
-				<p>Google 계정 연결은 선택 사항입니다. 계정을 연결하지 않아도 무료 게임을 플레이할 수 있으며, 계정 기능은 서버 다이아 지갑, 유료 꾸미기, 구매·복원과 계정 삭제에 사용됩니다.</p>
+				<p>계정 연결은 선택 사항입니다. Android는 Google, iOS는 Apple 또는 Google 계정을 사용합니다. 계정을 연결하지 않아도 무료 게임을 플레이할 수 있으며, 계정 기능은 서버 다이아 지갑, 유료 꾸미기, 구매·복원, 오늘의 순위 참가와 계정 삭제에 사용됩니다.</p>
 			</section>
 
 			<section id="ios">
@@ -69,12 +70,34 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 				<h3>App Store 인앱 결제</h3>
 				<p>iOS의 다이아 충전팩과 일회성 광고 제거 상품은 App Store 인앱 결제로 제공합니다. 구매 확인·복원, 다이아 지급, 광고 제거 권한, 환불·취소와 중복 지급 방지를 위해 상품 ID, 거래 ID·원거래 ID, 구매 시각·상태, 서명된 거래 정보 또는 영수증, 계정 연결 식별자를 Apple과 Firebase 서버에서 처리할 수 있습니다. 거래 무결성에 필요한 최소 기록은 해당 목적 또는 법적 의무가 끝날 때까지 분리 보관하며, 목적이 끝나면 삭제하거나 복원 불가능하게 처리합니다.</p>
 				<p>카드번호·결제수단·Apple 계정 비밀번호는 바이너리테크가 수집하지 않습니다. Apple이 관리하는 결제 기록은 Apple 정책을 따릅니다. 앱 계정 삭제나 앱 삭제만으로 구매가 환불되지는 않으며, 환불은 <a href="https://support.apple.com/118223">Apple 환불 안내</a>를 이용하세요. Google Play와 App Store 사이의 구매 이전이나 복원은 자동으로 보장되지 않습니다.</p>
-				<h3>광고와 추적 동의(ATT)</h3>
-				<p>iOS에서 AdMob 광고를 제공할 때 SDK는 IP 주소와 그로부터 추정되는 대략적 위치, 광고 조회·상호작용, 앱·SDK 진단 및 기기·앱 식별자를 광고 제공·측정과 부정사용 방지에 처리할 수 있습니다. Apple 기준의 다른 회사 앱·웹사이트 간 추적 또는 광고 식별자(IDFA) 접근이 필요한 경우 먼저 App Tracking Transparency(ATT) 권한을 요청하며, 허용하지 않으면 해당 추적과 IDFA 접근을 하지 않습니다. 추적을 거절해도 무료 게임을 이용할 수 있으며, 추적 없는 광고가 표시될 수 있습니다.</p>
-				<p>ATT 선택은 iPhone의 <strong>설정 → 개인정보 보호 및 보안 → 추적</strong>에서 변경할 수 있습니다. 지역별 광고 동의(UMP)와 ATT는 별개이므로 필요한 동의를 각각 받습니다. 추적 거절이 모든 광고 데이터 처리를 중단하는 것은 아닙니다. 자세한 기준은 <a href="https://developer.apple.com/app-store/user-privacy-and-data-use/">Apple 추적 동의 안내</a>와 <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">AdMob iOS 데이터 안내</a>에서 확인할 수 있습니다.</p>
+				<h3>광고와 추적</h3>
+				<p>iOS에서 AdMob 광고를 제공할 때 SDK는 IP 주소와 그로부터 추정되는 대략적 위치, 광고 조회·상호작용, 앱·SDK 진단 및 기기·앱 식별자를 광고 제공·측정과 부정사용 방지에 처리할 수 있습니다. 현재 iOS 버전은 개인 맞춤이 아닌 광고만 요청합니다. App Tracking Transparency(ATT) 권한을 요청하지 않으며, 광고 식별자(IDFA)를 사용하거나 다른 회사의 앱·웹사이트에 걸쳐 이용자를 추적하지 않습니다.</p>
+				<p>기기의 추적 설정은 iPhone의 <strong>설정 → 개인정보 보호 및 보안 → 추적</strong>에서 관리할 수 있습니다. 지역별 광고 동의(UMP)는 ATT와 별개이며, 필요한 지역에서 따로 받습니다. IDFA를 사용하지 않아도 위에 적은 광고 데이터 처리는 이루어질 수 있습니다. 자세한 기준은 <a href="https://developer.apple.com/app-store/user-privacy-and-data-use/">Apple 추적 동의 안내</a>와 <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">AdMob iOS 데이터 안내</a>에서 확인할 수 있습니다.</p>
 				<h3>기기 데이터와 삭제</h3>
 				<p>iOS의 게임 진행과 설정도 기기의 앱 전용 저장공간을 사용합니다. 로컬 데이터는 <strong>설정 → 일반 → iPhone 저장 공간 → 오늘도 단타 → 앱 삭제</strong>에서 지울 수 있습니다. <strong>앱 정리하기</strong>나 홈 화면에서 제거만으로는 데이터가 삭제되지 않습니다. 기기·iCloud 백업에 남은 사본은 Apple의 백업 설정에서 별도로 관리하며, Android의 백업 제외 설정이 iOS에도 적용된다고 보장하지 않습니다.</p>
 				<p>iOS에서도 앱 안에서 계정 삭제를 요청할 수 있습니다. 앱을 사용할 수 없을 때의 이메일 요청과 보관 예외는 <a href={withBase('/account-deletion/danta/')}>계정 및 데이터 삭제 안내</a>를 따릅니다. Apple의 별도 데이터 처리는 <a href="https://www.apple.com/legal/privacy/">Apple 개인정보처리방침</a>을 따릅니다.</p>
+			</section>
+
+			<section id="ranking">
+				<h2>오늘의 순위에서 처리하는 데이터</h2>
+				<p>오늘의 순위는 Android와 iOS에서 로그인한 이용자가 참가를 선택할 때만 사용하는 기능입니다. 참가하지 않고 플레이한 기록은 기기에만 남습니다. 로그인하지 않아도 집계 인원과 마감된 순위표는 볼 수 있습니다.</p>
+				<h3>처리하는 정보와 목적</h3>
+				<ul>
+					<li><strong>참가 기록:</strong> Firebase UID, 참가 날짜, 판·장세 식별값, 참가권, 참가·시작·일시정지·제출 시각과 처리 상태</li>
+					<li><strong>주문 기록:</strong> 판이 진행되는 동안의 가상 주문 내용과 서버가 받은 시각</li>
+					<li><strong>결과:</strong> 수익률, 시장 평균 수익률, 시장 대비 점수와 매수 여부</li>
+					<li><strong>표시 이름:</strong> 날짜별 익명 별칭, 이용자가 정한 경우 랭킹 닉네임</li>
+				</ul>
+				<p>이 정보는 하루 한 번의 참가를 확인하고 서버에서 결과를 다시 계산해 순위를 매기며, 부정한 기록을 막는 데 사용합니다. Cloud Firestore와 Cloud Functions에서 처리합니다.</p>
+				<h3>다른 이용자에게 공개되는 정보</h3>
+				<p>순위표에는 별칭 또는 닉네임, 시장 대비 점수와 등수만 표시합니다. 로그인 이메일·이름·사진은 표시하지 않습니다. 기본 별칭은 날짜마다 바뀌지만, 닉네임을 저장하면 지난 순위를 포함한 모든 기록에 같은 이름이 표시됩니다. 닉네임에 실명이나 연락처를 넣지 마세요.</p>
+				<h3>보관과 삭제</h3>
+				<ul>
+					<li>주문 기록은 점수를 확정하거나 참가가 취소·마감 처리될 때 지웁니다. 끝내지 않은 판의 주문 기록은 계정 삭제 전까지 남을 수 있습니다.</li>
+					<li><strong>순위에서 빼기</strong>를 선택하면 해당 날짜의 별칭과 점수가 순위표에서 사라집니다. 같은 날 다시 참가하는 것을 막기 위해 참가 사실은 남습니다.</li>
+					<li><strong>익명 별칭으로 복귀</strong>를 선택하면 저장한 닉네임을 지웁니다. 변경 순서를 확인하는 번호만 남습니다.</li>
+					<li>그 밖의 참가 기록과 순위표 기록은 계정을 유지하는 동안 보관하며, 계정 삭제를 처리할 때 닉네임과 함께 삭제합니다.</li>
+				</ul>
 			</section>
 
 			<section id="summary">
@@ -96,7 +119,7 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 								<td>게임 진행, 최근 기록, 무료 업적·꾸미기, 설정, 로컬 식별자</td>
 								<td>게임 제공, 진행 복원, 환경설정 유지</td>
 								<td>이용자 기기의 앱 전용 저장공간</td>
-								<td>기기 밖으로 전송하지 않음</td>
+								<td>기기 밖으로 전송하지 않음. 오늘의 순위에 참가한 판은 아래 항목을 따름</td>
 								<td>앱 데이터 삭제 또는 앱 제거 시 삭제. 최근 기록은 최대 20개</td>
 							</tr>
 							<tr>
@@ -119,6 +142,13 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 								<td>Google Play Billing, Google Play Developer API, Firebase 서버</td>
 								<td>결제·검증을 위해 Google이 처리하며 판매하지 않음</td>
 								<td>원본 토큰은 검증 중 일시 처리하고 서버에는 해시 식별키를 사용. 거래 무결성에 필요한 최소 기록은 관련 목적·법적 의무가 지속되는 동안 보관</td>
+							</tr>
+							<tr>
+								<td>오늘의 순위 참가 기록, 가상 주문과 서버 수신 시각, 수익률·점수, 별칭 또는 닉네임</td>
+								<td>참가 확인, 결과 재계산, 순위 표시와 부정 기록 방지</td>
+								<td>Cloud Firestore·Cloud Functions</td>
+								<td>별칭 또는 닉네임, 점수와 등수는 앱 이용자에게 공개. 나머지는 Firebase 서비스 제공을 위해 Google이 처리하며 판매하지 않음</td>
+								<td>순위에서 빼면 순위표의 별칭과 점수 삭제, 계정 삭제 시 모두 삭제. <a href="#ranking">자세한 기준</a></td>
 							</tr>
 							<tr>
 								<td>UMP 동의 선택, IP 주소, 앱 상호작용, 진단 정보, 광고 ID·앱 세트 ID 등 기기·계정 식별자</td>
@@ -153,12 +183,12 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 				<ul>
 					<li>기기 안에서만 사용하는 임의의 로컬 프로필 식별자</li>
 					<li>튜토리얼·조작 연습 완료 상태</li>
-					<li>5분 단타 완주 횟수와 최근 완주 기록 최대 20개</li>
+					<li>5분 단타 완주 횟수, 최근 완주 기록 최대 20개, 모드별 최고 기록과 오늘의 장 기록 최대 7일분</li>
 					<li>무료 업적·꾸미기 해금, 수령과 적용 상태</li>
 					<li>화면 테마, 차트 단위·순서, 기본 탭과 언어 설정</li>
 					<li>중단 또는 오류 뒤 안전한 복구를 위한 저장 세대와 처리 상태</li>
 				</ul>
-				<p>이 로컬 진행은 Google 계정에 업로드하거나 계정 간에 합치지 않습니다. 앱 데이터는 Android 표준 클라우드 백업과 기기 간 전송 대상에서 제외되도록 구성됩니다. Android 설정에서 앱 저장공간을 삭제하거나 앱을 제거하면 로컬 데이터가 삭제되며, 계정 삭제만으로는 현재 기기에 남은 로컬 진행이 지워지지 않습니다.</p>
+				<p>이 로컬 진행은 연결한 계정에 업로드하거나 계정 간에 합치지 않습니다. 오늘의 순위에 참가한 판만 <a href="#ranking">순위 안내</a>에 적은 정보를 서버로 보냅니다. 앱 데이터는 Android 표준 클라우드 백업과 기기 간 전송 대상에서 제외되도록 구성됩니다. Android 설정에서 앱 저장공간을 삭제하거나 앱을 제거하면 로컬 데이터가 삭제되며, 계정 삭제만으로는 현재 기기에 남은 로컬 진행이 지워지지 않습니다.</p>
 			</section>
 
 			<section id="account">
@@ -171,10 +201,10 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 			<section id="purchase">
 				<h2>5. 서버 지갑과 Google Play 결제</h2>
 				<h3>서버 다이아 지갑</h3>
-				<p>출석 보상에는 계정 식별자, 캠페인 식별자, 보상 수령 일자·일수·시각, 지급 다이아 수량과 지갑 변경 순번을 사용합니다. 한국 표준시 기준으로 일별 보상을 확인하고 중복 지급을 방지하며, 이 기록은 Cloud Firestore·Cloud Functions에서 처리합니다. 계정 기능을 제공하는 동안 보관하고 계정 삭제 처리 시 출석 기록과 지갑을 함께 삭제합니다.</p>
+				<p>출석 보상으로 받는 레드다이아는 무료 다이아이며 구매한 다이아와 구분해 관리합니다. 출석 보상에는 계정 식별자, 캠페인 식별자, 보상 수령 일자·일수·시각, 지급 다이아 수량과 지갑 변경 순번을 사용합니다. 한국 표준시 기준으로 일별 보상을 확인하고 중복 지급을 방지하며, 이 기록은 Cloud Firestore·Cloud Functions에서 처리합니다. 계정 기능을 제공하는 동안 보관하고 계정 삭제 처리 시 출석 기록과 지갑을 함께 삭제합니다.</p>
 				<p>계정 연결 시 Firebase UID에 다이아 잔액, 정산에 필요한 부채, 상태 revision, 보유 유료 꾸미기, 다이아 사용 작업 ID·상품 ID·가격과 지갑 revision이 연결됩니다. 지갑과 유료 꾸미기는 서버를 최종 권위로 사용해 중복 지급·중복 사용과 오래된 상태의 덮어쓰기를 방지합니다.</p>
 				<h3>다이아 충전, 광고 제거와 구매 복원</h3>
-				<p>현금 상품은 Google Play Billing의 다이아 충전팩 4종과 일회성 광고 제거 상품입니다. 광고 제거는 다이아로 구매할 수 없으며, 유효한 구매 권한이 확인되면 배너·경기 종료·한 판 더 광고를 표시하지 않습니다. 유료 꾸미기는 현금으로 직접 결제하지 않고 서버 권위 다이아로 구매합니다. 구매·복원·환불 처리에는 패키지명, 상품 ID, 구매 옵션 ID, 구매 토큰, 구매 상태, 소비·승인 상태, 완료 시각과 계정을 가린 결제 바인딩 식별자가 사용될 수 있습니다.</p>
+				<p>현금 상품은 Google Play Billing의 다이아 충전팩 4종과 일회성 광고 제거 상품입니다. 광고 제거는 다이아로 구매할 수 없으며, 유효한 구매 권한이 확인되면 판 종료 광고와 같은 장세 재도전 광고를 표시하지 않습니다. 유료 꾸미기는 현금으로 직접 결제하지 않고 서버 권위 다이아로 구매합니다. 구매·복원·환불 처리에는 패키지명, 상품 ID, 구매 옵션 ID, 구매 토큰, 구매 상태, 소비·승인 상태, 완료 시각과 계정을 가린 결제 바인딩 식별자가 사용될 수 있습니다.</p>
 				<p>구매 토큰 원문은 Google Play 서버 검증에 필요한 동안만 처리하고, 서버 기록에는 SHA-256 방식으로 만든 토큰 식별키를 사용합니다. 구매 알림의 중복 처리를 막기 위한 수신 기록은 30일 기준으로 정리되며, 환불·void·중복 지급·부정사용 방지를 위한 최소 무결성 기록은 해당 목적 또는 법적 의무가 끝날 때까지 분리 보관할 수 있습니다.</p>
 				<div class="notice-box">
 					<strong>카드번호와 결제 비밀번호는 바이너리테크가 직접 수집하지 않습니다.</strong>
@@ -184,9 +214,14 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 
 			<section id="ads">
 				<h2>6. 광고와 UMP 동의 처리</h2>
-				<p>앱은 Google Mobile Ads(AdMob)를 통해 홈·보관함 화면의 배너 광고와 정상 경기 결과에서 홈으로 돌아가거나 한 판 더를 시작할 때 전면 광고를 표시할 수 있습니다. 경기 종료 광고는 일반 경기 2판 또는 1분 경기 4판을 기준으로 제한하며, 실제 표시는 광고 준비 상태와 동의 상태에 따라 달라집니다. 유효한 광고 제거 구매 권한이 확인되면 이 광고들을 표시하지 않습니다. 보상형 광고와 앱 시작 광고는 사용하지 않습니다.</p>
+				<p>앱은 Google Mobile Ads(AdMob)로 두 가지 광고를 제공합니다.</p>
+				<ul>
+					<li><strong>판 종료 광고:</strong> 판이 끝난 뒤 전면 광고가 나올 수 있으며, 15분에 한 번을 넘지 않습니다.</li>
+					<li><strong>같은 장세 재도전 광고:</strong> 결과 화면에서 이용자가 ‘광고 보고 같은 장세 재도전’을 선택할 때만 보상형 광고가 나옵니다. 끝까지 보면 같은 장세를 한 번 더 플레이할 수 있습니다.</li>
+				</ul>
+				<p>실제 표시는 광고 준비 상태와 동의 상태에 따라 달라집니다. 유효한 광고 제거 구매 권한이 확인되면 두 광고를 모두 표시하지 않습니다. 배너 광고와 앱 시작 광고는 사용하지 않습니다.</p>
 				<p>Google Mobile Ads SDK는 광고 제공·측정, 분석과 부정사용 방지를 위해 IP 주소, 앱 실행·탭·광고 상호작용 같은 앱 활동, 앱·SDK 성능 진단, Android 광고 ID, 앱 세트 ID와 적용 가능한 기기·계정 식별자를 자동으로 수집·공유할 수 있습니다. 전송 데이터는 TLS로 암호화됩니다.</p>
-				<p>법령상 필요한 지역에서는 Google User Messaging Platform(UMP)으로 광고 관련 동의 선택을 받고 변경 가능한 개인정보 옵션을 제공합니다. 동의 상태, 지역·연령 관련 설정과 Google 광고 설정에 따라 개인 맞춤 또는 제한된 광고가 제공될 수 있습니다. 광고 ID는 Android 설정에서 재설정하거나 삭제할 수 있습니다.</p>
+				<p>법령상 필요한 지역에서는 Google User Messaging Platform(UMP)으로 광고 관련 동의 선택을 받고 변경 가능한 개인정보 옵션을 제공합니다. 동의 상태, 지역·연령 관련 설정과 Google 광고 설정에 따라 개인 맞춤 또는 제한된 광고가 제공될 수 있습니다. iOS에서는 개인 맞춤이 아닌 광고만 요청합니다. 광고 ID는 Android 설정에서 재설정하거나 삭제할 수 있습니다.</p>
 				<p><strong>Firebase Analytics와 Firebase Crashlytics는 사용하지 않습니다.</strong> 다만 Google Mobile Ads SDK가 자체 서비스 제공을 위해 처리하는 광고 상호작용·진단 정보는 위와 같이 공개합니다.</p>
 			</section>
 
@@ -196,7 +231,7 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 				<p>사용자가 공유를 선택하면 앱은 기기에서 결과 카드 이미지, 경기 모드, 가상 손익·최종 자산, 모의게임 고지와 도전 코드를 만들고 Android 공유 시트를 엽니다. 특정 SNS 공유 SDK는 사용하지 않습니다. 사용자가 선택한 메신저·SNS·저장 앱으로 전달된 뒤에는 해당 서비스의 정책이 적용됩니다.</p>
 				<h3>서비스 제공업체</h3>
 				<ul>
-					<li><strong>Google LLC / Google 계정·Firebase:</strong> 로그인, 인증, Firestore 저장, Cloud Functions, App Check와 계정 삭제 처리</li>
+					<li><strong>Google LLC / Google 계정·Firebase:</strong> 로그인, 인증, Firestore 저장, Cloud Functions, 오늘의 순위 집계, App Check와 계정 삭제 처리</li>
 					<li><strong>Google Play:</strong> 앱 배포, 결제 승인, 구매 검증·복원, 환불·void 정보 처리</li>
 					<li><strong>Google Mobile Ads / UMP:</strong> 광고 제공·측정, 동의 관리, 부정사용 방지와 SDK 진단</li>
 					<li><strong>이용자가 선택한 공유·메일 앱:</strong> 이용자가 명시적으로 전송을 선택한 콘텐츠 또는 문의 메일 처리</li>
@@ -210,6 +245,7 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 					<li><strong>기기 로컬 데이터:</strong> 앱 저장공간을 삭제하거나 앱을 제거할 때까지 보관합니다. 최근 완주 기록은 최대 20개입니다.</li>
 					<li><strong>Firebase 계정·지갑:</strong> 계정 기능 제공 중 보관하며 계정 삭제 요청 시 인증 계정과 계정 연계 지갑·유료 꾸미기 데이터를 삭제합니다.</li>
 					<li><strong>출석·광고 제거:</strong> 출석 보상 지급 이력과 계정에 연결된 광고 제거 권한·처리 기록은 계정 기능 제공 중 보관하고 계정 삭제 처리 시 삭제합니다. Google Play 자체 구매 기록은 별도로 관리됩니다.</li>
+					<li><strong>오늘의 순위:</strong> 계정 기능 제공 중 보관하며 별도의 자동 만료 기간은 없습니다. 순위에서 빼면 해당 날짜의 별칭과 점수를 지우고, 계정 삭제를 처리할 때 참가 기록·순위표 기록·닉네임을 모두 삭제합니다.</li>
 					<li><strong>구매 무결성 기록:</strong> 환불·void 처리, 중복 지급 방지, 부정사용 방지와 관련 법적 의무에 필요한 최소 항목만 목적 또는 의무가 끝날 때까지 보관합니다. 구매 알림 중복 방지 수신 기록은 30일 기준으로 정리합니다.</li>
 					<li><strong>광고 데이터:</strong> Google의 광고·동의 정책과 이용자의 광고 ID·동의 설정을 따릅니다.</li>
 					<li><strong>문의 메일:</strong> 문의 처리와 관련 의무에 필요한 기간 동안 보관한 뒤 삭제합니다.</li>
@@ -239,7 +275,7 @@ const privacyMailto = mailtoLink('[오늘도 단타] 개인정보 문의')!;
 				<h2>10. 대상 이용자, 방침 변경과 문의</h2>
 				<p>이 게임의 대상 이용자는 13세 이상 일반 이용자이며 13세 미만 아동을 대상으로 설계하지 않았습니다. 관련 지역에서 보호자 동의 등 추가 요건이 적용되는 경우 해당 법령과 Google Play 정책을 따릅니다.</p>
 				<p>데이터 처리 방식이 중요하게 변경되면 이 페이지의 최종 갱신일을 바꾸고 앱 또는 공식 웹사이트의 적절한 위치에서 안내합니다. 공식 웹사이트는 GitHub Pages 기반 정적 사이트이며 자체 문의 폼, 광고, 외부 분석 도구 또는 쿠키 추적을 사용하지 않습니다.</p>
-				<p>개인정보 관련 문의 또는 삭제 요청은 <a href={privacyMailto}>{SITE.supportEmail}</a>로 보내거나 <a href={withBase('/support/')}>고객지원 페이지</a>를 이용할 수 있습니다. 비밀번호, 2단계 인증번호, 복구 코드, 카드번호 또는 구매 토큰을 이메일로 보내지 마세요.</p>
+				<p>개인정보 관련 문의 또는 삭제 요청은 <a {...mailLink('inline', 'ko', privacySubject)}>문의 이메일</a>로 보내거나 <a href={withBase('/support/')}>고객지원 페이지</a>를 이용할 수 있습니다. 비밀번호, 2단계 인증번호, 복구 코드, 카드번호 또는 구매 토큰을 이메일로 보내지 마세요.</p>
 				<ul class="inline-links">
 					<li><a href={withBase('/account-deletion/danta/')}>계정 및 데이터 삭제</a></li>
 					<li><a href={withBase('/terms/danta/')}>이용약관</a></li>

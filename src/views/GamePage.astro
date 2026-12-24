@@ -1,0 +1,298 @@
+---
+import Screens from '../components/Screens.astro';
+import Stage from '../components/Stage.astro';
+import { games, type Game, type Lang } from '../data/games';
+import { faqAnchor } from '../data/faq';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, localePath, mailLink, withBase } from '../lib/site';
+
+interface Props {
+	game: Game;
+	lang: Lang;
+}
+
+const { game, lang } = Astro.props;
+const ko = lang === 'ko';
+const path = `/products/${game.slug}/`;
+const others = games.filter((item) => item.slug !== game.slug);
+const origin = Astro.site ?? Astro.url;
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'VideoGame',
+	name: game.name[lang],
+	alternateName: game.name[ko ? 'en' : 'ko'],
+	applicationCategory: 'Game',
+	genre: game.genre[lang],
+	gamePlatform: game.operatingSystem,
+	operatingSystem: game.operatingSystem,
+	inLanguage: game.languageCodes,
+	description: game.metaDescription[lang],
+	image: new URL(withBase(`/assets/games/${game.slug}/og.jpg`), origin).toString(),
+	url: new URL(withBase(localePath(lang, path)), origin).toString(),
+	publisher: { '@type': 'Organization', name: SITE.nameKo, alternateName: SITE.nameEn },
+	...(game.stores.length > 0 && { sameAs: game.stores.map((store) => store.href[lang]) }),
+};
+const details = [
+	[ko ? '장르' : 'Genre', game.genre[lang]],
+	[ko ? '지원 기기' : 'Devices', game.platforms[lang]],
+	[ko ? '가격' : 'Price', game.price[lang]],
+	[ko ? '언어' : 'Languages', game.languages[lang]],
+	[ko ? '저장' : 'Saves', game.save[lang]],
+];
+---
+
+<BaseLayout
+	lang={lang}
+	title={game.name[lang]}
+	description={game.metaDescription[lang]}
+	canonicalPath={localePath(lang, path)}
+	alternatePath={ko ? `/en${path}` : path}
+	image={`/assets/games/${game.slug}/og.jpg`}
+	imageAlt={ko ? `${game.name.ko} 대표 그림` : `${game.name.en} key art`}
+	schema={schema}
+>
+	<Stage game={game} lang={lang} hero />
+
+	<dl class="facts shell">
+		{game.facts.map((fact) => (
+			<div>
+				<dt>{fact.label[lang]}</dt>
+				<dd>{fact.value[lang]}</dd>
+			</div>
+		))}
+	</dl>
+
+	<section class="section section-flush" id="screens">
+		<div class="shell"><h2 class="section-title">{ko ? '게임 화면' : 'Screenshots'}</h2></div>
+		<Screens game={game} lang={lang} />
+		{game.screensNote && <p class="screens-note shell">{game.screensNote[lang]}</p>}
+	</section>
+
+	<section class="section section-flush">
+		<div class="shell split">
+			<h2 class="section-title">{ko ? '이렇게 즐깁니다' : 'How it plays'}</h2>
+			<ul class="features">
+				{game.features.map((feature) => (
+					<li>
+						<h3>{feature.title[lang]}</h3>
+						<p>{feature.body[lang]}</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	{game.notice && (
+		<section class:list={['notice', `g-${game.slug}`]}>
+			<div class="shell split">
+				<h2>{game.notice.title[lang]}</h2>
+				<p>{game.notice.body[lang]}</p>
+			</div>
+		</section>
+	)}
+
+	<section class:list={['section', { 'section-flush': !game.notice }]} id="support">
+		<div class="shell split">
+			<h2 class="section-title">{ko ? '정보와 고객지원' : 'Details and support'}</h2>
+			<div class="support">
+				<dl class="details">
+					{details.map(([label, value]) => (
+						<div><dt>{label}</dt><dd>{value}</dd></div>
+					))}
+					{game.update && (
+						<div>
+							<dt>{ko ? '최근 업데이트' : 'Latest update'}</dt>
+							<dd><time datetime={game.update.date}>{game.update.date.replaceAll('-', '.')}</time> {game.update.title[lang]}<br />{game.update.body[lang]}</dd>
+						</div>
+					)}
+				</dl>
+				<div class="actions" id="release-status">
+					<a class="button" href={withBase(`${localePath(lang, '/support/')}#${faqAnchor(game.slug)}`)}>{ko ? '자주 묻는 질문' : 'Read the FAQ'}</a>
+					<a class="button button-secondary" {...mailLink('open', lang, game.mailSubject[lang])}>{ko ? '메일로 문의' : 'Email support'}</a>
+				</div>
+				<ul class="inline-links">
+					{game.policies.map((policy) => <li><a href={withBase(policy.path[lang])} hreflang={!ko && policy.koreanOnly ? 'ko' : undefined}>{policy.label[lang]}</a></li>)}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="others" aria-label={ko ? '다른 게임' : 'More games'}>
+		<ul>
+			{others.map((item) => (
+				<li class={`g-${item.slug}`}>
+					<a href={withBase(localePath(lang, `/products/${item.slug}/`))}>
+						<img src={withBase(`/assets/games/${item.slug}/icon.webp`)} width="256" height="256" alt="" loading="lazy" />
+						<span><strong>{item.name[lang]}</strong>{item.genre[lang]}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+</BaseLayout>
+
+<style>
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.75rem clamp(1rem, 3vw, 3rem);
+		padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6.5rem);
+	}
+
+	.facts > div {
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: flex-end;
+	}
+
+	.facts dd {
+		font-size: clamp(2.1rem, 4.3vw, 3.9rem);
+		font-weight: 850;
+		letter-spacing: -0.045em;
+		line-height: 1.12;
+	}
+
+	.facts dt {
+		margin-top: 0.35rem;
+		color: var(--mute);
+		line-height: 1.5;
+	}
+
+	.screens-note {
+		margin-top: 0.5rem;
+		color: var(--mute);
+		font-size: 0.98rem;
+	}
+
+	.features {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(1.9rem, 3.4vw, 3rem) clamp(1.5rem, 4vw, 3.5rem);
+		padding: 0;
+		list-style: none;
+	}
+
+	.features h3 {
+		margin-bottom: 0.5rem;
+		font-size: clamp(1.2rem, 1.6vw, 1.42rem);
+		line-height: 1.35;
+	}
+
+	.features p {
+		color: #3d424a;
+	}
+
+	.notice {
+		padding-block: clamp(2.75rem, 5.5vw, 5rem);
+		background: var(--g-bg);
+		color: var(--g-ink);
+	}
+
+	.notice h2 {
+		font-size: clamp(1.55rem, 2.7vw, 2.3rem);
+	}
+
+	.notice p {
+		max-width: 44em;
+		color: var(--g-mute);
+		font-weight: 500;
+	}
+
+	.support {
+		display: grid;
+		gap: 1.75rem;
+		align-content: start;
+	}
+
+	.details {
+		border-top: 1.5px solid var(--ink);
+	}
+
+	.details > div {
+		display: grid;
+		grid-template-columns: 9rem minmax(0, 1fr);
+		gap: 0.25rem 1.5rem;
+		padding-block: 0.95rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.details dt {
+		color: var(--mute);
+	}
+
+	.details dd {
+		font-weight: 550;
+	}
+
+	.others ul {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		padding: 0;
+		list-style: none;
+	}
+
+	.others a {
+		display: flex;
+		height: 100%;
+		align-items: center;
+		gap: 1rem;
+		padding: clamp(1.4rem, 2.4vw, 2.25rem) clamp(1.25rem, 2vw, 2rem);
+		background: var(--g-bg);
+		color: var(--g-ink);
+		text-decoration: none;
+	}
+
+	.others a:hover strong {
+		text-decoration: underline;
+	}
+
+	.others a:focus-visible {
+		outline-color: var(--g-ink);
+		outline-offset: -7px;
+	}
+
+	.others img {
+		width: 3.5rem;
+		flex: none;
+		border-radius: 24%;
+	}
+
+	.others span {
+		color: var(--g-mute);
+		font-size: 0.95rem;
+		line-height: 1.4;
+	}
+
+	.others strong {
+		display: block;
+		color: var(--g-ink);
+		font-size: 1.15rem;
+		letter-spacing: -0.02em;
+	}
+
+	@media (max-width: 1100px) {
+		.others ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 700px) {
+		.facts,
+		.others ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.features {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.others a {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.details > div {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

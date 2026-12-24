@@ -1,0 +1,102 @@
+---
+import BusinessInfo from '../components/BusinessInfo.astro';
+import Updates from '../components/Updates.astro';
+import type { Lang } from '../data/games';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, withBase } from '../lib/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const habits = ko
+	? [
+			['가입 없이 시작합니다', '다섯 게임 모두 설치하고 바로 할 수 있습니다. 로그인은 순위에 오르거나 구매를 계정에 연결할 때만 씁니다.'],
+			['진행은 기기에 둡니다', '퍼즐 기록, 원정, 참가자 이름은 휴대폰 안에 저장됩니다. 서버가 필요한 기능은 개인정보처리방침에 따로 적습니다.'],
+			['광고는 끌 수 있게 만듭니다', '오늘도 단타, 고래칸, 뽑기파티는 광고 제거를 한 번 구매하면 전면 광고가 나오지 않습니다. 카드 원정대에는 처음부터 광고가 없습니다.'],
+			['출시한 뒤에도 계속 고칩니다', '새 버전을 내면 날짜와 바뀐 내용을 이 사이트에 적습니다. 가장 최근 소식은 바로 아래에 있습니다.'],
+		]
+	: [
+			['No account to start', 'You can install and play all five right away. Signing in is only for rankings or for linking purchases.'],
+			['Your progress stays with you', 'Puzzle records, runs and player names are saved on your phone. Anything that needs a server is listed in that game’s privacy policy.'],
+			['You can turn the ads off', 'In Daily Trader, Whale Squares and Party Picker, one purchase stops full-screen ads. Cardbound Expedition never had any.'],
+			['We keep working after launch', 'When a new version goes out, we post the date and what changed. The latest ones are just below.'],
+		];
+---
+
+<BaseLayout
+	lang={lang}
+	title={ko ? '소개' : 'About the studio'}
+	description={ko ? '모바일 게임을 기획부터 개발, 운영까지 직접 하는 독립 스튜디오 바이너리테크를 소개합니다.' : 'Meet Binarytech, an independent studio that designs, builds and runs its own mobile games.'}
+	canonicalPath={localePath(lang, '/about/')}
+	alternatePath={ko ? '/en/about/' : '/about/'}
+>
+	<header class="page-head">
+		<div class="shell">
+			<h1>{ko ? '작은 팀이 게임 다섯 개를 직접 만듭니다' : 'A small team making five games'}</h1>
+			<p>{ko ? '바이너리테크는 기획, 개발, 품질 확인, 출시, 고객지원을 한 팀에서 맡는 독립 스튜디오입니다. 주식, 퍼즐, 카드, 모임, 경영까지 장르는 다르지만 모두 휴대폰에서 바로 켜서 즐기는 게임입니다.' : 'Binarytech is an independent studio where one team handles design, development, testing, releases and support. Stocks, puzzles, cards, party games, a farm: the genres vary, but all of them are games you can open on your phone and play right away.'}</p>
+		</div>
+	</header>
+
+	<section class="section section-flush">
+		<div class="shell split">
+			<h2 class="section-title">{ko ? '게임을 만들 때 지키는 것' : 'What we stick to'}</h2>
+			<dl class="habits">
+				{habits.map(([title, body]) => <div><dt>{title}</dt><dd>{body}</dd></div>)}
+			</dl>
+		</div>
+	</section>
+
+	<section class="section section-soft">
+		<div class="shell split">
+			<h2 class="section-title">{ko ? '최근 업데이트' : 'Latest updates'}</h2>
+			<Updates lang={lang} />
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="shell split">
+			<h2 class="section-title">{ko ? '문의' : 'Get in touch'}</h2>
+			<div class="contact">
+				<p>{ko ? '게임 문의와 환불, 데이터 삭제 요청은 고객지원에서 받습니다.' : 'Our support page handles questions, refunds and data deletion requests.'}</p>
+				<div class="actions">
+					<a class="button" href={withBase(localePath(lang, '/support/#contact'))}>{ko ? '문의하기' : 'Contact us'}</a>
+				</div>
+				<BusinessInfo lang={lang} id="business" />
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.habits {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(1.9rem, 3.4vw, 3rem) clamp(1.5rem, 4vw, 3.5rem);
+	}
+
+	.habits dt {
+		margin-bottom: 0.5rem;
+		font-size: clamp(1.2rem, 1.6vw, 1.42rem);
+		font-weight: 800;
+		letter-spacing: -0.028em;
+		line-height: 1.35;
+	}
+
+	.habits dd {
+		color: #3d424a;
+	}
+
+	.contact {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	@media (max-width: 700px) {
+		.habits {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

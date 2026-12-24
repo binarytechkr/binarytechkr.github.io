@@ -1,5 +1,6 @@
 ---
-import { koNavigation, SITE, withBase } from '../lib/site';
+import { navigation, SITE, localePath, withBase } from '../lib/site';
+import BrandMark from './BrandMark.astro';
 
 interface Props {
 	lang?: 'ko' | 'en';
@@ -7,52 +8,96 @@ interface Props {
 }
 
 const { lang = 'ko', alternatePath } = Astro.props;
-const languagePath = alternatePath ?? (lang === 'ko' ? '/en/' : '/');
-const base = import.meta.env.BASE_URL;
-const relativePath = Astro.url.pathname.startsWith(base)
-	? `/${Astro.url.pathname.slice(base.length)}`
+const ko = lang === 'ko';
+const languagePath = alternatePath ?? (ko ? '/en/' : '/');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.startsWith(base)
+	? Astro.url.pathname.slice(base.length) || '/'
 	: Astro.url.pathname;
-const isActive = (path: string) =>
-	path === '/' ? relativePath === '/' : relativePath.startsWith(path);
-const navigation =
-	lang === 'ko'
-		? koNavigation.map((item) => ({ ...item, href: withBase(item.path) }))
-		: [
-				{ label: 'Studio', path: '/en/#studio', href: withBase('/en/#studio') },
-				{ label: 'Games', path: '/en/#product', href: withBase('/en/#product') },
-				{ label: 'Support', path: '/en/#support', href: withBase('/en/#support') },
-			];
 ---
 
 <header class="site-header">
-	<div class="header-inner shell">
-		<a class="site-brand" href={withBase(lang === 'ko' ? '/' : '/en/')} aria-label={lang === 'ko' ? '바이너리테크 메인' : 'Binarytech home'}>
-			<span class="brand-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-			<span class="brand-copy">
-				<strong>{lang === 'ko' ? SITE.nameKo : SITE.nameEn}</strong>
-				<small>{lang === 'ko' ? 'BINARYTECH' : 'INDEPENDENT STUDIO'}</small>
-			</span>
+	<div class="header-inner">
+		<a class="site-brand" href={withBase(localePath(lang))} aria-label={ko ? '바이너리테크 홈' : 'Binarytech home'}>
+			<BrandMark />
+			<span>{ko ? SITE.nameKo : SITE.nameEn}</span>
 		</a>
-
-		<nav class="desktop-nav" aria-label={lang === 'ko' ? '주요 메뉴' : 'Primary navigation'}>
-			{navigation.map((item) => (
-				<a href={item.href} aria-current={lang === 'ko' && isActive(item.path) ? 'page' : undefined}>{item.label}</a>
+		<nav aria-label={ko ? '주요 메뉴' : 'Primary'}>
+			{navigation[lang].map((item) => (
+				<a href={withBase(item.path)} aria-current={currentPath.startsWith(item.path) ? 'page' : undefined}>{item.label}</a>
 			))}
-			<a class="language-link" href={withBase(languagePath)} lang={lang === 'ko' ? 'en' : 'ko'}>
-				{lang === 'ko' ? 'EN' : '한국어'}
-			</a>
+			<a class="language" href={withBase(languagePath)} lang={ko ? 'en' : 'ko'} hreflang={ko ? 'en' : 'ko'}>{ko ? 'English' : '한국어'}</a>
 		</nav>
-
-		<details class="mobile-menu">
-			<summary aria-label={lang === 'ko' ? '메뉴 열기' : 'Open menu'}>
-				<span aria-hidden="true"></span>
-				<span aria-hidden="true"></span>
-				<span aria-hidden="true"></span>
-			</summary>
-			<nav aria-label={lang === 'ko' ? '모바일 메뉴' : 'Mobile navigation'}>
-				{navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-				<a href={withBase(lang === 'ko' ? '/en/' : '/')} lang={lang === 'ko' ? 'en' : 'ko'}>{lang === 'ko' ? 'English' : '한국어'}</a>
-			</nav>
-		</details>
 	</div>
 </header>
+
+<style>
+	.site-header {
+		position: sticky;
+		z-index: 10;
+		top: 0;
+		background: var(--paper);
+	}
+
+	.header-inner {
+		display: flex;
+		height: var(--header);
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-inline: var(--gutter);
+	}
+
+	.site-brand {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+		gap: 0.65rem;
+		font-size: 1.18rem;
+		font-weight: 800;
+		letter-spacing: -0.03em;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	nav {
+		display: flex;
+		gap: clamp(0.9rem, 2.6vw, 2.25rem);
+	}
+
+	nav a {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+		font-size: 1rem;
+		font-weight: 650;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	nav a:hover,
+	nav a[aria-current] {
+		text-decoration: underline;
+		text-decoration-thickness: 2.5px;
+		text-underline-offset: 0.45em;
+	}
+
+	.language {
+		color: var(--mute);
+		font-weight: 500;
+	}
+
+	@media (max-width: 480px) {
+		.site-brand span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		nav {
+			gap: 1.1rem;
+		}
+	}
+</style>

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { SITE, mailtoLink, withBase } from '../../../../lib/site';
+import { mailLink, withBase } from '../../../../lib/site';
 
-const deletionMailto = mailtoLink('[Daily Trader: Stock Game] Account deletion request')!;
+const deletionSubject = '[Daily Trader: Stock Game] Account deletion request';
 ---
 
 <BaseLayout
@@ -18,7 +18,7 @@ const deletionMailto = mailtoLink('[Daily Trader: Stock Game] Account deletion r
 			<h1>Daily Trader: Stock Game<br />Account and Data Deletion</h1>
 			<p>This page explains how to delete a Daily Trader: Stock Game account and its linked data from Binarytech. It is publicly available without signing in to the app.</p>
 			<div class="legal-meta">
-				<span>Last updated: 2026-11-21</span>
+				<span>Last updated: 2026-12-24</span>
 				<span>Scope: Android · iOS</span>
 				<span>Android package: com.binarytech.dantagame</span>
 			</div>
@@ -45,7 +45,7 @@ const deletionMailto = mailtoLink('[Daily Trader: Stock Game] Account deletion r
 			<section id="ios">
 				<h2>iOS accounts, purchases, and local data</h2>
 				<p>On iOS, sign in to the app account you want to delete, then go to <strong>Settings → Account and Purchases → Delete Account</strong>. In the <strong>Request Account Deletion</strong> dialog, read the notice and tap <strong>Request Deletion</strong>. If you signed in with Apple, follow the prompts to verify your Apple sign-in again. If deletion is still in progress, use <strong>Check deletion status</strong>. The detailed Google account and Google Play instructions below apply to Android.</p>
-				<p>Deletion covers the game's app account and linked wallet, cosmetics, and authentication data, not the Google or Apple Account itself. If you signed in with Apple, the app attempts to revoke that connection as part of the deletion request. Uninstalling, signing out, or disconnecting sign-in in Apple settings alone does not complete an app account deletion request.</p>
+				<p>Deletion covers the game's app account and linked wallet, cosmetics, Daily Ranking, and authentication data, not the Google or Apple Account itself. If you signed in with Apple, the app attempts to revoke that connection as part of the deletion request. Uninstalling, signing out, or disconnecting sign-in in Apple settings alone does not complete an app account deletion request.</p>
 				<p>If you cannot use the app, use the email path below. Include <strong>that you use iOS, your sign-in method, and the email address linked to the app account</strong>, including the private relay address if you used Hide My Email. Do not send passwords, authentication codes, raw receipts, or purchase tokens.</p>
 				<p>Minimum App Store transaction identifiers and status records may be segregated only as needed for refunds, duplicate-credit prevention, security, or legal obligations, then deleted or irreversibly de-identified. Apple's own account and purchase records follow the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>. Account deletion is not an automatic refund; use <a href="https://support.apple.com/118223">Apple's refund process</a> separately.</p>
 				<p>Remove local iPhone data through <strong>Settings → General → iPhone Storage → Daily Trader: Stock Game → Delete App</strong>. <strong>Offload App</strong> or removing the Home Screen icon leaves the data in place. Manage device or iCloud backup copies separately in Apple's backup settings. Server account deletion and local data deletion are separate actions.</p>
@@ -58,12 +58,12 @@ const deletionMailto = mailtoLink('[Daily Trader: Stock Game] Account deletion r
 					<div>
 						<strong>If you can use the app</strong>
 						<p>Settings → Account and Purchases → Delete Account</p>
-						<a class="text-link" href="#ios">iOS steps</a> · <a class="text-link" href="#in-app">Android steps <span aria-hidden="true">→</span></a>
+						<p><a class="text-link" href="#ios">iOS steps</a> · <a class="text-link" href="#in-app">Android steps <span aria-hidden="true">→</span></a></p>
 					</div>
 					<div>
 						<strong>If you cannot use the app</strong>
 						<p>Send a deletion request without signing in</p>
-						<a class="button" href={deletionMailto}>Email an account deletion request</a>
+						<a class="button" {...mailLink('open', 'en', deletionSubject)}>Email an account deletion request</a>
 					</div>
 				</div>
 				<p>If you played without linking an app account, there may be no server account to delete. Use the <a href="#local">local-data deletion steps</a> instead.</p>
@@ -83,8 +83,8 @@ const deletionMailto = mailtoLink('[Daily Trader: Stock Game] Account deletion r
 			<section id="web">
 				<h2>3. External deletion request without sign-in</h2>
 				<p>Use the email path below without signing in to the app. The button opens an email draft with the request subject filled in.</p>
-				<p><a class="button" href={deletionMailto}>Compose account deletion request</a></p>
-				<p><strong>Recipient:</strong> <a href={deletionMailto}>{SITE.supportEmail}</a><br /><strong>Suggested subject:</strong> [Daily Trader: Stock Game] Account deletion request</p>
+				<p><a class="button" {...mailLink('open', 'en', deletionSubject)}>Compose account deletion request</a></p>
+				<p><strong>Recipient:</strong> <a {...mailLink('show', 'en', deletionSubject)}>Show email address</a><br /><strong>Suggested subject:</strong> [Daily Trader: Stock Game] Account deletion request</p>
 				<h3>Include only:</h3>
 				<ul>
 					<li>App name: Daily Trader: Stock Game</li>
@@ -116,10 +116,11 @@ const deletionMailto = mailtoLink('[Daily Trader: Stock Game] Account deletion r
 			<section id="deleted">
 				<h2>5. Data deleted with the account</h2>
 				<ul>
-					<li>Firebase Authentication app account, Firebase UID, and Google email linkage</li>
+					<li>Firebase Authentication app account, Firebase UID, and Google or Apple sign-in linkage</li>
 					<li>Server diamond balance, adjustment debt, and wallet revision</li>
 					<li>Server-side paid cosmetic ownership and diamond-spend state</li>
 					<li>Attendance reward dates, amounts, and grant history, and account-linked ad-removal entitlements and processing records</li>
+					<li>Daily Ranking entries, aliases and scores shown on the board, and the ranking nickname</li>
 					<li>Active account binding used for purchase restoration</li>
 					<li>Account-specific caches, device binding, and operations or diagnostics no longer needed</li>
 				</ul>
@@ -158,7 +159,7 @@ const deletionMailto = mailtoLink('[Daily Trader: Stock Game] Account deletion r
 					<li>Binarytech confirms completion or any further action required by email.</li>
 				</ol>
 				<p>Deletion requests are handled without undue delay, including the time needed for identity verification. If Firebase backup removal or a legal retention requirement prevents immediate completion, Binarytech will explain the reason and expected timing in the reply.</p>
-				<p>Contact: <a href={deletionMailto}>{SITE.supportEmail}</a></p>
+				<p>Contact: <a {...mailLink('show', 'en', deletionSubject)}>Show email address</a></p>
 				<ul class="inline-links">
 					<li><a href={withBase('/en/privacy/danta/')}>Privacy Policy</a></li>
 					<li><a href={withBase('/support/')}>Support and FAQ (Korean)</a></li>
@@ -169,16 +170,3 @@ const deletionMailto = mailtoLink('[Daily Trader: Stock Game] Account deletion r
 	</div>
 </BaseLayout>
 
-<style>
-	.deletion-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem; }
-	.deletion-actions > div { display: grid; align-content: start; gap: .65rem; padding: 1.25rem; border: 1px solid #ced9d4; border-radius: 1rem; background: white; }
-	.deletion-actions strong { color: #13242c; }
-	.deletion-actions p { margin: 0; }
-	.deletion-actions .button { justify-self: start; margin-top: .25rem; }
-	.step-list { display: grid; gap: .8rem; margin: 1.5rem 0; padding: 0; list-style: none; }
-	.step-list li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .9rem; padding: 1rem; border: 1px solid #ced9d4; border-radius: .8rem; background: white; }
-	.step-list li > span { display: grid; width: 2.4rem; height: 2.4rem; place-items: center; border-radius: .65rem; background: #d9eee9; color: #0f6e65; font-weight: 800; }
-	.step-list strong { color: #13242c; }
-	.step-list p { margin: .2rem 0 0; }
-	@media (max-width: 680px) { .deletion-actions { grid-template-columns: 1fr; } }
-</style>

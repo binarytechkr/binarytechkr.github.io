@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { SITE, mailtoLink, withBase } from '../../../../lib/site';
+import { mailLink, withBase } from '../../../../lib/site';
 
-const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
+const privacySubject = '[Daily Trader: Stock Game] Privacy inquiry';
 ---
 
 <BaseLayout
 	lang="en"
 	title="Daily Trader: Stock Game Privacy Policy"
-	description="Android and iOS privacy policy for Daily Trader: Stock Game: accounts, wallet, Google Play and App Store purchases, ad tracking consent, and data deletion."
+	description="Android and iOS privacy policy for Daily Trader: Stock Game: accounts, wallet, Google Play and App Store purchases, Daily Ranking, ads, and data deletion."
 	canonicalPath="/en/privacy/danta/"
 	alternatePath="/privacy/danta/"
 	type="article"
@@ -19,7 +19,7 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 			<h1>Daily Trader: Stock Game<br />Privacy Policy</h1>
 			<p>Binarytech explains below what data Daily Trader: Stock Game processes, why it is processed, where it is stored, and how users can delete it.</p>
 			<div class="legal-meta">
-				<span>Last updated: 2026-11-21</span>
+				<span>Last updated: 2026-12-24</span>
 				<span>Effective: Date this revision is published</span>
 				<span>Android package: com.binarytech.dantagame</span>
 			</div>
@@ -32,6 +32,7 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 			<ol>
 				<li><a href="#scope">Scope and operator</a></li>
 				<li><a href="#ios">iOS data processing</a></li>
+				<li><a href="#ranking">Daily Ranking data</a></li>
 				<li><a href="#summary">Data summary</a></li>
 				<li><a href="#account">Account and purchases</a></li>
 				<li><a href="#ads">Ads and consent</a></li>
@@ -45,7 +46,7 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 		<article class="legal-content">
 			<div class="notice-box">
 				<strong>Free play does not require sign-in.</strong>
-				<p>Game progress and preferences are stored on the device by default. Relevant account, purchase, restore, and advertising data is processed by Google, Firebase, or Apple for the applicable platform. The iOS version also supports sign-in, in-app purchases, and ads.</p>
+				<p>Game progress and preferences are stored on the device by default. Relevant account, purchase, restore, Daily Ranking, and advertising data is processed by Google, Firebase, or Apple for the applicable platform. The iOS version also supports sign-in, in-app purchases, and ads.</p>
 			</div>
 
 			<section id="scope">
@@ -55,9 +56,9 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 					<li><strong>Operator:</strong> Binarytech (바이너리테크)</li>
 					<li><strong>App:</strong> Daily Trader: Stock Game (오늘도 단타)</li>
 					<li><strong>Android package:</strong> com.binarytech.dantagame</li>
-					<li><strong>Privacy contact:</strong> <a href={privacyMailto}>{SITE.supportEmail}</a></li>
+					<li><strong>Privacy contact:</strong> <a {...mailLink('show', 'en', privacySubject)}>Show email address</a></li>
 				</ul>
-				<p>Linking a Google account is optional. It is used for the server-side diamond wallet, paid cosmetics, purchase verification and restoration, and account deletion. Local game progress is not uploaded to the linked account.</p>
+				<p>Linking an account is optional. Android uses a Google account; iOS uses an Apple or Google account. A linked account is used for the server-side diamond wallet, paid cosmetics, purchase verification and restoration, Daily Ranking entries, and account deletion. Local game progress is not uploaded to the linked account, except the details of ranked runs described in <a href="#ranking">Daily Ranking data</a>.</p>
 			</section>
 
 			<section id="ios">
@@ -68,12 +69,34 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 				<h3>App Store in-app purchases</h3>
 				<p>Diamond packs and a one-time Remove Ads product are available as App Store in-app purchases. Apple and the Firebase backend may process product IDs, transaction and original transaction IDs, purchase time and status, signed transaction data or receipts, and an account-linking identifier to verify or restore purchases, grant diamonds or ad removal, and handle refunds, revocations, and duplicate-credit prevention. Minimum integrity records may be segregated until their purpose or a legal obligation ends, then deleted or irreversibly de-identified.</p>
 				<p>Binarytech does not collect card numbers, payment credentials, or Apple Account passwords. Apple maintains its own payment records under its policies. Deleting an app account or uninstalling the app does not automatically refund purchases; see <a href="https://support.apple.com/118223">Apple's refund instructions</a>. Purchase transfers or restoration between Google Play and the App Store are not automatically guaranteed.</p>
-				<h3>Advertising and App Tracking Transparency (ATT)</h3>
-				<p>When AdMob ads are offered on iOS, the SDK may process IP addresses and approximate location inferred from them, ad views and interactions, app and SDK diagnostics, and device or app identifiers for advertising, measurement, and fraud prevention. Tracking across other companies' apps or websites as defined by Apple, or accessing the advertising identifier (IDFA), requires prior ATT permission. If permission is not granted, that tracking and IDFA access will not occur. Free gameplay remains available, and ads that do not use tracking may still appear.</p>
-				<p>Change ATT choices in <strong>Settings → Privacy &amp; Security → Tracking</strong>. Regional advertising consent through UMP is separate from ATT; each required consent will be obtained. Refusing tracking does not stop all advertising data processing. See <a href="https://developer.apple.com/app-store/user-privacy-and-data-use/">Apple's tracking guidance</a> and <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">AdMob's iOS data disclosure</a>.</p>
+				<h3>Advertising and tracking</h3>
+				<p>When AdMob ads are offered on iOS, the SDK may process IP addresses and approximate location inferred from them, ad views and interactions, app and SDK diagnostics, and device or app identifiers for advertising, measurement, and fraud prevention. The current iOS version requests only non-personalized ads. It does not ask for App Tracking Transparency (ATT) permission, use the advertising identifier (IDFA), or track you across other companies' apps or websites.</p>
+				<p>Manage your device’s tracking setting in <strong>Settings → Privacy &amp; Security → Tracking</strong>. Regional advertising consent through UMP is separate from ATT and is requested where required. The advertising data processing described above may still take place without the IDFA. See <a href="https://developer.apple.com/app-store/user-privacy-and-data-use/">Apple's tracking guidance</a> and <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">AdMob's iOS data disclosure</a>.</p>
 				<h3>Local data and deletion</h3>
 				<p>iOS game progress and preferences also use app-private device storage. Remove local data through <strong>Settings → General → iPhone Storage → Daily Trader: Stock Game → Delete App</strong>. <strong>Offload App</strong> or removing the Home Screen icon does not delete this data. Manage any copies in device or iCloud backups separately through Apple's backup settings; Android backup exclusions are not a guarantee about iOS backups.</p>
 				<p>You can request account deletion from inside the iOS app. The <a href={withBase('/en/account-deletion/danta/')}>account and data deletion page</a> explains email requests when the app is unavailable and retention exceptions. Apple's separate data processing follows the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</p>
+			</section>
+
+			<section id="ranking">
+				<h2>Daily Ranking data</h2>
+				<p>Daily Ranking is available on Android and iOS and is used only when a signed-in player chooses to join. Runs played without joining stay on the device. Guests can still see the number of ranked players and finalized boards.</p>
+				<h3>What is processed and why</h3>
+				<ul>
+					<li><strong>Entry record:</strong> Firebase UID, ranking date, run and market identifiers, entry ticket, reservation, start, pause and submission times, and processing status</li>
+					<li><strong>Order log:</strong> fictional orders placed during the run and the time the server received them</li>
+					<li><strong>Result:</strong> return, market average return, score against the market, and whether you bought anything</li>
+					<li><strong>Display name:</strong> an anonymous alias for each date, or a ranking nickname if you set one</li>
+				</ul>
+				<p>This information confirms one entry per day, lets the server recalculate the result and place it on the board, and helps prevent unfair records. Cloud Firestore and Cloud Functions process it.</p>
+				<h3>What other players can see</h3>
+				<p>The board shows only the alias or nickname, the score against the market, and the place. Your sign-in email, name, and photo are not shown. The default alias changes each day, but a saved nickname appears on all your ranked runs, including past days. Do not use your real name or contact details as a nickname.</p>
+				<h3>Retention and deletion</h3>
+				<ul>
+					<li>The order log is erased when the score is settled or the entry is removed or closed. The log of a run that was never finished may remain until the account is deleted.</li>
+					<li><strong>Remove my entry</strong> takes the alias and score for that date off the board. The fact that you entered is kept so the same day cannot be entered again.</li>
+					<li><strong>Use daily aliases</strong> erases the saved nickname, leaving only a number used to order changes.</li>
+					<li>Other entry and board records are kept while the account exists and are deleted with the nickname during account deletion.</li>
+				</ul>
 			</section>
 
 			<section id="summary">
@@ -89,7 +112,7 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 								<td>Game progress, recent results, free achievements and cosmetics, preferences, local profile ID</td>
 								<td>Gameplay, state recovery, and preferences</td>
 								<td>App-private storage on the device</td>
-								<td>Not transmitted off the device</td>
+								<td>Not transmitted off the device; ranked runs follow the Daily Ranking entry below</td>
 								<td>Deleted when app data is cleared or the app is removed; up to 20 recent results</td>
 							</tr>
 							<tr>
@@ -112,6 +135,13 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 								<td>Google Play Billing, Google Play Developer API, and Firebase backend</td>
 								<td>Processed by Google for payment and verification; not sold</td>
 								<td>Raw tokens are processed temporarily; the server uses a hashed token key. Minimum integrity records are retained while their stated purpose or a legal obligation continues</td>
+							</tr>
+							<tr>
+								<td>Daily Ranking entry, fictional orders and server receipt times, return and score, alias or nickname</td>
+								<td>Entry checks, result recalculation, ranking display, and prevention of unfair records</td>
+								<td>Cloud Firestore and Cloud Functions</td>
+								<td>Alias or nickname, score, and place are visible to app users; the rest is processed by Google as a service provider and not sold</td>
+								<td>Removing an entry erases its alias and score from the board; everything is deleted with the account. <a href="#ranking">Details</a></td>
 							</tr>
 							<tr>
 								<td>UMP consent choice, IP address, app interactions, diagnostics, advertising ID, app set ID, and applicable device/account identifiers</td>
@@ -141,19 +171,24 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 
 			<section id="account">
 				<h2>3. Google sign-in, Firebase wallet, and Google Play purchases</h2>
-				<p>Attendance rewards use the account and campaign identifiers, reward dates, claimed-day count, grant times, diamond amounts, and wallet revisions. Cloud Firestore and Cloud Functions process these records to check daily rewards using Korea Standard Time and prevent duplicate grants. Attendance history is retained while account features are provided and deleted together with the wallet during account deletion.</p>
+				<p>Red Diamonds granted as attendance rewards are free diamonds and are managed separately from purchased diamonds. Attendance rewards use the account and campaign identifiers, reward dates, claimed-day count, grant times, diamond amounts, and wallet revisions. Cloud Firestore and Cloud Functions process these records to check daily rewards using Korea Standard Time and prevent duplicate grants. Attendance history is retained while account features are provided and deleted together with the wallet during account deletion.</p>
 				<p>When a user chooses Google sign-in, Google Sign-In and Firebase Authentication process the Google email address, Firebase UID, authentication tokens, IP address, user-agent strings, Firebase Android App ID, and Firebase user-agent device metadata. Firebase App Check may process Play Integrity attestation material and App Check tokens to verify app and request integrity and prevent abuse. Binarytech does not receive or store the user's Google password. Identifiers, full email addresses, and tokens are excluded from normal diagnostic output.</p>
 				<p>The account-linked wallet stores the Firebase UID, diamond balance, adjustment debt, state revision, paid cosmetic ownership, and spend-operation details. The backend is authoritative and uses account-generation checks, revisions, and idempotent operation IDs to prevent duplicate credit, duplicate spending, and stale-account access.</p>
-				<p>Google Play Billing provides four diamond packs and a one-time Remove Ads purchase. Remove Ads cannot be purchased with diamonds. Once a valid entitlement is verified, banner, end-of-game, and retry ads are not shown. Paid cosmetics are purchased with server-authoritative diamonds rather than directly with cash. Purchase processing may use the package name, product and purchase-option IDs, purchase token, purchase state, consumption and acknowledgement state, completion time, and an obfuscated account binding.</p>
+				<p>Google Play Billing provides four diamond packs and a one-time Remove Ads purchase. Remove Ads cannot be purchased with diamonds. Once a valid entitlement is verified, end-of-game ads and same-market replay ads are not shown. Paid cosmetics are purchased with server-authoritative diamonds rather than directly with cash. Purchase processing may use the package name, product and purchase-option IDs, purchase token, purchase state, consumption and acknowledgement state, completion time, and an obfuscated account binding.</p>
 				<p>The raw purchase token is used only as needed for Google Play verification. The server stores a SHA-256 token key instead of the raw token. Binarytech does not receive card numbers, payment passwords, or other Google Play payment credentials.</p>
 				<p>Firebase states that authentication IP logs may be retained for a few weeks. Other authentication information is retained until the developer initiates deletion of the user, after which removal from live and backup systems may take up to 180 days under Firebase's published policy.</p>
 			</section>
 
 			<section id="ads">
 				<h2>4. Advertising and UMP consent</h2>
-				<p>The app uses Google Mobile Ads (AdMob) for banner ads on the Home and Library screens and interstitial ads when returning to Home after a normal result or starting another round. End-of-game ads are limited using a threshold of two normal rounds or four one-minute rounds; actual display depends on ad availability and consent. These ads are not shown once a valid Remove Ads entitlement is verified. The app does not use rewarded ads or app-open ads.</p>
+				<p>The app shows two kinds of ads through Google Mobile Ads (AdMob).</p>
+				<ul>
+					<li><strong>End-of-game ads:</strong> a full-screen ad may appear after a game ends, at most once every 15 minutes.</li>
+					<li><strong>Same-market replay ads:</strong> a rewarded ad plays only when you choose to watch an ad and replay the same market from the result screen. Watching it to the end lets you replay that market once.</li>
+				</ul>
+				<p>Actual display depends on ad availability and consent. Neither ad is shown once a valid Remove Ads entitlement is verified. The app does not use banner ads or app-open ads.</p>
 				<p>The Google Mobile Ads SDK may automatically collect and share IP address, app launches, taps and ad interactions, app and SDK diagnostics, Android advertising ID, app set ID, and other applicable device/account identifiers for advertising, measurement, analytics, and fraud prevention. Google states that this data is encrypted in transit with TLS.</p>
-				<p>Where required, Google's User Messaging Platform presents consent and privacy options. Ad personalization or limited ads depend on applicable law, the user's consent state, and Google settings. Users can reset or delete the Android advertising ID through Android settings.</p>
+				<p>Where required, Google's User Messaging Platform presents consent and privacy options. Ad personalization or limited ads depend on applicable law, the user's consent state, and Google settings. On iOS, only non-personalized ads are requested. Users can reset or delete the Android advertising ID through Android settings.</p>
 				<p><strong>The app does not use Firebase Analytics or Firebase Crashlytics.</strong> This does not exclude interaction and diagnostic data processed by the Google Mobile Ads SDK for its own stated purposes.</p>
 			</section>
 
@@ -161,7 +196,7 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 				<h2>5. Sharing and service providers</h2>
 				<p>When the user chooses Share, the app creates a result card, fictional result information, simulation notice, and challenge code on the device and opens the Android Sharesheet. No social-network sharing SDK is embedded. Data sent to a selected messenger, social network, storage provider, or email app is then governed by that provider's policy.</p>
 				<ul>
-					<li><strong>Google Account and Firebase:</strong> authentication, Firestore storage, Cloud Functions, App Check, and account deletion</li>
+					<li><strong>Google Account and Firebase:</strong> authentication, Firestore storage, Cloud Functions, Daily Ranking, App Check, and account deletion</li>
 					<li><strong>Google Play:</strong> app distribution, payment authorization, verification, restoration, refund, and void processing</li>
 					<li><strong>Google Mobile Ads and UMP:</strong> advertising, measurement, consent, fraud prevention, and diagnostics</li>
 					<li><strong>User-selected sharing and email apps:</strong> content or messages the user expressly chooses to send</li>
@@ -175,6 +210,7 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 					<li><strong>Local data:</strong> retained until app data is cleared or the app is removed. Recent results are limited to 20.</li>
 					<li><strong>Firebase account and wallet:</strong> retained while the connected account is active and deleted when account deletion is requested.</li>
 					<li><strong>Attendance and Remove Ads:</strong> reward history and account-linked ad-removal entitlements and processing records are retained while account features are provided and removed during account deletion. Google Play maintains its own purchase records separately.</li>
+					<li><strong>Daily Ranking:</strong> kept while account features are provided, with no separate automatic expiry. Removing an entry erases that date’s alias and score; account deletion erases entry records, board records, and the nickname.</li>
 					<li><strong>Purchase integrity:</strong> duplicate-notification records are cleared on a 30-day basis. Minimum hashed purchase, refund, void, fraud-prevention, and security records may remain until their purpose or a legal obligation ends.</li>
 					<li><strong>Advertising:</strong> governed by Google policy and the user's consent and advertising-ID controls.</li>
 					<li><strong>Support email:</strong> retained only as needed for the inquiry and related obligations.</li>
@@ -199,7 +235,7 @@ const privacyMailto = mailtoLink('[Daily Trader: Stock Game] Privacy inquiry')!;
 				<h2>8. Audience, website, updates, and contact</h2>
 				<p>The game is intended for a general audience aged 13 and over and is not designed for children under 13. Where parental consent or another requirement applies, Binarytech follows applicable law and Google Play policy.</p>
 				<p>The official website is a static GitHub Pages site. It does not use its own contact form, advertising, external analytics, or tracking cookies. Material changes to data practices will be reflected by updating this page's date and providing an appropriate notice in the app or on the official website.</p>
-				<p>For privacy questions or deletion requests, email <a href={privacyMailto}>{SITE.supportEmail}</a>. Do not send passwords, two-factor codes, recovery codes, card details, identity documents, or purchase tokens.</p>
+				<p>For privacy questions or deletion requests, email <a {...mailLink('inline', 'en', privacySubject)}>our support address</a>. Do not send passwords, two-factor codes, recovery codes, card details, identity documents, or purchase tokens.</p>
 				<ul class="inline-links">
 					<li><a href={withBase('/en/account-deletion/danta/')}>Account and data deletion</a></li>
 					<li><a href={withBase('/support/')}>Support and FAQ (Korean)</a></li>

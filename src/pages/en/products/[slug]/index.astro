@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { games } from '../../../../data/games';
+import GamePage from '../../../../views/GamePage.astro';
+
+export const getStaticPaths = (() =>
+	games.map((game) => ({ params: { slug: game.slug }, props: { game } }))) satisfies GetStaticPaths;
+
+const { game } = Astro.props;
+---
+
+<GamePage game={game} lang="en" />

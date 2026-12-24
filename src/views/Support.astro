@@ -1,0 +1,214 @@
+---
+import Faq from '../components/Faq.astro';
+import { faqAnchor } from '../data/faq';
+import { games, type Lang } from '../data/games';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, mailLink, withBase } from '../lib/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+---
+
+<BaseLayout
+	lang={lang}
+	title={ko ? '고객지원' : 'Support'}
+	description={ko ? '오늘도 단타, 고래칸, 카드 원정대, 뽑기파티, 새싹 영지의 저장, 구매 복원, 환불, 광고, 데이터 삭제 방법과 문의처를 안내합니다.' : 'Help with saves, purchases, refunds, ads and data deletion for all five Binarytech games, and how to contact us.'}
+	canonicalPath={localePath(lang, '/support/')}
+	alternatePath={ko ? '/en/support/' : '/support/'}
+>
+	<header class="page-head">
+		<div class="shell">
+			<h1>{ko ? '어떤 게임을 도와드릴까요?' : 'Which game do you need help with?'}</h1>
+			<ul class="picker">
+				{games.map((game) => (
+					<li class={`g-${game.slug}`}>
+						<a href={`#${faqAnchor(game.slug)}`}>
+							<img src={withBase(`/assets/games/${game.slug}/icon.webp`)} width="256" height="256" alt="" />
+							{game.name[lang]}
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</header>
+
+	<div class="shell games">
+		{games.map((game) => (
+			<section class="split" id={faqAnchor(game.slug)}>
+				<div class="game-head">
+					<h2>{game.name[lang]}</h2>
+					{game.slug === 'saessak' && <p>{ko ? '구매와 광고 안내는 해당 기능을 제공하는 버전부터 적용됩니다.' : 'Purchase and ad information applies once those features become available.'}</p>}
+					<ul>
+						{game.policies.map((policy) => <li><a href={withBase(policy.path[lang])} hreflang={!ko && policy.koreanOnly ? 'ko' : undefined}>{policy.label[lang]}</a></li>)}
+						<li><a href={withBase(localePath(lang, `/products/${game.slug}/`))}>{ko ? '게임 소개' : 'About the game'}</a></li>
+					</ul>
+				</div>
+				<Faq slug={game.slug} lang={lang} />
+			</section>
+		))}
+	</div>
+
+	<section class="section section-soft" id="contact">
+		<div class="shell split">
+			<h2 class="section-title">{ko ? '메일로 문의하기' : 'Email us'}</h2>
+			<div class="contact">
+				<p>{ko ? '게임을 고르면 제목이 채워진 메일이 열립니다. 메일 앱이 열리지 않으면 주소를 확인해 직접 보내 주세요.' : 'Choose a game to open an email with the subject filled in, or show the address and write to us directly.'}</p>
+				<div class="actions">
+					{games.map((game) => <a class="button button-secondary" {...mailLink('open', lang, game.mailSubject[lang])}>{ko ? game.name.ko : game.name.en.split(':')[0]}</a>)}
+				</div>
+				<p class="contact-mail"><a {...mailLink('show', lang)}>{ko ? '이메일 주소 보기' : 'Show email address'}</a></p>
+				<noscript><p>{ko ? '이메일 주소는 자동 수집을 막기 위해 자바스크립트로 표시합니다. 자바스크립트를 켜거나, 게임을 받은 스토어 페이지에서 개발자 연락처를 확인해 주세요.' : 'To keep it from being harvested, our email address is shown with JavaScript. Turn JavaScript on, or use the developer contact on the game’s store page.'}</p></noscript>
+				<div class="contact-notes">
+					<div>
+						<h3>{ko ? '함께 적어 주세요' : 'Please include'}</h3>
+						<ul>
+							{(ko
+								? ['사용한 기기와 운영체제 버전', '문제가 생긴 화면과 순서', '결제 문의라면 스토어, 구매일, 상품명, 주문 번호', '개인정보를 가린 화면 캡처']
+								: ['Your device and OS version', 'The screen and the steps that led to the problem', 'For purchases: the store, date, item and order number', 'A screenshot with personal details hidden']
+							).map((item) => <li>{item}</li>)}
+						</ul>
+					</div>
+					<div>
+						<h3>{ko ? '보내지 마세요' : 'Never send'}</h3>
+						<ul>
+							{(ko
+								? ['계정 비밀번호와 인증번호, 복구 코드', '카드번호와 구매 토큰', '신분증 사진']
+								: ['Passwords, verification codes or recovery codes', 'Card numbers or purchase tokens', 'Photos of your ID']
+							).map((item) => <li>{item}</li>)}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.picker {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.75rem;
+		margin-top: clamp(2rem, 4vw, 3.25rem);
+		padding: 0;
+		list-style: none;
+	}
+
+	.picker a {
+		display: flex;
+		height: 100%;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 1rem;
+		border-radius: 0.9rem;
+		background: var(--g-bg);
+		color: var(--g-ink);
+		font-size: 1.05rem;
+		font-weight: 750;
+		letter-spacing: -0.02em;
+		line-height: 1.3;
+		text-decoration: none;
+	}
+
+	.picker a:hover {
+		text-decoration: underline;
+	}
+
+	.picker img {
+		width: 2.9rem;
+		flex: none;
+		border-radius: 24%;
+	}
+
+	.games {
+		display: grid;
+		gap: clamp(3.5rem, 7vw, 6.5rem);
+		padding-block: clamp(1rem, 3vw, 2.5rem) var(--band);
+	}
+
+	.game-head h2 {
+		font-size: clamp(1.7rem, 3vw, 2.5rem);
+	}
+
+	.game-head p {
+		max-width: 24em;
+		margin-top: 0.8rem;
+		color: var(--mute);
+	}
+
+	.game-head ul {
+		display: grid;
+		justify-items: start;
+		margin-top: 0.9rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.game-head li a {
+		display: inline-block;
+		padding-block: 0.35rem;
+	}
+
+	.contact {
+		display: grid;
+		gap: 1.5rem;
+		justify-items: start;
+	}
+
+	.contact-mail {
+		font-size: 1.1rem;
+		font-weight: 650;
+	}
+
+	.contact-notes {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.75rem clamp(1.5rem, 4vw, 3.5rem);
+		margin-top: 0.75rem;
+	}
+
+	.contact-notes h3 {
+		margin-bottom: 0.6rem;
+		font-size: 1.15rem;
+	}
+
+	.contact-notes ul {
+		display: grid;
+		gap: 0.3rem;
+		padding-left: 1.15rem;
+		color: #3d424a;
+	}
+
+	@media (max-width: 900px) {
+		.game-head ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0 1.25rem;
+			margin-top: 0.5rem;
+		}
+	}
+
+	@media (max-width: 1000px) {
+		.picker {
+			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		}
+	}
+
+	@media (max-width: 620px) {
+		.picker {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.5rem;
+		}
+
+		.picker a {
+			padding: 0.7rem 0.85rem;
+		}
+
+		.contact-notes {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

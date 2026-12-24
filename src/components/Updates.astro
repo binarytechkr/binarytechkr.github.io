@@ -1,0 +1,102 @@
+---
+import { updates, type Lang } from '../data/games';
+import { localePath, withBase } from '../lib/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const format = (date: string) => {
+	const [year, month, day] = date.split('-').map(Number);
+	return ko
+		? `${month}월 ${day}일`
+		: new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+};
+---
+
+<ol class="updates">
+	{updates.map(({ game, date, title, body }) => (
+		<li>
+			<time datetime={date}>{format(date)}</time>
+			<div>
+				<h3><a href={withBase(localePath(lang, `/products/${game.slug}/`))}>{game.name[lang]}</a> <span>{title[lang]}</span></h3>
+				<p>{body[lang]}</p>
+			</div>
+			<img src={withBase(`/assets/games/${game.slug}/icon.webp`)} width="256" height="256" alt="" loading="lazy" />
+		</li>
+	))}
+</ol>
+
+<style>
+	.updates {
+		padding: 0;
+		border-top: 1.5px solid var(--ink);
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: 7rem minmax(0, 1fr) 3.5rem;
+		gap: 0.5rem 1.5rem;
+		align-items: start;
+		padding-block: 1.6rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	time {
+		padding-top: 0.12rem;
+		font-weight: 650;
+	}
+
+	h3 {
+		font-size: 1.3rem;
+		line-height: 1.4;
+	}
+
+	h3 a {
+		text-decoration: none;
+	}
+
+	h3 a:hover {
+		text-decoration: underline;
+	}
+
+	h3 span {
+		color: var(--mute);
+		font-weight: 500;
+	}
+
+	p {
+		max-width: 44em;
+		margin-top: 0.35rem;
+		color: var(--mute);
+	}
+
+	img {
+		width: 3.5rem;
+		border-radius: 24%;
+	}
+
+	@media (max-width: 620px) {
+		li {
+			grid-template-columns: minmax(0, 1fr) 3rem;
+		}
+
+		time {
+			grid-column: 1;
+		}
+
+		li > div {
+			grid-column: 1 / -1;
+			grid-row: 2;
+		}
+
+		img {
+			width: 3rem;
+			grid-column: 2;
+			grid-row: 1;
+		}
+	}
+</style>

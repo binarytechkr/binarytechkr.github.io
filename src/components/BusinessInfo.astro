@@ -1,0 +1,80 @@
+---
+import { BUSINESS, mailLink } from '../lib/site';
+
+interface Props {
+	lang?: 'ko' | 'en';
+	id?: string;
+}
+
+const { lang = 'ko', id } = Astro.props;
+const ko = lang === 'ko';
+---
+
+{/* 전자상거래법상 표시 의무가 있어 지우지 않는다. 접어 두고 검색 결과 요약에서 뺀다. */}
+<details class="business-info" id={id}>
+	<summary>{ko ? '사업자 정보' : 'Business details'}</summary>
+	<dl data-nosnippet>
+		<div><dt>{ko ? '상호' : 'Company'}</dt><dd>{ko ? BUSINESS.nameKo : BUSINESS.nameEn}</dd></div>
+		<div><dt>{ko ? '대표' : 'Representative'}</dt><dd lang="ko">{BUSINESS.representative}</dd></div>
+		<div><dt>{ko ? '사업자등록번호' : 'Business registration no.'}</dt><dd>{BUSINESS.registrationNumber} <a href={BUSINESS.ftcLookupUrl} target="_blank" rel="noopener noreferrer" hreflang="ko">{ko ? '사업자정보 확인' : 'Verify (Korean)'}</a></dd></div>
+		<div><dt>{ko ? '통신판매업 신고' : 'Mail-order business report no.'}</dt><dd lang="ko">{ko ? BUSINESS.mailOrderNumber : BUSINESS.mailOrderNumberEn}</dd></div>
+		<div><dt>{ko ? '주소' : 'Address'}</dt><dd lang="ko">{BUSINESS.address}</dd></div>
+		<div><dt>{ko ? '이메일' : 'Email'}</dt><dd><a {...mailLink('show', lang)}>{ko ? '이메일 주소 보기' : 'Show email address'}</a></dd></div>
+	</dl>
+</details>
+
+<style>
+	summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding-block: 0.35rem;
+		font-weight: 650;
+	}
+
+	summary::after {
+		width: 0.42em;
+		height: 0.42em;
+		border: solid currentColor;
+		border-width: 0 2px 2px 0;
+		content: '';
+		transform: translateY(-0.12em) rotate(45deg);
+	}
+
+	details[open] summary::after {
+		transform: translateY(0.12em) rotate(225deg);
+	}
+
+	dl {
+		display: grid;
+		gap: 0.3rem;
+		margin-top: 0.6rem;
+	}
+
+	dl > div {
+		display: grid;
+		grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+		gap: 0.25rem 1rem;
+	}
+
+	dt {
+		font-weight: 400;
+		opacity: 0.8;
+	}
+
+	dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	@media (max-width: 480px) {
+		dl {
+			gap: 0.7rem;
+		}
+
+		dl > div {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+	}
+</style>

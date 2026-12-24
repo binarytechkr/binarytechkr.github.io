@@ -1,7 +1,7 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { SITE, withBase } from '../lib/site';
+import { CONTENT_SECURITY_POLICY, SITE, localePath, withBase } from '../lib/site';
 import '../styles/global.css';
 
 interface Props {
@@ -22,11 +22,11 @@ interface Props {
 
 const {
 	title,
-	description = SITE.description,
 	lang = 'ko',
+	description = lang === 'ko' ? SITE.description : SITE.descriptionEn,
 	canonicalPath = '/',
 	image = '/assets/brand/og-default.png',
-	imageAlt = lang === 'ko' ? '바이너리테크 스튜디오 브랜드 이미지' : 'Binarytech studio brand image',
+	imageAlt = lang === 'ko' ? '바이너리테크의 다섯 게임' : 'Five games by Binarytech',
 	imageWidth = 1200,
 	imageHeight = 630,
 	type = 'website',
@@ -39,8 +39,8 @@ const {
 const documentTitle = title
 	? `${title} | ${lang === 'ko' ? SITE.nameKo : SITE.nameEn}`
 	: lang === 'ko'
-		? `${SITE.nameKo} | 게임과 앱을 만드는 독립 개발 스튜디오`
-		: `${SITE.nameEn} | Independent game and app studio`;
+		? `${SITE.nameKo} | 모바일 게임 스튜디오`
+		: `${SITE.nameEn} | Mobile game studio`;
 const origin = Astro.site ?? Astro.url;
 const canonicalUrl = new URL(withBase(canonicalPath), origin);
 const imageUrl = new URL(withBase(image), origin);
@@ -53,7 +53,8 @@ const organizationSchema = {
 	name: SITE.nameKo,
 	alternateName: SITE.nameEn,
 	url: new URL(withBase('/'), origin).toString(),
-	description: SITE.description,
+	logo: new URL(withBase('/assets/brand/favicon.png'), origin).toString(),
+	description: lang === 'ko' ? SITE.description : SITE.descriptionEn,
 };
 const structuredData = [organizationSchema, ...(Array.isArray(schema) ? schema : schema ? [schema] : [])];
 ---
@@ -63,25 +64,29 @@ const structuredData = [organizationSchema, ...(Array.isArray(schema) ? schema :
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
+		{import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />}
+		<meta name="referrer" content="strict-origin-when-cross-origin" />
 		<meta name="description" content={description} />
 		<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
-		<meta name="theme-color" content="#0b1c26" />
+		<meta name="theme-color" content="#ffffff" />
 		<meta name="color-scheme" content="light" />
 		<title>{documentTitle}</title>
 		<link rel="canonical" href={canonicalUrl} />
+		<link rel="stylesheet" href={withBase('/assets/fonts/wanted-sans/WantedSansVariable.css')} />
 		<link rel="icon" type="image/svg+xml" href={withBase('/assets/brand/brand-mark.svg')} />
 		<link rel="icon" type="image/png" sizes="512x512" href={withBase('/assets/brand/favicon.png')} />
 		<link rel="apple-touch-icon" href={withBase('/assets/brand/apple-touch-icon.png')} />
+		<script is:inline defer src={withBase('/assets/contact.js')}></script>
 		<link rel="sitemap" href={withBase('/sitemap-index.xml')} />
 		{alternateUrl && (
 			<>
+				<link rel="alternate" hreflang={lang} href={canonicalUrl} />
 				<link rel="alternate" hreflang={lang === 'ko' ? 'en' : 'ko'} href={alternateUrl} />
 				<link rel="alternate" hreflang="x-default" href={lang === 'ko' ? canonicalUrl : alternateUrl} />
 			</>
 		)}
 		<meta property="og:type" content={type} />
-		<meta property="og:site_name" content={SITE.nameKo} />
+		<meta property="og:site_name" content={lang === 'ko' ? SITE.nameKo : SITE.nameEn} />
 		<meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
 		<meta property="og:title" content={documentTitle} />
 		<meta property="og:description" content={description} />
@@ -104,6 +109,6 @@ const structuredData = [organizationSchema, ...(Array.isArray(schema) ? schema :
 		<main id="main-content" tabindex="-1">
 			<slot />
 		</main>
-		<SiteFooter lang={lang} />
+		<SiteFooter lang={lang} home={canonicalPath === localePath(lang, '/')} />
 	</body>
 </html>

@@ -1,0 +1,191 @@
+---
+import Doors from '../components/Doors.astro';
+import { games, storeLabels, type Lang } from '../data/games';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, withBase } from '../lib/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const head = ko ? ['게임', '장르', '기기', '가격', '언어', '받기'] : ['Game', 'Genre', 'Devices', 'Price', 'Languages', 'Get it'];
+---
+
+<BaseLayout
+	lang={lang}
+	title={ko ? '게임' : 'Games'}
+	description={ko ? '오늘도 단타, 고래칸, 카드 원정대, 뽑기파티, 새싹 영지의 장르와 지원 기기, 가격, 언어를 한눈에 비교하세요.' : 'Compare Daily Trader, Whale Squares, Cardbound Expedition, Party Picker and Sprout Estate by genre, device, price and language.'}
+	canonicalPath={localePath(lang, '/products/')}
+	alternatePath={ko ? '/en/products/' : '/products/'}
+>
+	<header class="page-head">
+		<div class="shell">
+			<h1>{ko ? '바이너리테크의 게임' : 'Our games'}</h1>
+			<p>{ko ? '다섯 게임 모두 회원가입 없이 시작할 수 있습니다. 네 개는 지금 받을 수 있고, 새싹 영지는 출시를 준비하고 있습니다.' : 'You can start any of them without an account. Four are out now, and Sprout Estate is on the way.'}</p>
+		</div>
+	</header>
+
+	<div class="shelf"><Doors lang={lang} /></div>
+
+	<section class="section">
+		<div class="shell">
+			<h2 class="section-title">{ko ? '한눈에 비교하기' : 'Side by side'}</h2>
+			<table>
+				<thead>
+					<tr>{head.map((label) => <th scope="col">{label}</th>)}</tr>
+				</thead>
+				<tbody>
+					{games.map((game) => (
+						<tr>
+							<th scope="row">
+								<a href={withBase(localePath(lang, `/products/${game.slug}/`))}>
+									<img src={withBase(`/assets/games/${game.slug}/icon.webp`)} width="256" height="256" alt="" loading="lazy" />
+									{game.name[lang]}
+								</a>
+							</th>
+							<td data-label={head[1]}>{game.genre[lang]}</td>
+							<td data-label={head[2]}>{game.platforms[lang]}</td>
+							<td data-label={head[3]}>{game.price[lang]}</td>
+							<td data-label={head[4]}>{game.languages[lang]}</td>
+							<td data-label={head[5]}>
+								{game.stores.length > 0
+									? <span class="stores">{game.stores.map((store) => <a href={store.href[lang]}>{storeLabels[store.id]}<span class="visually-hidden">{`: ${game.name[lang]}`}</span></a>)}</span>
+									: ko ? '출시 준비 중' : 'Coming soon'}
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.shelf :global(.doors) {
+		height: clamp(24rem, 42vw, 38rem);
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	th,
+	td {
+		padding: 1.25rem 1.25rem 1.25rem 0;
+		border-bottom: 1px solid var(--line);
+		text-align: left;
+		vertical-align: middle;
+	}
+
+	thead th {
+		padding-block: 0 0.75rem;
+		border-bottom: 1.5px solid var(--ink);
+		color: var(--mute);
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	tbody th {
+		width: 23%;
+		font-size: 1.15rem;
+		font-weight: 750;
+	}
+
+	tbody th a {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		text-decoration: none;
+	}
+
+	tbody th a:hover {
+		text-decoration: underline;
+	}
+
+	img {
+		width: 3.25rem;
+		flex: none;
+		border-radius: 24%;
+	}
+
+	td:nth-child(2) { width: 13%; }
+	td:nth-child(3) { width: 13%; }
+	td:last-child { width: 12%; }
+
+	.stores {
+		display: grid;
+		justify-items: start;
+	}
+
+	.stores a {
+		padding-block: 0.3rem;
+		font-weight: 650;
+	}
+
+	@media (max-width: 960px) {
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		tbody,
+		tr,
+		tbody th,
+		td {
+			display: block;
+			width: auto !important;
+		}
+
+		tr {
+			padding-block: 1.5rem;
+			border-top: 1.5px solid var(--ink);
+		}
+
+		tbody th,
+		td {
+			padding: 0;
+			border: 0;
+		}
+
+		tbody th {
+			margin-bottom: 0.9rem;
+			font-size: 1.3rem;
+		}
+
+		td {
+			display: grid;
+			grid-template-columns: 5.5rem minmax(0, 1fr);
+			gap: 1rem;
+			padding-block: 0.3rem;
+		}
+
+		td::before {
+			color: var(--mute);
+			content: attr(data-label);
+		}
+
+		.stores {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0 1.25rem;
+		}
+
+		.stores a {
+			padding-block: 0;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.shelf :global(.doors) {
+			height: auto;
+		}
+	}
+</style>

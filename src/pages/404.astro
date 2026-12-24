@@ -1,16 +1,27 @@
 ---
+import Doors from '../components/Doors.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../lib/site';
 ---
 
 <BaseLayout title="페이지를 찾을 수 없습니다" description="요청한 바이너리테크 페이지를 찾을 수 없습니다." canonicalPath="/404/" noindex>
-	<section class="not-found"><div class="shell"><p class="error-code">0100 / NOT FOUND</p><h1>요청한 페이지가<br />아직 없거나 이동했습니다.</h1><p>주소를 다시 확인하거나 제품 허브에서 필요한 정보를 찾아보세요.</p><div class="button-row"><a class="button button-on-dark" href={withBase('/')}>메인으로</a><a class="button button-ghost-dark" href={withBase('/products/')}>제품 보기</a></div></div></section>
+	<header class="page-head">
+		<div class="shell">
+			<h1>이 주소에는 페이지가 없습니다</h1>
+			<p>주소가 바뀌었거나 잘못 입력되었을 수 있습니다. 찾는 게임을 아래에서 고르거나 처음 화면으로 돌아가세요.</p>
+			<p lang="en">This page doesn’t exist. Pick a game below or go to the home page.</p>
+			<div class="actions">
+				<a class="button" href={withBase('/')}>처음 화면</a>
+				<a class="button button-secondary" href={withBase('/support/')}>고객지원</a>
+				<a class="button button-secondary" href={withBase('/en/')} lang="en">English home</a>
+			</div>
+		</div>
+	</header>
+	<div class="shelf"><Doors lang="ko" /></div>
 </BaseLayout>
 
 <style>
-	.not-found { min-height: 66vh; display: grid; place-items: center; padding-block: 6rem; background: #0b1c26; color: white; }
-	.not-found .shell { max-width: 58rem; }
-	.error-code { color: #69d8cb; font-size: .78rem; font-weight: 800; letter-spacing: .15em; }
-	.not-found h1 { margin-bottom: 1.4rem; }
-	.not-found > .shell > p:not(.error-code) { max-width: 36rem; margin-bottom: 2rem; color: #b9c9cc; font-size: 1.1rem; }
+	.actions { margin-top: 1.75rem; }
+	.shelf :global(.doors) { height: 26rem; }
+	@media (max-width: 760px) { .shelf :global(.doors) { height: auto; } }
 </style>
