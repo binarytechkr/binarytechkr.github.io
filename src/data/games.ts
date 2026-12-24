@@ -652,7 +652,7 @@ export const games: Game[] = [
 			},
 			{
 				file: 'hero',
-				alt: { ko: '무기와 장신구, 방어구를 갖춘 루카의 장비 화면', en: 'Luca’s weapon, charm and armour' },
+				alt: { ko: '무기와 장신구, 방어구를 갖춘 로빈의 장비 화면', en: 'Robin’s weapon, charm and armour' },
 				caption: { ko: '직접 만든 장비로 무장', en: 'Gear up with what you made' },
 			},
 			{
