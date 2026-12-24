@@ -65,6 +65,19 @@ const deletion = (slug: string, ko: string): PolicyLink => ({
 	path: { ko: `/account-deletion/${slug}/`, en: `/en/account-deletion/${slug}/` },
 });
 
+/**
+ * 새싹 영지가 스토어에 공개되면 그 스토어를 true로 바꾼다.
+ * 다운로드 버튼, 출시 표시, 홈·게임 목록·FAQ의 문장이 함께 바뀐다.
+ */
+const saessakOpen = { google: false, apple: false };
+const saessakLive = saessakOpen.google || saessakOpen.apple;
+const saessakPlatforms = (): Text => {
+	if (saessakOpen.google && saessakOpen.apple) return same('Android · iOS');
+	if (saessakOpen.google) return { ko: 'Android · iOS 준비 중', en: 'Android, iOS coming soon' };
+	if (saessakOpen.apple) return { ko: 'iOS · Android 준비 중', en: 'iOS, Android coming soon' };
+	return { ko: 'Android · iOS 출시 준비 중', en: 'Coming to Android and iOS' };
+};
+
 export const games: Game[] = [
 	{
 		slug: 'danta',
@@ -561,7 +574,7 @@ export const games: Game[] = [
 	{
 		slug: 'saessak',
 		name: { ko: '새싹 영지', en: 'Sprout Estate' },
-		status: 'preparing',
+		status: saessakLive ? 'live' : 'preparing',
 		genre: { ko: '방치형 영지 경영', en: 'Idle farm and castle builder' },
 		line: { ko: '순무밭 하나로 시작해 성을 세웁니다', en: 'Start with turnips, end up with a castle' },
 		lead: {
@@ -569,16 +582,19 @@ export const games: Game[] = [
 			en: 'Grow a small turnip patch into a castle estate. Craft gear in your workshops, equip a guardian and send them up the Expedition Tower.',
 		},
 		metaDescription: {
-			ko: '순무밭에서 시작해 성을 세우는 방치형 영지 경영 게임. 공방에서 만든 장비를 수호신에게 입혀 원정의 탑에 도전합니다. Google Play 출시 준비 중.',
-			en: 'An idle farm game that starts with turnips and grows into a castle. Craft gear, equip a guardian and climb the Expedition Tower. Coming to Google Play.',
+			ko: '순무밭에서 시작해 성을 세우는 방치형 영지 경영 게임. 공방에서 만든 장비를 수호신에게 입혀 원정의 탑에 도전합니다.',
+			en: 'An idle farm game that starts with turnips and grows into a castle. Craft gear, equip a guardian and climb the Expedition Tower.',
 		},
-		platforms: { ko: 'Android 먼저 준비 중', en: 'Android first' },
-		operatingSystem: ['Android'],
+		platforms: saessakPlatforms(),
+		operatingSystem: ['Android', 'iOS'],
 		price: { ko: '무료 · 선택형 보상 광고와 인앱 결제', en: 'Free, with optional rewarded ads and in-app purchases' },
 		languages: { ko: '한국어, 영어, 일본어 등 7개 언어', en: '7 languages, including English, Japanese and Spanish' },
 		languageCodes: ['ko', 'en', 'ja', 'de', 'fr', 'pt-BR', 'es-MX'],
 		save: { ko: '기기에 저장 · 로그인 없이 시작', en: 'On your device; no sign-in to start' },
-		stores: [],
+		stores: [
+			...(saessakOpen.google ? [{ id: 'google' as const, href: same(play('kr.binarytech.saessak')) }] : []),
+			...(saessakOpen.apple ? [{ id: 'apple' as const, href: { ko: 'https://apps.apple.com/kr/app/id6846735744', en: 'https://apps.apple.com/us/app/id6846735744' } }] : []),
+		],
 		facts: [
 			{ value: { ko: '3명', en: '3' }, label: { ko: '함께할 수호신', en: 'guardians to choose from' } },
 			{ value: { ko: '12단계', en: '12' }, label: { ko: '성을 키우는 단계', en: 'castle levels' } },
@@ -662,17 +678,6 @@ export const games: Game[] = [
 			},
 		],
 		screenSize: { width: 640, height: 936 },
-		screensNote: {
-			ko: '개발 중인 화면입니다. 출시 버전에서 일부 달라질 수 있습니다.',
-			en: 'These are from a development build. Details may change before release.',
-		},
-		notice: {
-			title: { ko: '출시 전 테스트 안내', en: 'About the test version' },
-			body: {
-				ko: '첫 Android 내부 테스트 버전에서는 테스트 광고만 표시되고 결제는 열리지 않습니다. 테스트 영지와 보상은 정식 버전으로 이전되지 않습니다. 구매와 광고 안내는 해당 기능이 제공되는 버전부터 적용됩니다.',
-				en: 'The first Android internal test uses test ads and has purchases turned off. Test progress and rewards do not carry over to the public release. Purchase and ad information applies once those features become available.',
-			},
-		},
 		policies: [privacy('saessak'), terms('saessak'), deletion('saessak', '구매 계정 및 데이터 삭제')],
 		mailSubject: { ko: '[새싹 영지] 문의', en: '[Sprout Estate] Support' },
 	},

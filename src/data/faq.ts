@@ -15,6 +15,19 @@ const mail = (slug: Game['slug'], lang: Lang, text: string) => {
 	const attributes = mailLink('open', lang, game(slug).mailSubject[lang]);
 	return `<a href="${attributes.href}" data-mail="${attributes['data-mail']}" data-subject="${attributes['data-subject']}">${text}</a>`;
 };
+/** 새싹 영지 설치 안내. 공개된 스토어에 맞춰 문장이 바뀐다. */
+const saessakInstall = (lang: Lang) => {
+	const stores = game('saessak').stores;
+	const names = { google: 'Google Play', apple: 'App Store' } as const;
+	if (lang === 'ko') {
+		if (stores.length === 0) return p(`Google Play와 App Store 출시를 준비하고 있습니다. 공식 다운로드 링크는 출시 후 ${link('/products/saessak/', '새싹 영지 소개')}에 올립니다. 별도 APK는 배포하지 않습니다.`);
+		const places = stores.map(({ id, href }) => `${id === 'google' ? 'Android는' : 'iPhone은'} ${out(href.ko, names[id])}`).join(', ');
+		return p(`${places}에서 받을 수 있습니다. 별도 APK는 배포하지 않습니다.`);
+	}
+	if (stores.length === 0) return p(`We’re preparing for release on Google Play and the App Store. The official download links will appear on the ${link('/en/products/saessak/', 'Sprout Estate page')} when the game launches. We do not distribute APK files.`);
+	const places = stores.map(({ id, href }) => `${id === 'apple' ? 'the ' : ''}${out(href.en, names[id])} for ${id === 'google' ? 'Android' : 'iPhone'}`).join(' or ');
+	return p(`Get it on ${places}. We do not distribute APK files.`);
+};
 const link = (path: string, text: string) => `<a href="${withBase(path)}">${text}</a>`;
 const out = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 const p = (...paragraphs: string[]) => paragraphs.map((text) => `<p>${text}</p>`).join('');
@@ -119,7 +132,7 @@ const ko: Record<Game['slug'], FaqItem[]> = {
 	saessak: [
 		{
 			question: '새싹 영지는 어디서 설치할 수 있나요?',
-			answer: p(`Google Play 출시를 준비하고 있습니다. 공식 다운로드 링크가 공개되면 ${link('/products/saessak/', '새싹 영지 소개')}에서 확인할 수 있습니다. 별도 APK는 배포하지 않습니다.`),
+			answer: saessakInstall('ko'),
 		},
 		{
 			question: '진행은 어디에 저장되며 기기를 바꾸면 어떻게 되나요?',
@@ -147,7 +160,7 @@ const ko: Record<Game['slug'], FaqItem[]> = {
 		},
 		{
 			question: '광고를 보지 않아도 게임을 할 수 있나요?',
-			answer: p(`네. 기본 보상과 게임 진행에는 광고 시청이 필요하지 않습니다. 추가 보상을 원할 때만 보상형 광고를 선택하며, 지점별 하루 한도가 있습니다. 광고 생략 패스를 보유하면 시청 없이 같은 보상을 받습니다. 광고는 광고 버튼을 처음 누르거나 설정에서 보상형 광고 허용을 켠 뒤에만 불러오며, 설정에서 언제든 끌 수 있습니다. 광고 성과 측정은 별도 선택이며 설정에서 측정 허용을 끌 수 있습니다. ${link('/privacy/saessak/#ads', '광고와 동의 안내')}를 참고하세요.`),
+			answer: p(`네. 기본 보상과 게임 진행에는 광고 시청이 필요하지 않습니다. 추가 보상을 원할 때만 보상형 광고를 선택하며, 지점별 하루 한도가 있습니다. 광고 생략 패스를 보유하면 시청 없이 같은 보상을 받습니다. 광고는 광고 버튼을 처음 누르거나 설정에서 보상형 광고 허용을 켠 뒤에만 불러오며, 설정에서 언제든 끌 수 있습니다. ${link('/privacy/saessak/#ads', '광고와 동의 안내')}를 참고하세요.`),
 		},
 		{
 			question: '구매 계정과 데이터를 지우려면 어떻게 하나요?',
@@ -155,7 +168,7 @@ const ko: Record<Game['slug'], FaqItem[]> = {
 		},
 		{
 			question: '기기에 남은 영지 진행을 지우려면 어떻게 하나요?',
-			answer: p(`Android에서는 설정 → 애플리케이션 → 새싹 영지 → 저장공간 → 데이터 삭제를 선택하거나 앱을 삭제하세요. iPhone에서는 설정 → 일반 → iPhone 저장 공간 → 새싹 영지 → 앱 삭제를 선택하세요. ‘앱 정리하기’는 데이터를 남깁니다. 백업 사본은 기기 백업 설정에서 관리합니다. 문의 메일이나 광고·측정 관련 기록은 ${link('/privacy/saessak/#rights', '개인정보 권리 행사 안내')}에 따라 삭제를 요청할 수 있습니다.`),
+			answer: p(`Android에서는 설정 → 애플리케이션 → 새싹 영지 → 저장공간 → 데이터 삭제를 선택하거나 앱을 삭제하세요. iPhone에서는 설정 → 일반 → iPhone 저장 공간 → 새싹 영지 → 앱 삭제를 선택하세요. ‘앱 정리하기’는 데이터를 남깁니다. 백업 사본은 기기 백업 설정에서 관리합니다. 문의 메일이나 광고 관련 기록은 ${link('/privacy/saessak/#rights', '개인정보 권리 행사 안내')}에 따라 삭제를 요청할 수 있습니다.`),
 		},
 		{
 			question: '새싹 영지에 관해 어디에 문의하나요?',
@@ -264,7 +277,7 @@ const en: Record<Game['slug'], FaqItem[]> = {
 	saessak: [
 		{
 			question: 'Where can I install Sprout Estate?',
-			answer: p(`We’re preparing for release on Google Play. The official download link will appear on the ${link('/en/products/saessak/', 'Sprout Estate page')} when the game launches. We do not distribute APK files.`),
+			answer: saessakInstall('en'),
 		},
 		{
 			question: 'Can I move my estate to a new phone?',
@@ -284,8 +297,8 @@ const en: Record<Game['slug'], FaqItem[]> = {
 			answer: p(`For Android purchases, use ${out('https://support.google.com/googleplay/workflow/9813244?hl=en', 'Google Play refunds')}. Apple handles refunds for iPhone purchases; see ${out('https://support.apple.com/118223', 'Apple’s refund guide')}. After a refund, the paid gems, hero change tickets and items from that purchase are taken back. Anything already spent is deducted from your next paid gems. If the item did not match its description or the purchase was made by a minor without consent, contact support to have that shortfall reviewed. The conditions for each item are in the ${link('/terms/saessak/#refunds', 'terms (Korean)')}.`),
 		},
 		{
-			question: 'Can I turn off ads and measurement?',
-			answer: p('Yes. Ads load only after you first tap an ad button or turn on Allow rewarded ads. You can turn off Allow rewarded ads and Allow measurement separately in Settings. You can still play and collect basic rewards with both turned off.'),
+			question: 'Can I turn off ads?',
+			answer: p('Yes. Ads load only after you first tap an ad button or turn on Allow rewarded ads. You can turn off Allow rewarded ads in Settings at any time and still play and collect basic rewards.'),
 		},
 		{
 			question: 'How do I delete my purchase account?',

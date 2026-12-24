@@ -1,6 +1,6 @@
 ---
 import Doors from '../components/Doors.astro';
-import { games, storeLabels, type Lang } from '../data/games';
+import { games, liveGames, storeLabels, type Lang } from '../data/games';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { localePath, withBase } from '../lib/site';
 
@@ -10,6 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const ko = lang === 'ko';
+const allLive = liveGames.length === games.length;
 const head = ko ? ['게임', '장르', '기기', '가격', '언어', '받기'] : ['Game', 'Genre', 'Devices', 'Price', 'Languages', 'Get it'];
 ---
 
@@ -23,7 +24,9 @@ const head = ko ? ['게임', '장르', '기기', '가격', '언어', '받기'] :
 	<header class="page-head">
 		<div class="shell">
 			<h1>{ko ? '바이너리테크의 게임' : 'Our games'}</h1>
-			<p>{ko ? '다섯 게임 모두 회원가입 없이 시작할 수 있습니다. 네 개는 지금 받을 수 있고, 새싹 영지는 출시를 준비하고 있습니다.' : 'You can start any of them without an account. Four are out now, and Sprout Estate is on the way.'}</p>
+			{allLive
+				? <p>{ko ? '다섯 게임 모두 지금 받을 수 있고, 회원가입 없이 시작할 수 있습니다.' : 'All five are out now, and you can start any of them without an account.'}</p>
+				: <p>{ko ? '다섯 게임 모두 회원가입 없이 시작할 수 있습니다. 네 개는 지금 받을 수 있고, 새싹 영지는 출시를 준비하고 있습니다.' : 'You can start any of them without an account. Four are out now, and Sprout Estate is on the way.'}</p>}
 		</div>
 	</header>
 

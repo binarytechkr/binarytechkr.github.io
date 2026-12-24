@@ -8,7 +8,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 <BaseLayout
 	lang="en"
 	title="Sprout Estate Privacy Policy"
-	description="How Sprout Estate handles local progress, purchase accounts, optional ads and measurement, privacy requests and data deletion on Android and iOS."
+	description="How Sprout Estate handles local progress, purchase accounts, optional ads, privacy requests and data deletion on Android and iOS."
 	canonicalPath="/en/privacy/saessak/"
 	alternatePath="/privacy/saessak/"
 	type="article"
@@ -19,7 +19,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 			<h1>Sprout Estate<br />Privacy Policy</h1>
 			<p>This policy explains what stays on your device, what happens when you watch an ad or make a purchase, and how to exercise your privacy rights.</p>
 			<div class="legal-meta">
-				<span>Last updated <time datetime="2026-12-24">2026-12-24</time></span>
+				<span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
 				<span>Effective when the app is first made available, including testing</span>
 				<span>Android package / iOS bundle ID · kr.binarytech.saessak</span>
 			</div>
@@ -33,7 +33,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 				<li><a href="#scope">Scope and operator</a></li>
 				<li><a href="#summary">Data we process and why</a></li>
 				<li><a href="#local">What stays on your device</a></li>
-				<li><a href="#ads">Rewarded ads and measurement</a></li>
+				<li><a href="#ads">Rewarded ads</a></li>
 				<li><a href="#purchase">Purchase accounts and billing</a></li>
 				<li><a href="#providers">Sharing and service providers</a></li>
 				<li><a href="#retention">Retention and deletion</a></li>
@@ -48,8 +48,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 		<article class="legal-content">
 			<div class="notice-box">
 				<strong>You can start without signing in. Your purchase account holds paid balances and purchase records.</strong>
-				<p>The first internal Android test has purchase accounts, purchases and ad measurement turned off. Enabling rewarded ads connects to Google for consent and test ads. Test progress and rewards do not carry over to the public release.</p>
-				<p>Progress and free gems stay on your device. The sections on purchases, rewarded ads and ad measurement apply when the respective features are available. <a href={withBase('/en/account-deletion/saessak/')}>Request account and data deletion</a>.</p>
+				<p>Progress and free gems stay on your device. Purchases and rewarded ads are optional. <a href={withBase('/en/account-deletion/saessak/')}>Request account and data deletion</a>.</p>
 			</div>
 
 			<section id="scope">
@@ -100,13 +99,6 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 								<td>Each provider’s retention policy applies.</td>
 							</tr>
 							<tr>
-								<th scope="row">App instance ID, device and app information, activity, sign-up and purchase events</th>
-								<td>Measure how people find the game and how ads perform</td>
-								<td>Google Analytics for Firebase and Google Ads</td>
-								<td>Automatic and app-defined events after you opt in</td>
-								<td><a href="#measurement">Measurement settings</a> and Google’s retention policies apply.</td>
-							</tr>
-							<tr>
 								<th scope="row">Store payment and order details</th>
 								<td>Process payments, verify orders and handle refunds</td>
 								<td>Google Play or the Apple App Store</td>
@@ -137,8 +129,8 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 						</tbody>
 					</table>
 				</section>
-				<p>The game does not use a dedicated crash-reporting SDK or send push notifications. Ad and payment SDK diagnostics and optional ad measurement are described separately. Unity Engine Diagnostics, Unity Analytics and Cloud Diagnostics are disabled. The game does not request access to location, camera, microphone or contacts. Google Play’s Android vitals crash statistics and App Store analytics shared with your permission follow each store’s policy. Binarytech does not use them to identify individual players. We do not use personal information for automated decisions or AI training.</p>
-				<p><strong>Legal basis</strong> — We process account, recovery, support and refund requests to perform our agreement with you and respond to your requests. We keep required transaction records to comply with the law. We rely on consent for optional measurement and obtain consent for ad processing where required (Korean Personal Information Protection Act, Article 15(1)1, 2 and 4).</p>
+				<p>The game does not use a dedicated crash-reporting SDK or send push notifications. Ad and payment SDK diagnostics are described separately. Firebase Analytics, Unity Engine Diagnostics, Unity Analytics and Cloud Diagnostics are disabled. The game does not request access to location, camera, microphone or contacts. Google Play’s Android vitals crash statistics and App Store analytics shared with your permission follow each store’s policy. Binarytech does not use them to identify individual players. We use statistics compiled by Google Play and Google Ads to see how many Android installs and purchases come from our ads. The game sends no additional data for this. We do not use personal information for automated decisions or AI training.</p>
+				<p><strong>Legal basis</strong> — We process account, recovery, support and refund requests to perform our agreement with you and respond to your requests. We keep required transaction records to comply with the law. We obtain consent for ad processing where required (Korean Personal Information Protection Act, Article 15(1)1, 2 and 4).</p>
 			</section>
 
 			<section id="local">
@@ -150,19 +142,16 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 					<li>Paid and free gem balances, plus the daily reward count and claim times for each ad placement</li>
 					<li>Product IDs, transaction IDs, delivery status and ownership of the ad skip pass and autumn harvest decoration pack</li>
 				</ul>
-				<p>Language, ad and measurement choices, sound effects and music preferences are kept in the device’s app settings storage (PlayerPrefs). The game uses the device clock. Android Auto Backup or iCloud device backups may include a copy of app data, depending on your settings.</p>
+				<p>Language, ad choices, sound effects and music preferences are kept in the device’s app settings storage (PlayerPrefs). The game uses the device clock. Android Auto Backup or iCloud device backups may include a copy of app data, depending on your settings.</p>
 				<p><strong>Deleting the app, clearing its data or switching phones can erase progress, free gems, items bought only with free gems and decoration placements.</strong> Your purchase account can restore unused paid gems and hero change tickets, along with eligible item ownership. Open Settings → Restore Purchases and use the account you originally linked.</p>
 			</section>
 
 			<section id="ads">
-				<h2>4. Rewarded ads and measurement</h2>
+				<h2>4. Rewarded ads</h2>
 				<p>The app loads rewarded ads only after you first tap an ad button or turn on <strong>Allow rewarded ads</strong> in Settings. Playback starts only when you select an ad reward, and you can turn ads off in Settings at any time. You can collect basic rewards and continue playing without ads. The ad skip pass lets you claim the same extra reward without watching.</p>
 				<p>We request non-personalized ads from Google AdMob on Android and iOS and use Google’s User Messaging Platform (UMP). UMP checks the applicable region and consent status and presents privacy choices when required. Where available, use <strong>Settings → Ad privacy settings</strong> to change your choices. Ads may be unavailable depending on these choices.</p>
 				<p>On iOS, we do not track you across other companies’ apps or websites and do not request App Tracking Transparency permission. We do not use the advertising identifier (IDFA).</p>
 				<p>Ad providers may process <a href="#identifiers">device identifiers, activity and diagnostic information</a>. You may switch off rewarded ads in Settings or email <a {...mailLink('inline', 'en', privacySubject)}>our support address</a> for help changing privacy choices.</p>
-				<h3 id="measurement">Optional ad performance measurement</h3>
-				<p>If you opt in, Google Analytics for Firebase processes the app instance ID, device and app information, automatic events such as first open and app activity, new account sign-ups and provider, and purchase events including item, amount and currency. We use linked Google Ads reports to understand how many players open the app, sign up or buy items after seeing ads, and the value of those purchases. We do not add your purchase account’s Firebase UID or sign-in token to measurement events.</p>
-				<p>Measurement is off by default. Opting in enables analytics storage, ad storage and ad data use on Android, and analytics storage only on iOS. Ad personalization for measurement is disabled. Turn off <strong>Settings → Ad measurement → Allow measurement</strong> to stop collecting new measurement events. Declining or withdrawing permission does not prevent you from playing or making purchases. <a href="#rights">Request deletion</a> separately for data already sent.</p>
 			</section>
 
 			<section id="purchase">
@@ -179,7 +168,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 				<p>We use Google Firebase services for authentication and purchase storage and Unity IAP for billing and diagnostics. Stores and ad providers may also process information under their own policies when you choose these features. We may forward the minimum necessary details of a request to the relevant provider for purchase or account verification or deletion.</p>
 				<ul>
 					<li>Unity Technologies provides payment processing and diagnostics through Unity IAP. See the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a> and <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">Unity IAP privacy guide</a>.</li>
-					<li>Google LLC handles sign-in, authentication, purchase storage, Google Play orders and refunds, AdMob ads and UMP consent on Android and iOS, and optional Analytics and Google Ads measurement. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>, AdMob data disclosures for <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Android</a> and <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">iOS</a>, and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+					<li>Google LLC handles sign-in, authentication, purchase storage, Google Play orders and refunds, and AdMob ads and UMP consent on Android and iOS. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>, AdMob data disclosures for <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Android</a> and <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">iOS</a>, and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 					<li>Apple Inc. handles sign-in with Apple, App Store orders, payments and refunds. See the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
 				</ul>
 			</section>
@@ -190,7 +179,6 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 					<li>Clearing app storage or deleting the app removes the game files, settings and the backup inside the app. Manage any separate operating system backup in the device’s backup settings.</li>
 					<li>After verifying account deletion, we delete the authentication account, cloud wallet and deletion request. We remove the account identifier from retained transaction records. We keep hashed transaction references and grant, item and cancellation records only as needed to prevent duplicate grants, process refunds and satisfy legal obligations, then delete them. We also keep a hash derived from the account identifier and the deletion time so that we can confirm the deletion and reconnect permanent items. If you reconnect a permanent item through Restore Purchases, we record your new purchase account identifier with that transaction.</li>
 					<li>Under the <a href="https://firebase.google.com/support/privacy">Firebase Authentication retention policy</a>, IP logs are kept for a few weeks. Other authentication data is removed from live and backup systems within 180 days of initiating authentication account deletion.</li>
-					<li>User and event data on a standard Google Analytics property is deleted after 2 or 14 months depending on the <a href="https://support.google.com/analytics/answer/7667196?hl=en">property’s retention setting</a>. New activity may renew the user identifier’s retention period. Aggregated reports are separate. Google’s policies apply to Google Ads records.</li>
 					<li>Ad networks retain their records under their policies. Google and Apple retain store orders under their policies. Unity IAP keeps transaction identifiers for as long as needed to prevent duplicates and report revenue. It retains <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">IAP service logs</a> for 30 days. Removing local data does not erase the providers’ records.</li>
 					<li>After handling a support inquiry, Binarytech promptly and permanently deletes the message and attachments from its mailbox. If a legal obligation or dispute requires retention, we keep only what is needed and permanently delete it in the same way when that period ends.</li>
 					<li>In Korea, required contract, withdrawal, payment and delivery records are kept separately for five years and complaint and dispute records for three years under <a href="https://www.law.go.kr/법령/전자상거래법시행령/제6조" hreflang="ko">Article 6 of the Enforcement Decree of the E-Commerce Act</a>. We permanently delete them once these periods end. We delete a guardian’s supporting documents after verification and keep only the fact of verification.</li>
@@ -199,7 +187,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 
 			<section id="rights">
 				<h2>8. Your rights and how to exercise them</h2>
-				<p><a href={withBase('/en/account-deletion/saessak/')}>Request account and data deletion</a> by email without signing in or use Settings → Delete purchase account in the game. You can separately manage local copies and request deletion of ad or measurement records.</p>
+				<p><a href={withBase('/en/account-deletion/saessak/')}>Request account and data deletion</a> by email without signing in or use Settings → Delete purchase account in the game. You can separately manage local copies and request deletion of ad records.</p>
 				<p>You or an authorized representative may email <a {...mailLink('inline', 'en', privacySubject)}>our support address</a> to request access to, correction or deletion of, or suspension of processing of personal information held by Binarytech. We may verify a representative’s authority as needed. For records held by Unity, you can ask us to forward a deletion request or contact Unity directly through its privacy policy.</p>
 				<ul>
 					<li><strong>Android</strong> — Open Settings → Apps → Sprout Estate → Storage → Clear data, or uninstall the app.</li>
@@ -211,20 +199,20 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 
 			<section id="identifiers">
 				<h2>9. Behavioral data and advertising settings</h2>
-				<p>Rewarded ads and ad measurement are separate choices. The following details depend on enabled features and device settings.</p>
+				<p>The following details depend on whether ads are enabled and on your device settings.</p>
 				<section class="table-scroll" aria-label="Behavioral data collected by the ad SDK" tabindex="0">
 					<table>
 						<tbody>
-							<tr><th scope="row">Data</th><td>Ad views, clicks and completions, available ad identifiers (Android advertising ID), app set ID, IDFV, IP address, approximate location, device and OS information, app launch, crash and hang diagnostics, and <a href="#measurement">optional measurement events</a></td></tr>
-							<tr><th scope="row">How it is collected</th><td>Through the ad SDK during consent checks, ad loading and viewing. Analytics processes events after separate opt-in.</td></tr>
+							<tr><th scope="row">Data</th><td>Ad views, clicks and completions, available ad identifiers (Android advertising ID), app set ID, IDFV, IP address, approximate location, device and OS information, and app launch, crash and hang diagnostics</td></tr>
+							<tr><th scope="row">How it is collected</th><td>Through the ad SDK during consent checks, ad loading and viewing.</td></tr>
 							<tr><th scope="row">Purpose</th><td>Deliver and measure ads, limit frequency, prevent fraud and diagnose errors</td></tr>
-							<tr><th scope="row">Providers allowed to collect</th><td>Google LLC (AdMob, UMP, Analytics and Google Ads)</td></tr>
+							<tr><th scope="row">Providers allowed to collect</th><td>Google LLC (AdMob and UMP)</td></tr>
 							<tr><th scope="row">Retention</th><td>Under each provider’s privacy policy</td></tr>
 							<tr><th scope="row">Children</th><td>The service is not directed primarily at children and does not collect ages.</td></tr>
 						</tbody>
 					</table>
 				</section>
-				<p>Turn off rewarded ads or measurement separately in Settings. You can also manage your advertising identifier in your device settings.</p>
+				<p>You can turn off rewarded ads in Settings. You can also manage your advertising identifier in your device settings.</p>
 				<ul>
 					<li><strong>Android</strong> — In Settings → Privacy → Ads, reset or delete the advertising ID.</li>
 					<li><strong>iPhone</strong> — Sprout Estate does not request tracking permission and does not use the IDFA.</li>
@@ -239,7 +227,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 			<section id="children">
 				<h2>11. Children’s privacy</h2>
 				<p>Sprout Estate is designed for a general audience and is not directed primarily at children. The game does not ask for your age or date of birth.</p>
-				<p>Where consent is required for processing a child’s personal data in Korea, <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033215047" hreflang="ko">Article 22-2 of the Personal Information Protection Act</a> requires verified consent from a legal guardian if the child is under 14. Please leave measurement off until this is confirmed. We use information in children’s inquiries and cancellation requests only as needed to respond.</p>
+				<p>Where consent is required for processing a child’s personal data in Korea, <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033215047" hreflang="ko">Article 22-2 of the Personal Information Protection Act</a> requires verified consent from a legal guardian if the child is under 14. We use information in children’s inquiries and cancellation requests only as needed to respond.</p>
 				<p>A parent or guardian can email <a {...mailLink('inline', 'en', privacySubject)}>our support address</a> to ask about or request deletion of a child’s information.</p>
 			</section>
 
@@ -279,13 +267,13 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 								<td>Without sign-in, purchases and account recovery are unavailable.</td>
 							</tr>
 							<tr>
-								<th scope="row">Google LLC (Google Play, AdMob, UMP, Analytics and Google Ads) · <a href="https://policies.google.com/privacy">Google privacy contact</a></th>
+								<th scope="row">Google LLC (Google Play, AdMob and UMP) · <a href="https://policies.google.com/privacy">Google privacy contact</a></th>
 								<td>United States and other countries where Google processes data</td>
-								<td>Order details and account reference, <a href="#ads">ad and consent data</a> and <a href="#measurement">measurement events</a></td>
-								<td>Billing, verification, refunds, ads, consent management and measurement</td>
-								<td>Via HTTPS for purchases, verification, consent checks, ad requests and views, and app activity after measurement opt-in</td>
+								<td>Order details and account reference, and <a href="#ads">ad and consent data</a></td>
+								<td>Billing, verification, refunds, ads and consent management</td>
+								<td>Via HTTPS for purchases, verification, consent checks, and ad requests and views</td>
 								<td>Google policy and <a href="#retention">retention periods above</a></td>
-								<td>Skip purchases or opt out of ads and measurement separately. Only the corresponding optional features are affected.</td>
+								<td>Skip purchases or opt out of ads. Only the corresponding optional features are affected.</td>
 							</tr>
 							<tr>
 								<th scope="row">Apple Inc. (Apple sign-in and App Store billing) · Contact <a href="https://www.apple.com/legal/privacy/contact/">Apple privacy contact</a></th>

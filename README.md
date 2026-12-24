@@ -32,7 +32,7 @@ pnpm run validate
 
 새 버전을 내면 `games.ts`에서 해당 게임의 `update`에 날짜와 바뀐 내용을 적습니다. 홈과 소개 페이지는 날짜순으로 정렬됩니다.
 
-새싹 영지를 출시하면 `games.ts`에서 `status`를 `live`로 바꾸고 `stores`에 링크를 넣은 다음, `src/views/Home.astro`의 첫 제목과 `src/views/Products.astro`의 소개 문장을 고칩니다.
+새싹 영지가 스토어에 공개되면 `games.ts`의 `saessakOpen`에서 그 스토어를 `true`로 바꿉니다. 다운로드 버튼과 출시 표시, 홈과 게임 목록의 문장, 자주 묻는 질문이 함께 바뀝니다.
 
 앱과 스토어가 다음 주소로 직접 연결하므로 경로와 `#` 이름을 바꾸지 않습니다: `/privacy/*/`, `/terms/*/`, `/account-deletion/*/`, `/support/#saessak`, `/products/saessak/`, `/privacy/party-picker/#toss`, `/privacy/cardbound/#deletion`, `/app-ads.txt`.
 
