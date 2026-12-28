@@ -69,7 +69,7 @@ const deletion = (slug: string, ko: string): PolicyLink => ({
  * 새싹 영지가 스토어에 공개되면 그 스토어를 true로 바꾼다.
  * 다운로드 버튼, 출시 표시, 홈·게임 목록·FAQ의 문장이 함께 바뀐다.
  */
-const saessakOpen = { google: false, apple: false };
+const saessakOpen = { google: true, apple: true };
 const saessakLive = saessakOpen.google || saessakOpen.apple;
 const saessakPlatforms = (): Text => {
 	if (saessakOpen.google && saessakOpen.apple) return same('Android · iOS');
