@@ -150,7 +150,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 				<h2>4. Rewarded ads</h2>
 				<p>You can collect basic rewards and keep playing without watching ads. The Ad Skip Pass lets you claim eligible rewards without watching a video.</p>
 				<p><strong>Starting with version 1.0.4</strong>, there is no separate switch for rewarded ads. The first time you tap an ad button in each session, Google’s User Messaging Platform (UMP) checks your region and existing choices. A form appears only when needed. Tapping an ad button does not constitute consent to personalized ads.</p>
-				<p>When ad requests are allowed, the game loads an ad from Google AdMob. It may preload subsequent ads during that session. Playback begins only when you choose to watch an ad. Your privacy choices may limit ad availability.</p>
+				<p>When ad requests are allowed, the game loads an ad from Google AdMob. It may preload subsequent ads during that session. Select <strong>Settings → Info → Stop ad requests</strong> to discard any preloaded ad and stop further requests until you tap an ad button again. Playback begins only when you choose to watch an ad. Your privacy choices may limit ad availability.</p>
 				<p><strong>On Android starting with 1.0.4</strong>, Google may use the advertising ID when available and <a href="#identifiers">ad interaction data</a> to deliver and measure ads. Ads may be tailored to your interests where regional requirements, your consent choices and device settings permit. Firebase Analytics remains disabled.</p>
 				<p><strong>On iOS</strong>, we request non-personalized ads. We do not track you across other companies’ apps or websites, request App Tracking Transparency permission or use the advertising identifier (IDFA).</p>
 				<p>Where available, use <strong>Settings → Ad privacy settings</strong> to change your choices or withdraw consent. You can also manage your advertising ID in <a href="#identifiers">device settings</a> or <a {...mailLink('inline', 'en', privacySubject)}>email us</a> for help.</p>
@@ -215,7 +215,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 						</tbody>
 					</table>
 				</section>
-				<p>If you do not tap an ad button, no rewarded ads load during that session. To limit personalization, use your device settings or the <a href="#ads">ad privacy settings</a> where available.</p>
+				<p>If you do not tap an ad button, no rewarded ads load during that session. Stopping requests does not erase previously processed data or change your privacy choices. To limit personalization, use your device settings or the <a href="#ads">ad privacy settings</a> where available.</p>
 				<ul>
 					<li><strong>Android</strong> — In Settings → Privacy → Ads, reset or delete the advertising ID.</li>
 					<li><strong>iPhone</strong> — Sprout Estate does not request tracking permission and does not use the IDFA.</li>
