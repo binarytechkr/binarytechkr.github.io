@@ -160,7 +160,7 @@ const ko: Record<Game['slug'], FaqItem[]> = {
 		},
 		{
 			question: '광고를 보지 않아도 게임을 할 수 있나요?',
-			answer: p(`네. 기본 보상과 게임 진행에는 광고 시청이 필요하지 않습니다. 추가 보상을 원할 때만 보상형 광고를 선택하며, 지점별 하루 한도가 있습니다. 광고 생략 패스를 보유하면 시청 없이 같은 보상을 받습니다. 1.0.4부터는 게임을 실행한 뒤 처음 광고 버튼을 누를 때만 광고 요청을 시작합니다. 이후 설정 → 정보 → 광고 요청 중지에서 다음 요청을 멈출 수 있습니다. 광고를 직접 선택하면 다시 불러옵니다. 1.0.3 이하에서는 설정에서 보상형 광고를 끌 수 있습니다. ${link('/privacy/saessak/#ads', '광고와 동의 안내')}를 참고하세요.`),
+			answer: p(`네. 기본 보상과 게임 진행에는 광고 시청이 필요하지 않습니다. 추가 보상을 원할 때만 보상형 광고를 선택하며, 지점별 하루 한도가 있습니다. 광고 생략 패스를 보유하면 시청 없이 같은 보상을 받습니다. 광고는 광고 버튼을 누른 경우에만 재생됩니다. 1.0.3 이하에서는 설정에서 보상형 광고를 끌 수 있습니다. ${link('/privacy/saessak/#ads', '광고와 동의 안내')}를 참고하세요.`),
 		},
 		{
 			question: '구매 계정과 데이터를 지우려면 어떻게 하나요?',
@@ -298,7 +298,7 @@ const en: Record<Game['slug'], FaqItem[]> = {
 		},
 		{
 			question: 'Can I turn off ads?',
-			answer: p('Yes. From version 1.0.4, ads load only after you tap an ad button in a session. Then use Settings → Info → Stop ad requests to stop preloading until you choose an ad again. In earlier versions, turn off rewarded ads in Settings. You can always play and collect basic rewards without ads.'),
+			answer: p('Yes. Ads play only when you tap an ad button, and you can always play and collect basic rewards without them. In version 1.0.3 and earlier, you can also turn off rewarded ads in Settings.'),
 		},
 		{
 			question: 'How do I delete my purchase account?',
