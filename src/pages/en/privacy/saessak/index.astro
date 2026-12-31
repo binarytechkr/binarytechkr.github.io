@@ -19,8 +19,8 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 			<h1>Sprout Estate<br />Privacy Policy</h1>
 			<p>This policy explains what stays on your device, what happens when you watch an ad or make a purchase, and how to exercise your privacy rights.</p>
 			<div class="legal-meta">
-				<span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
-				<span>Effective when the app is first made available, including testing</span>
+				<span>Last updated <time datetime="2026-12-31">2026-12-31</time></span>
+				<span>Ad changes take effect when you update to 1.0.4</span>
 				<span>Android package / iOS bundle ID · kr.binarytech.saessak</span>
 			</div>
 		</div>
@@ -93,7 +93,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 							</tr>
 							<tr>
 								<th scope="row">Rewarded ad identifiers, interactions, diagnostics and consent choices</th>
-								<td>Manage consent, deliver and measure ads, limit frequency, prevent fraud and diagnose errors</td>
+								<td>Manage consent, deliver and measure ads, personalize Android ads where permitted, limit frequency, prevent fraud and diagnose errors</td>
 								<td>Google AdMob and UMP</td>
 								<td>During consent checks, ad loading and viewing</td>
 								<td>Each provider’s retention policy applies.</td>
@@ -142,16 +142,19 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 					<li>Paid and free gem balances, plus the daily reward count and claim times for each ad placement</li>
 					<li>Product IDs, transaction IDs, delivery status and ownership of the ad skip pass and autumn harvest decoration pack</li>
 				</ul>
-				<p>Language, ad choices, sound effects and music preferences are kept in the device’s app settings storage (PlayerPrefs). The game uses the device clock. Android Auto Backup or iCloud device backups may include a copy of app data, depending on your settings.</p>
+				<p>Language, visibility of the ad privacy menu, sound effects and music preferences are kept in the device’s app settings storage (PlayerPrefs). The game uses the device clock. Android Auto Backup or iCloud device backups may include a copy of app data, depending on your settings.</p>
 				<p><strong>Deleting the app, clearing its data or switching phones can erase progress, free gems, items bought only with free gems and decoration placements.</strong> Your purchase account can restore unused paid gems and hero change tickets, along with eligible item ownership. Open Settings → Restore Purchases and use the account you originally linked.</p>
 			</section>
 
 			<section id="ads">
 				<h2>4. Rewarded ads</h2>
-				<p>The app loads rewarded ads only after you first tap an ad button or turn on <strong>Allow rewarded ads</strong> in Settings. Playback starts only when you select an ad reward, and you can turn ads off in Settings at any time. You can collect basic rewards and continue playing without ads. The ad skip pass lets you claim the same extra reward without watching.</p>
-				<p>We request non-personalized ads from Google AdMob on Android and iOS and use Google’s User Messaging Platform (UMP). UMP checks the applicable region and consent status and presents privacy choices when required. Where available, use <strong>Settings → Ad privacy settings</strong> to change your choices. Ads may be unavailable depending on these choices.</p>
-				<p>On iOS, we do not track you across other companies’ apps or websites and do not request App Tracking Transparency permission. We do not use the advertising identifier (IDFA).</p>
-				<p>Ad providers may process <a href="#identifiers">device identifiers, activity and diagnostic information</a>. You may switch off rewarded ads in Settings or email <a {...mailLink('inline', 'en', privacySubject)}>our support address</a> for help changing privacy choices.</p>
+				<p>You can collect basic rewards and keep playing without watching ads. The Ad Skip Pass lets you claim eligible rewards without watching a video.</p>
+				<p><strong>Starting with version 1.0.4</strong>, there is no separate switch for rewarded ads. The first time you tap an ad button in each session, Google’s User Messaging Platform (UMP) checks your region and existing choices. A form appears only when needed. Tapping an ad button does not constitute consent to personalized ads.</p>
+				<p>When ad requests are allowed, the game loads an ad from Google AdMob. It may preload subsequent ads during that session. Playback begins only when you choose to watch an ad. Your privacy choices may limit ad availability.</p>
+				<p><strong>On Android starting with 1.0.4</strong>, Google may use the advertising ID when available and <a href="#identifiers">ad interaction data</a> to deliver and measure ads. Ads may be tailored to your interests where regional requirements, your consent choices and device settings permit. Firebase Analytics remains disabled.</p>
+				<p><strong>On iOS</strong>, we request non-personalized ads. We do not track you across other companies’ apps or websites, request App Tracking Transparency permission or use the advertising identifier (IDFA).</p>
+				<p>Where available, use <strong>Settings → Ad privacy settings</strong> to change your choices or withdraw consent. You can also manage your advertising ID in <a href="#identifiers">device settings</a> or <a {...mailLink('inline', 'en', privacySubject)}>email us</a> for help.</p>
+				<p>Versions up to 1.0.3 request non-personalized ads on both platforms and let you turn off rewarded ads in Settings. We do not treat your old switch setting as consent to personalized ads.</p>
 			</section>
 
 			<section id="purchase">
@@ -199,20 +202,20 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 
 			<section id="identifiers">
 				<h2>9. Behavioral data and advertising settings</h2>
-				<p>The following details depend on whether ads are enabled and on your device settings.</p>
+				<p>The following details depend on your use of rewarded ads, your privacy choices and your device settings.</p>
 				<section class="table-scroll" aria-label="Behavioral data collected by the ad SDK" tabindex="0">
 					<table>
 						<tbody>
 							<tr><th scope="row">Data</th><td>Ad views, clicks and completions, available ad identifiers (Android advertising ID), app set ID, IDFV, IP address, approximate location, device and OS information, and app launch, crash and hang diagnostics</td></tr>
 							<tr><th scope="row">How it is collected</th><td>Through the ad SDK during consent checks, ad loading and viewing.</td></tr>
-							<tr><th scope="row">Purpose</th><td>Deliver and measure ads, limit frequency, prevent fraud and diagnose errors</td></tr>
+							<tr><th scope="row">Purpose</th><td>Deliver and measure ads, personalize Android ads where permitted, limit frequency, prevent fraud and diagnose errors</td></tr>
 							<tr><th scope="row">Providers allowed to collect</th><td>Google LLC (AdMob and UMP)</td></tr>
 							<tr><th scope="row">Retention</th><td>Under each provider’s privacy policy</td></tr>
 							<tr><th scope="row">Children</th><td>The service is not directed primarily at children and does not collect ages.</td></tr>
 						</tbody>
 					</table>
 				</section>
-				<p>You can turn off rewarded ads in Settings. You can also manage your advertising identifier in your device settings.</p>
+				<p>If you do not tap an ad button, no rewarded ads load during that session. To limit personalization, use your device settings or the <a href="#ads">ad privacy settings</a> where available.</p>
 				<ul>
 					<li><strong>Android</strong> — In Settings → Privacy → Ads, reset or delete the advertising ID.</li>
 					<li><strong>iPhone</strong> — Sprout Estate does not request tracking permission and does not use the IDFA.</li>
@@ -270,7 +273,7 @@ const privacySubject = '[Sprout Estate] Privacy inquiry';
 								<th scope="row">Google LLC (Google Play, AdMob and UMP) · <a href="https://policies.google.com/privacy">Google privacy contact</a></th>
 								<td>United States and other countries where Google processes data</td>
 								<td>Order details and account reference, and <a href="#ads">ad and consent data</a></td>
-								<td>Billing, verification, refunds, ads and consent management</td>
+								<td>Billing, verification, refunds, ad delivery and measurement, permitted ad personalization on Android and consent management</td>
 								<td>Via HTTPS for purchases, verification, consent checks, and ad requests and views</td>
 								<td>Google policy and <a href="#retention">retention periods above</a></td>
 								<td>Skip purchases or opt out of ads. Only the corresponding optional features are affected.</td>
